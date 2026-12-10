@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="MegaParts — O‘zbekistonda zapchast kimda borligini toping: artikul, OEM raqam, nom yoki mashina bo‘yicha bir nechta sotuvchining takliflari.">
+    <meta name="theme-color" content="#333333">
+    <title>MegaParts — zapchast qayerda bor: ehtiyot qismlar qidiruvi</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23cc0000'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-style='italic' font-size='20' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,900&family=Roboto+Mono:wght@500;700&display=swap">
+    <link rel="stylesheet" href="/static/styles.css?v=20261209photo2">
+    <link rel="stylesheet" href="/static/kit.css?v=20261210car2">
+    <link rel="stylesheet" href="/static/market.css?v=20261210m3">
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": "/#org", "name": "MegaParts", "url": "/",
+         "description": "Avtomobil ehtiyot qismlari katalogi: sotuvchilar takliflari, moslik tekshiruvi va oldindan to‘lovsiz band qilish."},
+        {"@type": "WebSite", "name": "MegaParts", "url": "/", "inLanguage": ["uz", "ru", "en"],
+         "potentialAction": {"@type": "SearchAction", "target": "/?q={search_term_string}", "query-input": "required name=search_term_string"}}
+      ]}
+    </script>
+  </head>
+  <body class="view-home">
+    <a class="skip-link" href="#content" data-i18n="skipToContent">Asosiy qismga o‘tish</a>
+    <header class="topbar">
+      <!-- 0. Utility line: city, Telegram contact, links for sellers and help. -->
+      <div class="utility-bar">
+        <div class="utility-inner">
+          <span class="utility-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="cityName">Toshkent</span></span>
+          <a class="utility-item" href="https://t.me/megapartssbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 16-6.5-5.5L18 8l-9 5.5L3 11.5z"/></svg><span>@megapartssbot</span></a>
+          <span class="utility-spacer"></span>
+          <a class="utility-item" href="/?view=sell" data-view-link="sell" data-i18n="forSellers">Sotuvchilar uchun</a>
+          <a class="utility-item" href="/?view=faq" data-view-link="faq" data-i18n="helpLink">Yordam</a>
+        </div>
+      </div>
+      <!-- 1. Store header (charcoal): logo, the car, the search; language, account, orders, basket. -->
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="MegaParts">
+          <span class="brand-mark">M</span>
+          <span class="brand-text">
+            <span class="brand-name">MEGA<b>PARTS</b></span>
+          </span>
+        </a>
+
+        <!-- Search first; the car narrows it. The car is a button that opens its picker. -->
+        <div id="finder" class="finder">
+          <section class="finder-step finder-car" aria-labelledby="step-car-title">
+            <button type="button" id="car-toggle" class="car-toggle" aria-expanded="false" aria-controls="car-panel">
+              <span class="car-toggle-icon"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 17.5v-4.2l5-1.3 5.5-5.5h15.5l7 5.5 7.5 1.4 1.5 4.1"/><circle cx="13" cy="18" r="3.2"/><circle cx="36" cy="18" r="3.2"/><path d="M16.5 18h16M13 12h23"/></svg></span>
+              <span id="car-toggle-label" class="car-toggle-label"></span>
+              <svg class="car-toggle-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="car-panel" class="car-panel">
+              <h2 class="step-title"><span class="step-icon"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 17.5v-4.2l5-1.3 5.5-5.5h15.5l7 5.5 7.5 1.4 1.5 4.1"/><circle cx="13" cy="18" r="3.2"/><circle cx="36" cy="18" r="3.2"/><path d="M16.5 18h16M13 12h23"/></svg></span><span id="step-car-title" data-i18n="stepCar"></span></h2>
+              <div id="garage-list" class="car-chips" hidden></div>
+              <div id="quick-cars" class="car-chips" hidden></div>
+              <div id="car-steps" class="car-steps"></div>
+              <div id="car-hint" class="car-hint"></div>
+              <div id="vin-row" class="vin-row" hidden>
+                <label class="field">
+                  <span class="field-label" data-i18n="vinLabel"></span>
+                  <input id="car-vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="vin-status">
+                </label>
+                <p id="vin-status" class="vin-status" role="status"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="finder-step finder-search">
+            <h2 class="step-title"><label for="search-input" data-i18n="stepPart"></label></h2>
+            <form id="search-form" class="search-form" role="search">
+              <div class="search-box">
+                <input id="search-input" type="search" name="q" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="searchPlaceholder"
+                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+                <div id="suggestions" class="suggestions" role="listbox" data-i18n-aria="suggestions" hidden></div>
+              </div>
+              <button type="submit" class="primary-button search-submit" data-i18n-aria="searchButton">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+                <span data-i18n="searchButton"></span>
+              </button>
+            </form>
+            <div class="examples">
+              <span data-i18n="examples"></span>
+              <span id="example-list" class="example-list"></span>
+            </div>
+          </section>
+        </div>
+
+        <div class="topbar-tools">
+          <div class="lang-switch" role="group" data-i18n-aria="language">
+            <button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha">UZ</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+            <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+          </div>
+          <button type="button" id="account-button" class="topbar-button account-button" aria-label="Kirish">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.7 3.6-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>
+            <span class="topbar-label">Kirish</span>
+          </button>
+          <button type="button" id="my-reservations" class="topbar-button orders-button" data-i18n-aria="myReservations">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>
+            <span class="topbar-label" data-i18n="myReservations">Buyurtmalarim</span>
+          </button>
+          <button type="button" id="basket-button" class="topbar-button basket-button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+            <span class="topbar-label" data-i18n="basket">Savat</span>
+            <span class="basket-count" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Sub-navigation (white): the catalog, the biggest part sections, then the shop's pages. -->
+      <nav class="main-nav" data-i18n-aria="catalog">
+        <div class="main-nav-inner">
+          <!-- Every section and part type, one click away from any page. -->
+          <button type="button" id="catalog-button" class="catalog-button" aria-expanded="false" aria-controls="catalog-menu">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span data-i18n="catalog">Katalog</span>
+            <svg class="catalog-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="category-nav" class="category-nav"></div>
+          <div class="main-nav-links">
+            <a class="main-nav-link" href="/?view=sellers" data-view-link="sellers" data-i18n="footerSellers">Barcha sotuvchilar</a>
+            <a class="main-nav-link" href="/?view=sell" data-view-link="sell" data-i18n="footerSell">MegaParts’da sotish</a>
+            <a class="main-nav-link" href="/?view=faq" data-view-link="faq" data-i18n="faqTitle">Ko‘p so‘raladigan savollar</a>
+          </div>
+        </div>
+      </nav>
+      <div id="catalog-menu" class="catalog-menu" data-i18n-aria="catalog" role="region" hidden></div>
+    </header>
+
+    <main>
+      <!-- Home only: the vehicle selector on the left, the shop's banner on the right. -->
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-inner">
+          <div class="vehicle-box">
+            <div id="vehicle-garage" class="vehicle-garage" hidden></div>
+            <h2 class="vehicle-box-title"><span class="vehicle-box-icon"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 17.5v-4.2l5-1.3 5.5-5.5h15.5l7 5.5 7.5 1.4 1.5 4.1"/><circle cx="13" cy="18" r="3.2"/><circle cx="36" cy="18" r="3.2"/><path d="M16.5 18h16M13 12h23"/></svg></span><span data-i18n="stepCar"></span></h2>
+            <!-- The make / model / generation selects; app.js fills them and keeps them in step with the car picker. -->
+            <div class="car-fields">
+              <div class="field">
+                <span class="field-label" id="car-make-label" data-i18n="make"></span>
+                <select id="car-make" aria-labelledby="car-make-label"></select>
+              </div>
+              <div class="field">
+                <span class="field-label" id="car-model-label" data-i18n="model"></span>
+                <select id="car-model" aria-labelledby="car-model-label" disabled></select>
+              </div>
+              <div class="field" id="generation-field" hidden>
+                <span class="field-label" id="car-generation-label" data-i18n="generation"></span>
+                <select id="car-generation" aria-labelledby="car-generation-label"></select>
+              </div>
+            </div>
+            <div class="vehicle-box-actions">
+              <button type="button" id="vehicle-search" class="primary-button" data-i18n="searchButton"></button>
+              <button type="button" id="car-clear" class="link-button" hidden data-i18n="clearCar"></button>
+            </div>
+            <a class="vehicle-box-vin" href="#step-car-title" data-i18n="vinLabel"></a>
+          </div>
+          <!-- Promo carousel (seasonal, each slide opens a real section or search) and two side banners. -->
+          <div class="promo" aria-roledescription="carousel" aria-labelledby="page-title">
+            <h1 id="page-title" class="sr-only" data-i18n="title">Mashinangiz uchun kerakli detalni toping</h1>
+            <div id="promo-track" class="promo-track"></div>
+            <div class="promo-controls">
+              <button type="button" id="promo-prev" class="promo-arrow" data-i18n-aria="photoPrev">‹</button>
+              <div id="promo-dots" class="promo-dots"></div>
+              <button type="button" id="promo-next" class="promo-arrow" data-i18n-aria="photoNext">›</button>
+            </div>
+          </div>
+          <div id="promo-side" class="promo-side"></div>
+        </div>
+      </section>
+
+      <section id="content" class="content" tabindex="-1">
+        <section id="browse-view">
+         <!-- The shop's columns: sections and cards on the left, promo boxes on the right. -->
+         <div class="home-layout">
+          <div class="home-main">
+          <!-- Why buy here, in one line of four. -->
+          <section id="trust-bar" class="trust-bar" data-i18n-aria="howTitle"></section>
+
+          <section id="for-car-section" class="home-section for-car-section" aria-labelledby="for-car-title" hidden>
+            <div class="section-head">
+              <h2 id="for-car-title" class="sections-title"></h2>
+              <button type="button" id="for-car-all" class="section-link"><span data-i18n="seeAll"></span> →</button>
+            </div>
+            <div id="for-car-grid" class="product-strip"></div>
+          </section>
+
+          <section class="home-section types-section" aria-labelledby="types-title" hidden>
+            <div class="section-head">
+              <h2 id="types-title" class="sections-title" data-i18n="typesTitle"></h2>
+              <button type="button" id="types-all" class="section-link"><span data-i18n="openCatalog"></span> →</button>
+            </div>
+            <div id="type-chips" class="type-chips"></div>
+          </section>
+
+          <section id="promo-section" class="home-section promo-section" aria-labelledby="promo-title" hidden>
+            <div class="section-head">
+              <h2 id="promo-title" class="sections-title" data-i18n="promoTitle"></h2>
+            </div>
+            <div id="promo-grid" class="product-strip"></div>
+          </section>
+
+          <section class="home-section cars-section" aria-labelledby="cars-title">
+            <div class="section-head">
+              <h2 id="cars-title" class="sections-title" data-i18n="popularCarsTitle"></h2>
+              <a class="section-link" href="#step-car-title"><span data-i18n="allMakes"></span> →</a>
+            </div>
+            <div id="popular-cars" class="popular-cars"></div>
+          </section>
+
+          <section class="home-section groups-section" aria-labelledby="sections-title">
+            <div class="section-head">
+              <h2 id="sections-title" class="sections-title" data-i18n="sectionsTitle"></h2>
+              <p class="sections-lead" data-i18n="sectionsLead"></p>
+            </div>
+            <div id="group-grid" class="group-grid"></div>
+            <button type="button" id="groups-more" class="secondary-button groups-more" aria-controls="group-grid" aria-expanded="false" hidden></button>
+          </section>
+
+          <section class="home-section jobs-section" aria-labelledby="jobs-title">
+            <div class="section-head">
+              <h2 id="jobs-title" class="sections-title" data-i18n="jobsTitle"></h2>
+              <p id="jobs-lead" class="sections-lead"></p>
+            </div>
+            <div id="job-grid" class="job-grid"></div>
+            <button type="button" id="jobs-more" class="secondary-button groups-more" aria-controls="job-grid" aria-expanded="false" hidden></button>
+          </section>
+
+          <section class="home-section brands-section" aria-labelledby="brands-title" hidden>
+            <div class="section-head">
+              <h2 id="brands-title" class="sections-title" data-i18n="brandsTitle"></h2>
+            </div>
+            <div id="brand-grid" class="brand-grid"></div>
+          </section>
+
+          <section class="home-section sellers-section" aria-labelledby="sellers-title" hidden>
+            <div class="section-head">
+              <h2 id="sellers-title" class="sections-title" data-i18n="sellersTitle"></h2>
+              <p id="sellers-lead" class="sections-lead"></p>
+              <a class="section-link" href="/?view=sellers" data-view-link="sellers"><span data-i18n="seeAll"></span> →</a>
+            </div>
+            <div id="seller-strip" class="seller-strip"></div>
+          </section>
+          </div>
+         </div>
+        </section>
+
+        <div id="loading" class="loading" role="status" hidden><span class="dot"></span><span data-i18n="loading"></span></div>
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <section id="results-view" aria-labelledby="results-title" hidden>
+          <nav id="breadcrumbs" class="breadcrumbs" data-i18n-aria="breadcrumbs"></nav>
+          <div class="results-heading">
+            <h2 id="results-title"></h2>
+            <span id="results-count" class="count" aria-live="polite"></span>
+            <div id="results-sort" class="results-sort sort-group" hidden></div>
+            <div id="layout-toggle" class="layout-toggle" role="group" data-i18n-aria="viewTable"></div>
+            <button type="button" id="filters-toggle" class="filters-toggle" aria-controls="shop-filters" aria-expanded="false" hidden></button>
+          </div>
+          <div id="active-filters" class="active-filters"></div>
+          <!-- Filters sit in a sidebar on wide screens and slide up as a sheet on phones. -->
+          <div id="results-layout" class="results-layout">
+            <aside class="results-side">
+              <div id="type-filter" class="type-filter"></div>
+              <div id="shop-filters" class="shop-filters" hidden></div>
+            </aside>
+            <div class="results-main">
+              <p id="spelling-notice" class="spelling-notice" hidden></p>
+              <div id="catalogue-part" hidden></div>
+              <div id="results" class="results"></div>
+              <p id="results-more" class="results-more" hidden></p>
+              <div id="results-request" class="results-request"></div>
+              <div id="no-results" class="no-results" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="detail-view" hidden></section>
+        <section id="reservations-view" hidden></section>
+        <section id="basket-view" hidden></section>
+        <section id="order-view" hidden></section>
+        <section id="account-view" hidden></section>
+        <section id="job-view" hidden></section>
+        <section id="sellers-view" hidden></section>
+        <section id="sell-view" hidden></section>
+        <section id="faq-view" hidden></section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="MegaParts"><span class="brand-mark">M</span><span class="brand-name">MEGA<b>PARTS</b></span></a>
+          <p data-i18n="footerAbout"></p>
+        </div>
+        <nav class="footer-links" data-i18n-aria="footerCatalog">
+          <strong data-i18n="footerCatalog"></strong>
+          <a href="/" data-i18n="home"></a>
+          <a href="#step-car-title" data-i18n="footerChooseCar"></a>
+          <a href="/#jobs-title" data-i18n="footerJobs"></a>
+          <a href="/?view=sellers" data-view-link="sellers" data-i18n="footerSellers"></a>
+        </nav>
+        <nav class="footer-links" data-i18n-aria="forBuyers">
+          <strong data-i18n="forBuyers"></strong>
+          <a href="/?view=faq" data-view-link="faq" data-i18n="faqTitle"></a>
+          <a href="/?view=reservations" data-i18n="myReservations"></a>
+          <a href="/?view=basket" data-i18n="basket"></a>
+        </nav>
+        <nav class="footer-links" data-i18n-aria="footerForSellers">
+          <strong data-i18n="footerForSellers"></strong>
+          <a href="/?view=sell" data-view-link="sell" data-i18n="footerSell"></a>
+          <a href="/admin/login" data-i18n="footerStaffLogin"></a>
+        </nav>
+        <div class="footer-links footer-contacts">
+          <strong data-i18n="contactsTitle"></strong>
+          <a href="https://t.me/megapartssbot" target="_blank" rel="noopener" data-i18n="contactTelegram"></a>
+          <span data-i18n="cityName"></span>
+          <span class="footer-pay" data-i18n="payNote"></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><span id="footer-year"></span> MegaParts · <span data-i18n="tagline"></span></p>
+      </div>
+    </footer>
+
+    <!-- Phones: the main places at the thumb, as in shopping apps. Each tab does what the matching
+         header button does; the header keeps them on wider screens. -->
+    <nav class="tabbar" data-i18n-aria="tabbarLabel">
+      <a href="/" class="tab" data-tab="home">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+        <span class="tab-label" data-i18n="tabHome">Bosh sahifa</span>
+      </a>
+      <button type="button" class="tab" data-tab="catalog" data-proxy="#catalog-button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="tab-label" data-i18n="catalog">Katalog</span>
+      </button>
+      <button type="button" class="tab" data-tab="basket" data-proxy="#basket-button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        <span class="tab-label" data-i18n="basket">Savat</span>
+        <span class="basket-count tab-count" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab" data-tab="orders" data-proxy="#my-reservations">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>
+        <span class="tab-label" data-i18n="tabOrders">Buyurtmalar</span>
+      </button>
+      <button type="button" class="tab" data-tab="account" data-proxy="#account-button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.7 3.6-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>
+        <span class="tab-label">Kirish</span>
+      </button>
+    </nav>
+
+    <script src="/static/catalog-text.js?v=20261126a" defer></script>
+    <script src="/static/app.js?v=20261210m3" defer></script>
+    <script src="/static/orders.js?v=20261204a" defer></script>
+    <script src="/static/account.js?v=20261208c" defer></script>
+  </body>
+</html>

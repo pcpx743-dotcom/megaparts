@@ -1,0 +1,208 @@
+/* kit.css: the UI kit rules (autodoc_ui.zip) applied to MegaParts as a last layer.
+   Taken from the kit: cool neutral palette, Inter type scale (14/20 body, 12/16 meta, 11/12 labels,
+   22/28 and 18/26 headings at 600), 2px controls and 6px cards, a 4/8px spacing grid, .2s transitions,
+   one soft two-part shadow, blue for plain text links, breakpoints 575/767/991/1199.
+   Kept from MegaParts: the red brand colour, logo and name. Loaded after styles.css (store)
+   and after seller.css (seller panel). */
+
+:root {
+  --ink: #132530;
+  --ink-soft: #3d4d57;
+  --text: #131c20;
+  --muted: #59666e;
+  --line: #c4d0d8;
+  --line-soft: #e5eaed;
+  --paper: #f9fafb;
+  --surface-2: #f7f8f9;
+  --well: #f1f4f6;
+  --charcoal: #131c20;
+  --footer-light: #f1f4f6;
+  --footer-dark: #131c20;
+  --blue-soft: #f1f4f6;
+  --blue-ink: #032f4a;
+  --link: #0068d7;
+  --focus: #0068d7;
+  --radius-sm: 2px;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --shadow-sm: 0 1px 2px rgba(19, 37, 48, .08);
+  --shadow: 0 2px 4px rgba(19, 37, 48, .12), 0 0 8px rgba(19, 37, 48, .16);
+  --shadow-lg: 0 8px 24px rgba(19, 37, 48, .2);
+  --ring: 0 0 0 3px rgba(0, 104, 215, .22);
+  --font: Inter, Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+/* ---------- Type scale ---------- */
+body { font-size: .875rem; line-height: 1.43; }
+h1, h2, h3 { font-weight: 600; letter-spacing: 0; }
+.results-heading h2, .detail-head h1, .detail-head h2 { font-size: 1.375rem; line-height: 1.27; font-weight: 600; }
+.section-head .sections-title, .related-heading { font-size: 1.375rem; line-height: 1.27; font-weight: 600; letter-spacing: 0; }
+.home-aside h2, .home-aside h3, .card-head h2, .card-head h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 600; }
+.field-label { color: var(--muted); font-size: .75rem; line-height: 1.33; font-weight: 500; }
+.count, .result-brand, .name-ru, .offer-freshness, .car-card-make, .trust-item strong + span { color: var(--muted); }
+p, li { line-height: 1.43; }
+
+/* Plain text links are blue (buttons and nav keep the brand colours). */
+.trust-link, .text-link, .vin-link, .reset-link, .more-link, .faq a, .request-form a, .detail-body a:not([class]) { color: var(--link); }
+.crumb { color: var(--muted); font-size: .75rem; text-transform: none; }
+.crumb:hover { color: var(--link); }
+.crumb[aria-current="page"] { color: var(--ink); }
+.breadcrumbs { text-transform: none; border-bottom: 0; }
+
+/* ---------- Controls: 2px corners, cool borders, blue focus ---------- */
+input, select, textarea { border-radius: var(--radius); border-color: var(--line); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--link); box-shadow: var(--ring); outline: none; }
+.primary-button, .secondary-button { border-radius: var(--radius); font-weight: 700; transition: background-color .2s, border-color .2s, color .2s; }
+.secondary-button { border-color: var(--line); color: var(--ink); }
+.secondary-button:hover { border-color: var(--ink); }
+
+/* ---------- Header: near-black bars, the kit's dark tone ---------- */
+.topbar { background: var(--charcoal); }
+.topbar .car-toggle { background: #252c2f; border-color: #42494d; }
+.topbar .lang-switch { border-color: #42494d; }
+.topbar .lang-switch button[aria-pressed="true"] { background: #42494d; }
+.main-nav { border-bottom-color: var(--line-soft); box-shadow: none; }
+.main-nav-link { color: var(--ink); font-size: .875rem; font-weight: 500; border-left-color: var(--line-soft); }
+.main-nav-link:first-child { border-left-color: var(--line-soft); }
+
+/* ---------- Cards: 6px corners, hairline cool borders, the soft shadow on hover ---------- */
+.result-card, .car-card, .trust-strip, .home-aside > *, .no-results, .empty-state, .offer, .offer-card,
+.spelling-notice, .catalogue-part, .oem-block, .quality-choices, .ask-seller, .fit-feedback, .request-form, .vin-car {
+  border-color: var(--line-soft); border-radius: var(--radius-lg);
+}
+.home-aside > * { border-top-width: 1px; border-top-color: var(--line-soft); box-shadow: inset 0 3px 0 var(--red); overflow: hidden; }
+.result-card, .car-card { transition: box-shadow .2s, border-color .2s; }
+.result-card:hover, .car-card:hover { border-color: var(--line-soft); box-shadow: var(--shadow); }
+.trust-item + .trust-item { border-left-color: var(--line-soft); }
+.trust-item svg { background: var(--well); }
+.trust-item strong { font-size: .875rem; font-weight: 700; }
+.trust-item strong + span { font-size: .75rem; line-height: 1.33; }
+
+/* Product card anatomy from the kit: type label, name, spec line, article number, then a big price. */
+.result-type { color: var(--muted); font-size: .6875rem; line-height: 1.1; font-weight: 500; letter-spacing: .02em; }
+.result-name { color: var(--ink); font-size: .875rem; line-height: 1.43; font-weight: 500; }
+.result-card .meta-chip { font-size: .75rem; color: var(--muted); }
+.result-price, .price { color: var(--ink); font-size: 1.375rem; line-height: 1.27; font-weight: 700; }
+.results:not(.is-table) .result-price { font-size: 1.375rem; line-height: 1.27; }
+.result-price.is-unknown, .results:not(.is-table) .result-price.is-unknown { color: var(--muted); font-size: .875rem; line-height: 1.43; font-weight: 500; }
+.result-offers { border-radius: var(--radius); background: var(--well); color: var(--muted); font-size: .75rem; }
+.result-go { border-radius: var(--radius); background: var(--red); color: var(--white); }
+.result-card:hover .result-go { background: var(--red-darker); }
+.offer-actions .primary-button, .offer-actions .secondary-button { font-size: .875rem; }
+.stock { font-size: .75rem; }
+
+/* Footer in the kit's near-black. */
+.site-footer { background: var(--charcoal); color: #9c9c9c; }
+.site-footer .footer-bottom { background: #0c1215; border-top-color: #252c2f; }
+
+/* ---------- Kit breakpoints ---------- */
+@media (max-width: 991px) {
+  .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-item:nth-child(3) { border-left: 0; }
+  .trust-item:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+}
+@media (max-width: 767px) {
+  /* Inputs stay 16px on phones so iOS does not zoom in on focus. */
+  input, select, textarea { font-size: 1rem; }
+  .results-heading h2, .section-head .sections-title, .related-heading { font-size: 1.125rem; line-height: 1.45; }
+  .result-price, .price { font-size: 1.25rem; }
+}
+@media (max-width: 575px) {
+  .trust-strip { grid-template-columns: minmax(0, 1fr); }
+  .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line-soft); }
+}
+
+/* =================== Seller panel =================== */
+.seller-app { background: var(--paper); font-size: .875rem; }
+.seller-app .sp-side { background: var(--charcoal); border-right-width: 3px; }
+.seller-app .sp-shop, .seller-app .sp-nav button { border-radius: var(--radius-lg); }
+.seller-app .sp-nav button { font-size: .875rem; }
+.seller-app .sp-side .seg { box-shadow: inset 0 0 0 1px #42494d; }
+.seller-app .sp-side .seg button + button { box-shadow: -1px 0 0 #42494d; }
+.seller-app .card, .seller-app .stat, .seller-app .order-card, .seller-app .auth-card, .seller-app .sp-hero,
+.seller-app .sp-preview, .seller-app .sp-dialog, .seller-app .empty, .seller-app .stat-strip {
+  border-color: var(--line-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.seller-app .panel-head h1, .seller-app .sp-hero h1, .seller-app .sp-hero h2 { font-size: 1.375rem; line-height: 1.27; font-weight: 600; color: var(--ink); }
+.seller-app .card-head h2, .seller-app .card-head h3, .seller-app .sp-dialog-head h2 { font-size: 1.125rem; line-height: 1.45; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.seller-app .stat-label { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.seller-app .stat-label, .seller-app .sp-eyebrow, .seller-app .sp-dialog-lead, .seller-app .delta { color: var(--muted); font-size: .75rem; line-height: 1.33; }
+.seller-app .stat-value { color: var(--ink); font-size: 1.375rem; line-height: 1.27; font-weight: 700; }
+.seller-app .product-row { border-color: var(--line-soft); font-size: .875rem; }
+.seller-app .product-row:hover { background: var(--surface-2); }
+.seller-app .chip { border-radius: var(--radius); font-size: .75rem; }
+.seller-app .small-button, .seller-app .icon-button, .seller-app .seg, .seller-app .seg button, .seller-app .text-button,
+.seller-app .sp-drop, .seller-app .sp-thumb, .seller-app .sp-logo { border-radius: var(--radius); }
+.seller-app .text-button { color: var(--link); }
+.seller-app .sp-meter { border-radius: var(--radius); }
+.seller-app .panel-toast { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+
+/* Between phone and wide desktop the product name had too little room: the buttons move under the row. */
+@media (min-width: 681px) and (max-width: 1199px) {
+  .seller-app .product-row.sp-product-row { --cols: 4rem minmax(0, 1fr) 7rem 6rem; }
+  .seller-app .product-row.sp-product-row .actions { grid-column: 2 / -1; justify-content: flex-start; }
+  .seller-app .product-row.sp-product-row .actions:empty { display: none; }
+}
+
+/* =================== Catalogue pictures (static/cat/<ID>.webp) =================== */
+/* "Popular parts": picture + name chips on a light tile, a few rows, then "More". */
+.types-section { min-width: 0; }
+.type-chips { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: .75rem; }
+.type-chip {
+  min-height: 4.1rem; padding: .5rem 1rem .5rem .6rem; display: inline-flex; align-items: center; gap: .6rem;
+  border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--white); color: var(--ink);
+  font-size: .875rem; line-height: 1.43; font-weight: 500; text-decoration: none; transition: border-color .2s, box-shadow .2s;
+}
+.type-chip[hidden] { display: none; }
+.type-chip:hover { border-color: var(--red); background: var(--white); }
+.type-chip:focus-visible { outline: none; box-shadow: var(--ring); }
+.type-chip-img { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; }
+.type-chip-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.type-chip-img svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.types-more { margin: .9rem auto 0; display: block; padding: .3rem .6rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.types-more::after { content: " ▾"; font-size: .7em; }
+.types-more[aria-expanded="true"]::after { content: " ▴"; }
+.types-more:hover { color: var(--link); }
+
+/* Section tiles: a big picture over the name. */
+.group-tile.has-image .group-icon { width: 100%; height: 8.5rem; border-radius: 0; background: none; }
+.group-tile.has-image .group-icon img { width: 8rem; height: 8rem; object-fit: contain; display: block; transition: transform .2s; }
+.group-tile.has-image:hover .group-icon img { transform: scale(1.04); }
+
+/* Catalog menu: pictures beside sections and types. */
+.catalog-icon.has-image { background: none; width: 2.4rem; height: 2.4rem; }
+.catalog-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.catalog-type { align-items: center; }
+.catalog-type-img { flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; }
+.catalog-type-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.catalog-type-img svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.catalog-type-name { flex: 1; min-width: 0; }
+
+/* No seller photo yet: the part type's catalogue picture, contained on white; a "sample" note on the part page. */
+.part-thumb.is-sample { position: relative; background: var(--white); }
+.part-thumb.is-sample img { object-fit: contain; padding: 8%; }
+.part-thumb-note {
+  position: absolute; left: .5rem; bottom: .5rem; padding: .1rem .45rem; border-radius: var(--radius);
+  background: rgba(19, 37, 48, .72); color: var(--white); font-size: .6875rem; line-height: 1.5; font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .type-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gutter) / -2); padding: 0 calc(var(--gutter) / 2) .2rem; scroll-snap-type: x proximity; }
+  .type-chips::-webkit-scrollbar { display: none; }
+  .type-chip { flex: none; scroll-snap-align: start; min-height: 3.6rem; }
+  .type-chip[hidden] { display: inline-flex; }
+  .types-more { display: none; }
+  .group-tile.has-image .group-icon { height: 6rem; }
+  .group-tile.has-image .group-icon img { width: 5.6rem; height: 5.6rem; }
+}
+
+/* Popular cars: a side-view photo of the model (static/cars/<make-model>.jpg, 100 x 36).
+   Kept near its own size so it stays sharp; white photo background blends into the card. */
+.car-card.has-picture .car-card-icon { width: 100%; height: 4.5rem; margin-bottom: .35rem; display: grid; place-items: center; border-radius: var(--radius); background: none; }
+.car-card.has-picture .car-card-icon img { width: 9rem; max-width: 100%; height: auto; aspect-ratio: 100 / 36; object-fit: contain; display: block; mix-blend-mode: multiply; transition: transform .25s var(--ease); }
+.car-card.has-picture:hover .car-card-icon img { transform: translateX(-4px); }
+.car-card.has-picture.is-active .car-card-icon { background: var(--green-soft); }
+@media (max-width: 767px) {
+  .car-card.has-picture .car-card-icon { height: 3.6rem; }
+  .car-card.has-picture .car-card-icon img { width: 7.5rem; }
+}
