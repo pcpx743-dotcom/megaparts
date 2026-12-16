@@ -18,6 +18,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
@@ -43,7 +44,14 @@ from app.models import (
 from app.normalization import normalize_code, normalize_text
 from app.oem import split_numbers, valid_oem
 from app.oem_reference import OemReference, apply_confirmed, flag_wrong
-from app.part_names import PartName, display_names, latin_upper, part_numbers, read_part_name
+from app.part_names import (
+    PartName,
+    display_names,
+    glued_numbers,
+    latin_upper,
+    part_numbers,
+    read_part_name,
+)
 from app.part_types import ensure_standard_part_types
 from app.price_list_reader import PriceRow, parse_price_list, promo, warranty
 
@@ -298,6 +306,33 @@ def number_kind(number: str, oem: dict[str, str], brand_name: str | None) -> str
     return reference_type(number)
 
 
+# Brands sellers write at the end of the name when the list has no brand column
+# ("... 96495939S-N/WSM", "... 94583409-АС", "... CBKD-1 СТR"), Cyrillic look-alikes included.
+TAIL_BRANDS = {
+    "N/WSM": "NEW WEISMO", "N WSM": "NEW WEISMO", "NWSM": "NEW WEISMO", "WSM": "WEISMO",
+    "WESMO": "WEISMO", "CAYMONT": "CAYMONT", "SAYMONT": "CAYMONT", "KAYMONT": "CAYMONT",
+    "GM": "GM", "AC": "ACDelco", "AS": "ACDelco", "ACDKE": "ACDelco", "ACDCE": "ACDelco",
+    "AVTOJON": "AVTOJON", "TAAN": "TAAN", "SLT": "SLT", "OSSCA": "OSSCA", "OSCCA": "OSSCA",
+    "YELLOW-Q": "YELLOW-Q", "GREEN-Q": "GREEN-Q", "SUPER-Q": "SUPER-Q", "HI-Q": "Hi-Q",
+    "GMB": "GMB", "SIB": "SIB", "VALEO": "VALEO", "PANDA.UZ": "PANDA.UZ", "CTR": "CTR",
+    "STR": "CTR", "KGC": "KGC", "KGS": "KGC", "UZDEWO": "UZ-DAEWOO", "DONGIL": "DONGIL",
+    "HARDRON": "HARDRON", "HSC": "HSC", "SEOUL": "SEOUL GASKET", "SEUL": "SEOUL GASKET",
+    "PLATINUM": "PLATINUM", "YMB": "YMB", "NGK": "NGK", "INNA": "INA", "INA": "INA",
+    "PHC": "PHC", "PISTON": "PISTON", "WIMI": "WIMI", "OEM": "OEM", "KRAFT": "KRAFT",
+    "GLASER": "GLASER", "KBC": "KBC",
+}
+# A side can be glued to the brand: "R-N/WSM", "LN/WSM".
+_TAIL_BRAND = re.compile(
+    r"(?:^|[\s\-/\\])(?:([LR])-?)?("
+    + "|".join(re.escape(token) for token in sorted(TAIL_BRANDS, key=len, reverse=True))
+    + r")\s*$"
+)
+# Brands distinctive enough to find anywhere in the name, the longer spelling first.
+NAME_BRANDS = ("N/WSM", "N WSM", "NEW WEISMO", "WEISMO", "WSM", "CAYMONT", "SAYMONT", "KAYMONT",
+               "AVTOJON", "TAAN", "OSSCA", "PANDA.UZ", "HARDRON", "UZDEWO", "WIMI", "YELLOW-Q",
+               "GREEN-Q", "DONGIL", "GMB", "SIB", "CTR", "SLT", "VALEO", "YURA", "BOSKOS")
+
+
 def _brand_name(row: PriceRow, part: PartName) -> tuple[str | None, str | None, bool]:
     """(brand, country, budget) from the brand column, the code suffix or the name."""
     country = COUNTRY_WORDS.get(latin_upper(row.country or ""))
@@ -317,11 +352,12 @@ def _brand_name(row: PriceRow, part: PartName) -> tuple[str | None, str | None, 
         suffix = re.search(r"(?:\s|-)(N/WSM|WSM|AC|G|CTR)\s*$", latin_upper(row.code))
         raw = suffix.group(1) if suffix else ""
     name_upper = latin_upper(row.name)
+    if not raw and (tail := _TAIL_BRAND.search(name_upper)):
+        raw = TAIL_BRANDS[tail.group(2)]
     if not raw:
-        for candidate in ("NEW WEISMO", "WEISMO", "WSM", "DONGIL", "GMB", "SIB", "CTR", "SLT",
-                          "VALEO", "YURA", "BOSKOS"):
+        for candidate in NAME_BRANDS:
             if re.search(rf"\b{re.escape(candidate)}\b", name_upper):
-                raw = candidate
+                raw = TAIL_BRANDS.get(candidate, candidate)
                 break
     if any(word in name_upper.split() for word in BUDGET_WORDS):
         budget = True
@@ -332,6 +368,44 @@ def _brand_name(row: PriceRow, part: PartName) -> tuple[str | None, str | None, 
         )
     brand = BRAND_ALIASES.get(raw, raw) or None
     return brand, country, budget
+
+
+def _row_numbers(row: PriceRow, part: PartName, oem: dict[str, str], article: str | None) -> list[str]:
+    """The row's part numbers. A number with the seller's own tail glued on ("96298305-1") is
+    kept whole: it is a different part from the bare number, and only the seller's code."""
+    numbers = list(dict.fromkeys(
+        [*oem.values(), *([article] if article else []), *part_numbers(row.code or ""), *part.numbers]
+    ))
+    text = latin_upper(f"{row.code or ''} {row.name}")
+    glued = glued_numbers(text)
+    whole: list[str] = []
+    for number in numbers:
+        bare = re.search(rf"(?<!\w)P?{re.escape(number)}(?!\w|-\d)", text)
+        if number in glued and normalize_code(number) not in oem and not bare:
+            whole.extend(glued[number])
+        else:
+            whole.append(number)
+    return list(dict.fromkeys(whole))
+
+
+def _row_side(row: PriceRow, part: PartName) -> None:
+    """A side the name leaves out: in the code ("96445372R") or glued to the brand ("R-N/WSM")."""
+    if part.side is not None:
+        return
+    if row.code:
+        code = latin_upper(row.code)
+        part.side = "left" if re.search(r"\dL\b|-L\b", code) else (
+            "right" if re.search(r"\dR\b|-R\b", code) else None)
+    if part.side is None and (tail := _TAIL_BRAND.search(latin_upper(row.name))) and tail.group(1):
+        part.side = {"L": "left", "R": "right"}[tail.group(1)]
+
+
+def _wording(name: str | None) -> str:
+    return " ".join(latin_upper(name or "").split())
+
+
+def _same_price(a, b) -> bool:
+    return a is not None and b is not None and Decimal(str(a)) == Decimal(str(b))
 
 
 def _origin(brand: str | None) -> str:
@@ -468,15 +542,18 @@ class _Catalog:
         vehicles = frozenset(fit.vehicle_id if hasattr(fit, "vehicle_id") else fit for fit in fitments)
         return (brand_id, (name or "").casefold(), vehicles)
 
-    def by_part_number(self, brand_id, numbers: list[str], variant: tuple) -> tuple:
-        """(the part to add to, a part this one collides with) for the strong numbers."""
+    def by_part_number(self, brand_id, numbers: list[str], variant: tuple) -> tuple[list, object]:
+        """(the parts this one may be, a part it collides with) for the strong numbers."""
+        matches: list[Product] = []
         collision = None
         for number in numbers:
             for product in self.by_number.get((brand_id, normalize_code(number)), []):
                 if compatible_variants(self.variants.get(product.id, (None,) * 4), variant):
-                    return product, None
-                collision = collision or product
-        return None, collision
+                    if product not in matches:
+                        matches.append(product)
+                else:
+                    collision = collision or product
+        return matches, (None if matches else collision)
 
     def brand(self, name: str | None) -> Brand:
         name = name or NO_BRAND
@@ -546,6 +623,15 @@ def import_price_list(
         )
     }
     seen_offers: set[int] = set()
+    # The seller's own wording of each part, from earlier lists and from this one.
+    wordings: dict[str, set[str]] = defaultdict(set)
+    for product_id, raw_name in session.execute(
+        select(RawSupplierProduct.product_id, RawSupplierProduct.raw_name).where(
+            RawSupplierProduct.supplier_id == supplier.id
+        )
+    ):
+        wordings[product_id].add(_wording(raw_name))
+    listed: dict[str, set[str]] = defaultdict(set)
     touched: set[str] = set()
     file_tag = hashlib.sha1((filename or "").encode()).hexdigest()[:8]
 
@@ -558,14 +644,8 @@ def import_price_list(
             normalize_code(number): number for number in split_numbers(row.oem) if valid_oem(number)
         }
         brand_name, country, budget = _brand_name(row, part)
-        article = _brand_column_article(row)
-        numbers = list(dict.fromkeys(
-            [*oem.values(), *([article] if article else []), *part_numbers(row.code or ""), *part.numbers]
-        ))
-        if part.side is None and row.code:
-            code = latin_upper(row.code)
-            part.side = "left" if re.search(r"\dL\b|-L\b", code) else (
-                "right" if re.search(r"\dR\b|-R\b", code) else None)
+        numbers = _row_numbers(row, part, oem, _brand_column_article(row))
+        _row_side(row, part)
         attributes = part_attributes(part)
         variant = variant_of(attributes)
         strong = [number for number in numbers if number_kind(number, oem, brand_name) != "SUPPLIER_SKU"]
@@ -582,16 +662,33 @@ def import_price_list(
         )
         name_uz, name_ru, name_en = display_names(part, type_names)
 
-        product, collision = catalog.by_part_number(brand.id, strong, variant)
+        wording = _wording(row.name)
+
+        def free(candidate: Product, row: PriceRow = row, wording: str = wording,
+                 strong: list[str] = strong) -> bool:
+            # A part this list already has is another part when the list prices it differently
+            # ("96298305" for the pump module and for its cap) or, without a carmaker number,
+            # words it differently ("DVORNIK SHOTKA 16" and "... 18").
+            earlier = offers.get(candidate.id)
+            if earlier is None or earlier.id not in seen_offers:
+                return True
+            return _same_price(earlier.price, row.price) and (bool(strong) or wording in listed[candidate.id])
+
+        matches, collision = catalog.by_part_number(brand.id, strong, variant)
         reviews = []
         match_status = "MATCHED_AUTO"
         name_key = catalog.name_key(brand.id, name_uz, car.vehicle_ids)
-        if product is None and not strong:
+        if not strong:
             # Without a part number, only this seller's own earlier row is the same part.
-            product = next(
-                (candidate for candidate in catalog.by_name.get(name_key, [])
-                 if _creator(candidate) == supplier.id),
-                None,
+            matches = [candidate for candidate in catalog.by_name.get(name_key, [])
+                       if _creator(candidate) == supplier.id]
+        # The part this row went to last time comes first, so a new list lands on the same parts.
+        matches = sorted(matches, key=lambda candidate: wording not in wordings[candidate.id])
+        product = next((candidate for candidate in matches if free(candidate)), None)
+        if product is None and matches:
+            reviews.append(
+                f"Shu ro'yxatda {matches[0].id} '{matches[0].name}' boshqa narxda bor — "
+                "alohida detal qilindi, bir xilmi tekshiring"
             )
         if product is None:
             match_status = "NEW_PRODUCT"
@@ -621,12 +718,12 @@ def import_price_list(
             result.products_created += 1
             catalog.variants[product.id] = variant
             catalog.by_name[name_key].append(product)
-            if collision is not None:
+            if collision is not None and not matches:
                 reviews.append(
                     f"Bir xil brend va raqam ({strong[0]}), lekin variant boshqa: "
                     f"{collision.id} '{collision.name}' bilan solishtiring"
                 )
-            elif not strong:
+            elif not strong and not matches:
                 twins = [candidate for candidate in catalog.by_name.get(name_key, [])
                          if candidate is not product and _creator(candidate) != supplier.id]
                 if twins:
@@ -716,6 +813,8 @@ def import_price_list(
             )
         )
         touched.add(product.id)
+        wordings[product.id].add(wording)
+        listed[product.id].add(wording)
         offer = offers.get(product.id)
         if offer is None:
             offer = SupplierOffer(

@@ -26,8 +26,12 @@ def product_variant(product: Product) -> tuple:
 
 
 def compatible_variants(left: tuple, right: tuple) -> bool:
-    """Missing is not a conflict; front against rear (or STD against 0.25) is."""
-    return all(a is None or b is None or a == b for a, b in zip(left, right, strict=True))
+    """Missing is not a conflict; front against rear (or STD against 0.25) is. A left-and-right
+    pair is only ever the same as another pair."""
+    return all(
+        a == b or ((a is None or b is None) and "BOTH" not in (a, b))
+        for a, b in zip(left, right, strict=True)
+    )
 
 
 def meaningful(value: str | None) -> bool:

@@ -51,9 +51,10 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     (r"^(BOLT|GAYKA|SHPILKA|SHAYBA)\b", "CAT-ACC-FAST"),
     (r"RUCHK", "CAT-BODY-OTHER"),
     # Hoses are named by the system they carry fluid for ("TRUPKA SUV ANTFRIZ").
-    (r"P[AO]T+R?UBK\w* VO[XZ]DU|GOFRA\w* VO[XZ]DU|BACHOK VO[XZ]DU", "CAT-FLT"),
+    (r"P[AO]T+R?UBK\w* VO[XZ]DU|GOFRA\w* VO[XZ]DU|BACHOK VO[XZ]DU|XAVO BACHO", "CAT-FLT"),
     (r"^(SHLAN\w*|TRU?PK\w*|TRUBK\w*) .*(ANT[I]?FRIZ|SUV|ZASLONK|SAFUN|SAPUN)", "CAT-COOL-HOSE"),
-    (r"BACHO[KG]\w* (DVORNIK|OMIV)|DVORNIK\w* (STOYKA|RICHAG)", "CAT-BODY-WMECH"),
+    (r"BACHO[KG]\w* (DVORNIK|OMIV)|DVORNIK\w* (STOYKA|RICHAG|BACHO|VARANK|MATORCH|MAXALK)",
+     "CAT-BODY-WMECH"),
     # Sensors are named after what they measure ("MASLO DACHCHIK", "DACHCHIK RASPREDVAL").
     (r"LYAMBDA|KISLOROD", "CAT-EXH-O2"),
     (r"ABC|\bABS\b", "CAT-BRK-ABS"),
@@ -83,17 +84,19 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     # Gearbox internals.
     ((r"SINXRON|SINHRON|MUFT[OI]CHKA|PEREVECH|PEREVISH|PERVICH|VTORICH|KUL[IY][SC]A|"
      r"BLOK SHESTERNA|SHESTERNA.*(KPP|M/T|\d M)|FILTER KAR[AO]PK|FILTER KOROBK|"
-     r"VILKA (KPP|KAR[AO]P?K|PEREKL)|SKOROST QUYON"), "CAT-DRV-GBX"),
+     r"VILKA (KPP|KAR[AO]P?K|PEREKL)|SKOROST QUYON|KAR[AO][PB]K\w* (VILKA|PAD+ON)|"
+     r"\bVAL\w* .*KPP|SHESTERNA.*SKORS|SKORS\w* SHESTERNA"), "CAT-DRV-GBX"),
     (r"PODUSHK\w*.*(KAR[AO][PB]K|KOROBK|KPP|STRELKA)|BEZ STRELKA", "CAT-DRV-GBMNT"),
     # Clutch.
     (r"V[IY]?J[IE]?[MN]N?OY|VJEMNOY|VIJIMNOY|VYJIMNOY", "CAT-DRV-CLBRG"),
     ((r"(GL[AO]VN|GILAVNI|RABOCH).*(S[CE]?PLEN|SEPLE|STSEPL)|(S[CE]?PLEN|SEPLE)\w* .*"
      r"(GL[AO]VN|GILAVNI|RABOCH|TSILIND|SILIND)"), "CAT-DRV-CLCYL"),
     (r"TROS.*(S[CE]?PLEN|SEPLE)|(S[CE]?PLEN|SEPLE)\w* TROS", "CAT-DRV-CLCAB"),
+    (r"(S[CE]?PLEN|SEPLE)\w* VILKA|VILKA\w* .*OTJIM", "CAT-DRV-CLKIT"),
     (r"K[AO]RZIN|DISK.*(S[CE]?PLEN|SEPLE)|(S[CE]?PLEN|SEPLE)\w* (DISK|KOMPLEKT)|SEPLENA ZBOR",
      "CAT-DRV-CLKIT"),
     # Drive shafts and CV joints.
-    (r"PRIVOD|POLU?OS|POLOS GRANAT|POLOVOS|GRANAT\w* ZB[OA]R|SHLITSA|KARDAN|KR[IE]STOV|KIRISTAV",
+    (r"PRIVOD|POLU?OS|POLOS GRANAT|POLOVOS|GRANAT\w* ZB[OA]R|SHLITSA|KARDAN|KR[IE]STOV|KIRISTAV|KRISTAVIN",
      "CAT-DRV-SHAFT"),
     (r"GRANAT|SHRUS|SHARNIR.*(PRIVOD|GRANAT)", "CAT-DRV-CV"),
     # Brakes.
@@ -101,7 +104,7 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     (r"ABRATN|OBRATN|VAKUUM|VAKUM|USILITEL TORMOZ", "CAT-BRK-VAC"),
     (r"(GL[AO]VN|GILAVNI)\w* .*TORMOZ|TORMOZ\w* .*(GL[AO]VN|TSILIND)|GL[AO]VN\w* TSILIND",
      "CAT-BRK-MCYL"),
-    (r"RABOCH\w* .*LI?ND|TSI?LIND\w* .*RABOCH", "CAT-BRK-WCYL"),
+    (r"RABOCH\w* .*LI?ND|TSI?LIND\w* .*RABOCH|RABOCH\w* TORMOZ", "CAT-BRK-WCYL"),
     (r"TROS.*(RUCHN|ROCHN|STOYANOCH|TORMOZ)|RUCHNOY TROS", "CAT-BRK-CABLE"),
     (r"(SHLAN|TRU?PK|TRUBK).*TORMOZ|TORMOZ\w* (SHLAN|TRU?PK|TRUBK)", "CAT-BRK-HOSE"),
     (r"SUPPORT|SUPORT|PAL[EI][TS]S? .*TORMOZ", "CAT-BRK-CAL"),
@@ -120,15 +123,15 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     ((r"(PODSHI[PB]N|PACHIMNIK)\w*.*(OLDI|ORQA|PEREDN|ZADN|KOLES|G'ILDIRAK)|"
      r"(OLDI|ORQA) PACHIMNIK|\bDT\d{4,}"), "CAT-SUS-HUB"),
     (r"KULAK|KULICHOK POVOROT", "CAT-SUS-KNUCK"),
-    (r"RI[CS]HAG|RICHAK|RICHAG|RYCHAG|TRAVERS|BALKA", "CAT-SUS-ARM"),
+    (r"RI[CS]HAG|RICHAK|RICHAG|RYCHAG|RICHCHA[KG]|TRAVERS|BALKA|SHTANGA", "CAT-SUS-ARM"),
     # Steering.
     (r"NAK[AO]N[EI]CHN|NAKANESHN|NAKONESHN", "CAT-STR-TIE"),
     (r"SHARN[EI]R|TYAGA|TIYAGA", "CAT-STR-ROD"),
     (r"(RULEV|RULAV|RUL)\w* (REYK|REKA|REYKA|MEXANIZM|MEHANIZM)|REYKA RUL", "CAT-STR-RACK"),
-    (r"(GIDRAV|GUR|GIDROUSIL)\w* NASOS|NASOS\w* (GUR|GIDRAV|RUL)", "CAT-STR-PUMP"),
+    (r"(GIDRAV|GUR|GIDROUSIL)\w* NASOS|NASOS\w* (GUR|GIDRAV|RUL)|GIDR[AO]NASOS", "CAT-STR-PUMP"),
     (r"GIDRAV|GUR\b|RULEV|RULAV|\bRUL\b|MAYATNIK|KALONKA|KOLONKA", "CAT-STR-OTHER"),
     # Ignition.
-    (r"SVECH\w* (PRAV|PROV|SIM)|PRAV[AO]DA|PROVOD.*SVECH", "CAT-IGN-WIRE"),
+    (r"SVECH\w* (PRAV|PROV|SIM)|PRAV[AO]DA|PROVADA|PROVOD.*SVECH", "CAT-IGN-WIRE"),
     (r"MUSHTUK|MUNDSHTUK", "CAT-IGN-BOOT"),
     (r"MODUL ZAJIG|MITSUBISI|MODUL.*ZAJIG|TRAMBL|RASPREDELITEL ZAJIG|BEGUNOK", "CAT-IGN-MOD"),
     (r"SVECH", "CAT-IGN-PLUG"),
@@ -148,7 +151,7 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     (r"BENZ\w* ?NASOS|BENZ[AO]N?A?SOS|TOPLIVN\w* NASOS|NASOS TOPLIV", "CAT-FUEL-PUMP"),
     (r"FORSUN|INJEKTOR|INJEKTR|INJECTOR", "CAT-FUEL-INJ"),
     (r"DROS+EL|ZASLONK", "CAT-FUEL-THR"),
-    (r"BOCHKA|XOLOSTOG|XOLOSTOY", "CAT-FUEL-IAC"),
+    (r"BOCHKA|XOLOSTOG|XOLOSTOY|XALASTOY", "CAT-FUEL-IAC"),
     (r"KARB[IYU]+RATOR|KARBURATOR", "CAT-FUEL-CARB"),
     (r"TROS\w* GAZ|GAZ\w* TROS|PEDAL\w* GAZ|AKSELERATOR|TROS PADSOS", "CAT-FUEL-GAS"),
     # Cooling and heating.
@@ -160,57 +163,60 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
      "CAT-COOL-HOSE"),
     (r"TERM[AEO]S?I?TA?TS?|TERMOSTAT|TERMESTAT|TERMASTAT", "CAT-COOL-THERM"),
     (r"POMPA|POMBA|VODYAN\w* NASOS|NASOS\w* VODYAN|SUV NASOS", "CAT-COOL-PUMP"),
-    (r"V[EI]NT[EI]L?YATOR|VINTERYATOR|DEFIZOR|DIFFUZOR|LOPIS|LOPAST|KRILCHATKA", "CAT-COOL-FAN"),
+    (r"V[EI]NT[EI]L?YATOR|VINTERYATOR|DEFIZOR|DIF+[IU]ZOR|LOPIS|LOPAST|KRILCHATKA", "CAT-COOL-FAN"),
     (r"BACHO[KG].*(SUV|RASSHIR|RABOCH|ANTIF|OXLAJ)|RABOCHI\w* BACHO|KRISHKA SUV|SUV KRISHK",
      "CAT-COOL-TANK"),
+    (r"RAS+H+IRITEL", "CAT-COOL-TANK"),
     (r"RASPREDELITEL VODYAN", "CAT-COOL-HOSE"),
     (r"BACHO[KG].*(GIDRAV|GUR)", "CAT-STR-OTHER"),
     (r"RADIATOR|RADIAROT", "CAT-COOL-RAD"),
     # Engine.
-    (r"KOJUX|ZUBCHAT\w* KRISHK|MATOR KRISHK|MOTOR KRISHK|KOL+EKTOR", "CAT-ENG-OTHER"),
+    (r"KRI?SHK\w* KLAP[AI]N|KLAP[AI]N\w* KRI?SHK", "CAT-ENG-OTHER"),
+    (r"KOJUX|ZUBCHAT\w* KRISHK|MATOR KRISHK|MOTOR KRISHK|K[AO]L+EKTOR", "CAT-ENG-OTHER"),
     (r"NAT[AY]?[JZ]?[AIE]?[JZ]?I?T[EI]L|NATIJITIL|NATAJITEL|ROLIK|ROLAVOY ROL", "CAT-ENG-TTEN"),
-    (r"\bSEP\b|TSEP|ZANJIR|BASHMAK", "CAT-ENG-TCHAIN"),
+    (r"\bSEP\b|TSEP|ZANJIR|BASHMAK|USPAKA|USPOKOIT", "CAT-ENG-TCHAIN"),
     (r"REMEN\w* .*(GRM|ZUBCH)|ZUBCHAT\w* REMEN|REMEN GRM", "CAT-ENG-TBELT"),
     (r"REMEN|\d+PK\d+", "CAT-ENG-DBELT"),
     (r"PODUSHK|BINOKL|OPORA DVIG|KRANSHTEYN", "CAT-ENG-MOUNT"),
     (r"MAS?L\w* NASOS|MASLYAN\w* NASOS|MOY NASOS", "CAT-ENG-OPUMP"),
-    (r"AFTOL KRISHK|(MAY|MOY|MASLO)\w* KRISHK|KRISHK\w* (MASL|MOY)", "CAT-ENG-CAP"),
+    (r"AFTOL KRISHK|(MAY|MOY|MASLO|MASLEN)\w* KRISHK|KRISHK\w* (MASL|MOY)", "CAT-ENG-CAP"),
     (r"V[KF]LAD[IY]?SH|VKLADSH", "CAT-ENG-BRG"),
     (r"GIL+ZA", "CAT-ENG-LINER"),
     (r"PORSH|\bPOL KOLSA|K[AO]L[TS]?S[AO]|COLSA|CALSO|POLY C?K?ALSO|PALES PORSH", "CAT-ENG-PIST"),
+    (r"(SAPUN|SAFUN)\w* KLAP", "CAT-ENG-OTHER"),
     (r"KLAP[AI]N|GIDROTALKAT|GI?DROKOM|SUXARIK|NAPRAVLYASH|KOROMISLO KLAP|RAKER", "CAT-ENG-VALVE"),
     (r"RAS?P[IE]?R?[IE]?D?VAL|RASPREDVAL|RASPEDVAL|RASPIREDVAL", "CAT-ENG-CAMSH"),
     (r"K[AO]L[EI]N\w*VAL|KOLENCHAT|SHATUN|KALIN VAL", "CAT-ENG-CRSH"),
     (r"G[AO]L[AO]VK\w*|GBTS", "CAT-ENG-HEAD"),
-    (r"KARTER|SAPUN|SAFUN|SHKIF|ZAGLUSHK|SHUP|MAXOVIK|VENIS|VENETS|ZVOZDOCHK|SHESTERNA",
+    (r"KARTER|PAD+ON|SAPUN|SAFUN|SHKIF|ZAGLUSHK|SHUP|MAXOVIK|VENIS|VENETS|ZVOZDOCHK|SHESTERNA",
      "CAT-ENG-OTHER"),
     # Electrical. Relays before the alternator: "RELE DINAM" is the alternator's relay.
     (r"RELE\b|RELE |PREDOXRAN|PRIDOXNA|PREDOHRAN", "CAT-EL-RELAY"),
     (r"STARTER|BEN?DEKS|BINDEKS|BENDIKS|PUSKACH|PLANTARKA", "CAT-EL-START"),
     (r"DINAM|GENERATOR|STATOR|DIOD", "CAT-EL-ALT"),
     (r"AKKUMULYATOR|\bAKB\b", "CAT-EL-BATT"),
-    (r"VKLY?UCHAT|VKLUCHAT|PEREKLYUCH|VIKLYUCH|VYKLYUCH|GITARA|KNOPK", "CAT-EL-SW"),
+    (r"VKLY?UCHAT|VKLUCHAT|\bKL[YU]+CHAT|PEREKLYUCH|VIKLYUCH|VYKLYUCH|GITARA|KNOPK", "CAT-EL-SW"),
     (r"LAMP[AO]|LAMPOCHK", "CAT-EL-BULB"),
-    (r"SPIDOMET|SKOROS|SKOROST|STRELKA|PRIBOR", "CAT-EL-DASH"),
-    (r"GNEZD|RAZYOM|ANTENNA|PROVOD", "CAT-EL-WIRE"),
+    (r"SPIDOMET|SPIDAMET|SKOROS|SKOROST|STRELKA|PRIBOR", "CAT-EL-DASH"),
+    (r"GNEZD|RAZYOM|ANTENN?A|PROVOD|\bKLEM+A\b", "CAT-EL-WIRE"),
     # Exhaust.
     (r"KATALIZAT", "CAT-EXH-CAT"),
     (r"GOFR", "CAT-EXH-PIPE"),
     (r"G[UL]+SH[IE]T|GLUSHITEL|GULSHITER|REZONAT", "CAT-EXH-MUF"),
     # Body.
-    (r"STEKLOPOD|STEKLOPOD.?YOMN|STEKLAPOD", "CAT-BODY-WIN"),
-    (r"KOROMISL|TRAPETS|DVORNIK\w* (MOTOR|MATOR|MEXAN)|MOTOR DVORNIK", "CAT-BODY-WMECH"),
+    (r"STEKLOPOD|STEKLOPOD.?YOMN|STEKLAPOD|\bKAYCHI\b|OYNA (MATOR|MOTOR)", "CAT-BODY-WIN"),
+    (r"KOROMISL|TRAPETS|DVORNIK\w* (MOTOR|MATOR|MEXAN)|MOTOR DVORNIK|MAXALKA", "CAT-BODY-WMECH"),
     (r"DVORNIK|SHCHETK|SHETKA STEKL", "CAT-BODY-WIPER"),
     (r"FARA\b|FARA ", "CAT-BODY-HEAD"),
     (r"FONAR\w* ZADN|ZADN\w* FONAR|\bSTOP\b", "CAT-BODY-TAIL"),
     (r"POVOROTN|PAVAROTN|PLAFON|PODFARNIK|GABARIT", "CAT-BODY-LAMP"),
-    (r"ZERKAL|KO'ZGU", "CAT-BODY-MIRROR"),
+    (r"ZERKAL|KO'ZGU|BAKAVOY|BOKOVOY|ZADNI\w* VID", "CAT-BODY-MIRROR"),
     (r"REZINA|UPLOTNIT", "CAT-BODY-SEAL"),
-    ((r"ESHIK|ZAMOK|DUGA|SPINK|FIKSATOR|ZASHCHELK|ZASHELK|RUCHK|ILMOQ|LEGUSHKA|KAPOT|BAGAJ|BAMPER|KRILO|SIDENA|"
+    ((r"ESHIK|ZAMOK|DUGA|SPINK|FIKSATOR|ZASHCHELK|ZASHELK|ZASHYOLK|RUCHK|ILMOQ|LEGUSHKA|KAPOT|BAGAJ|BAMPER|KRILO|SIDENA|"
      r"PEREDOK|DVER"), "CAT-BODY-OTHER"),
     # Fluids.
     (r"ANTIFRIZ|ANTFRIZ|TOSOL", "CAT-OIL-COOL"),
-    (r"KRISHKA BENZ|BENZ\w* BAK", "CAT-FUEL"),
+    (r"KRISHKA BENZ|BENZ\w* BAK|^BAK KRISHK", "CAT-FUEL"),
     (r"BACHOK VO[XZ]DU", "CAT-FLT"),
     (r"JIDKOST\w* .*TORMOZ|TORMOZ\w* JIDKOST|\bDOT ?4\b", "CAT-OIL-BRK"),
     (r"MASLO|\b\d{1,2}W-?\d{2}\b", "CAT-OIL-ENG"),
@@ -226,6 +232,24 @@ TYPE_RULES: tuple[tuple[str, str], ...] = (
     (r"FIL+T[EI]?R", "CAT-FLT"),
 )
 _COMPILED_RULES = tuple((re.compile(pattern), type_id) for pattern, type_id in TYPE_RULES)
+
+# Other spellings of the words the rules know ("PODSHIVNIK", "GALOFKA PRAKLATKA", "TORMIZ").
+_SPELLING = tuple((re.compile(pattern), word) for pattern, word in (
+    (r"\bPODSHIVN", "PODSHIPN"),
+    (r"\bPRAKLA[DT]K", "PROKLADK"),
+    (r"\bGALOFK", "GOLOVK"),
+    (r"\bTORMIZ", "TORMOZ"),
+    (r"\bSHESTRN", "SHESTERN"),
+    (r"\bSTEPLEN", "SEPLEN"),
+    (r"\bKI?LAPI?N\b", "KLAPAN"),
+    (r"\bDVORNI[EY]?\b", "DVORNIK"),
+))
+
+
+def _spelled(value: str) -> str:
+    for pattern, word in _SPELLING:
+        value = pattern.sub(word, value)
+    return value
 
 # A part type that covers several parts ("Gearbox parts") names the actual part instead.
 SUBTYPE_NAMES: dict[str, tuple[tuple[str, tuple[str, str, str]], ...]] = {
@@ -245,14 +269,15 @@ SUBTYPE_NAMES: dict[str, tuple[tuple[str, tuple[str, str, str]], ...]] = {
         (r"KLAP", ("Klapan", "Клапан", "Valve")),
     ),
     "CAT-ENG-TCHAIN": (
-        (r"BASHMAK", ("Zanjir bashmagi", "Успокоитель цепи ГРМ", "Timing chain guide")),
+        (r"BASHMAK|USPAKA|USPOKOIT", ("Zanjir bashmagi", "Успокоитель цепи ГРМ", "Timing chain guide")),
         (r"", ("GRM zanjiri (sep)", "Цепь ГРМ", "Timing chain")),
     ),
     "CAT-ENG-OTHER": (
+        (r"KRI?SHK\w* KLAP|KLAP\w* KRI?SHK", ("Klapan qopqog'i", "Крышка клапанов", "Valve cover")),
         (r"KOJUX|ZUBCHAT", ("GRM qopqog'i", "Кожух ГРМ", "Timing belt cover")),
         (r"MATOR KRISHK|MOTOR KRISHK", ("Dvigatel qopqog'i", "Крышка двигателя", "Engine cover")),
-        (r"KOL+EKTOR", ("Kollektor", "Коллектор", "Manifold")),
-        (r"KARTER", ("Karter (poddon)", "Поддон картера", "Oil pan")),
+        (r"K[AO]L+EKTOR", ("Kollektor", "Коллектор", "Manifold")),
+        (r"KARTER|PAD+ON", ("Karter (poddon)", "Поддон картера", "Oil pan")),
         (r"SAPUN|SAFUN", ("Sapun", "Сапун", "Crankcase breather")),
         (r"SHKIF", ("Shkiv", "Шкив", "Pulley")),
         (r"ZAGLUSHK", ("Zaglushka", "Заглушка", "Plug")),
@@ -467,6 +492,12 @@ _LEFT = re.compile(r"\b(LH|CHAP|LEV\w*|LEFT)\b|(?<=\d)-?L\b|-L\b|\bL\)")
 _RIGHT = re.compile(r"\b(RH|O'?NG|PRAV(?![AO]D)\w*|RIGHT)\b|(?<=\d)-?R\b|-R\b|\bR\)")
 _OUTER = re.compile(r"\b(TASHQI|TASHKI|NARUJ\w*|OUTER)\b")
 _INNER = re.compile(r"\b(ICHKI|VNUTR\w*|INNER)\b")
+# Both sides named: a pair sold together when each side has its own number
+# ("52085428-L 52085427-R") or the name says "set"; otherwise one part that fits either side
+# ("NAKONECHNIK CEKD-6 R/L", "NAKANECHNIK LH/RH 96275018/5019").
+_SET = re.compile(r"\b(K[AO]MPLEKT|JUFT|PARA)\b")
+_LEFT_NUMBER = re.compile(r"\d[ -]?L\b")
+_RIGHT_NUMBER = re.compile(r"\d[ -]?R\b")
 # Repair sizes of pistons, rings, liners and bearing shells: STD, 0.25, 0,50, 025, 050.
 _SIZE = re.compile(r"\bSTD\b|(?<![\d.,])(?:0[.,]?)?(25|50|75)\b|\b1[.,]00\b")
 SIZED_TYPES = {"CAT-ENG-PIST", "CAT-ENG-BRG", "CAT-ENG-LINER", "CAT-ENG-CRSH"}
@@ -495,6 +526,7 @@ POSITION_WORDS = {
     "right": ("o'ng", "прав.", "right"),
     "outer": ("tashqi", "наруж.", "outer"),
     "inner": ("ichki", "внутр.", "inner"),
+    "both": ("chap va o'ng", "лев. и прав.", "left and right"),
 }
 
 # Part numbers: GM (96273708, P96133096, 96445372R), Suzuki-built Damas/Tico (74120A78B00,
@@ -509,6 +541,23 @@ _NUMBER_PATTERNS = (
     re.compile(r"(?<![\d.,])P?\d{6,10}(?:/\d{1,8})*[A-Z]{0,2}(?![\d.,])"),
 )
 _GM_RUN = re.compile(r"^P?(\d{6,10})((?:/\d{1,8})*)[A-Z]{0,2}$")
+# A carmaker number with the seller's own tail glued on ("96298305-1", "96495939S",
+# "13579020LEVEL") names a different part from the bare number. L/R and AT/MT are a side
+# or a gearbox, and "13266524A/T" is an automatic.
+_GLUED = re.compile(r"(?<!\w)P?(\d{6,10})(-\d{1,2}(?![\d/])|[A-Z]+)(?!\w)")
+_NOT_GLUED = {"L", "R", "LH", "RH", "AT", "MT"}
+
+
+def glued_numbers(text: str) -> dict[str, list[str]]:
+    """{bare number: the whole tokens it appears in}, for numbers with a seller's tail glued on."""
+    value = latin_upper(text)
+    found: dict[str, list[str]] = {}
+    for match in _GLUED.finditer(value):
+        number, tail = match.groups()
+        if tail in _NOT_GLUED or (tail == "A" and value.startswith("/T", match.end())):
+            continue
+        found.setdefault(number, []).append(number + tail)
+    return found
 
 
 def part_numbers(text: str) -> list[str]:
@@ -568,7 +617,8 @@ class PartName:
 def read_part_name(raw: str, model_text: str = "") -> PartName:
     value = latin_upper(raw)
     numbers = part_numbers(raw)
-    type_id = next((type_id for pattern, type_id in _COMPILED_RULES if pattern.search(value)), None)
+    typed = _spelled(value)
+    type_id = next((type_id for pattern, type_id in _COMPILED_RULES if pattern.search(typed)), None)
     rear_discs = bool(REAR_DISC_MODELS.search(latin_upper(model_text)))
     if type_id == "CAT-BRK-PAD" and _REAR.search(value) and not rear_discs:
         type_id = "CAT-BRK-SHOE"
@@ -580,6 +630,10 @@ def read_part_name(raw: str, model_text: str = "") -> PartName:
         without_numbers = without_numbers.replace(number, " ")
     position = "front" if _FRONT.search(value) else "rear" if _REAR.search(value) else None
     side = "left" if _LEFT.search(value) else "right" if _RIGHT.search(value) else None
+    if _LEFT_NUMBER.search(value) and _RIGHT_NUMBER.search(value):
+        side = "both"
+    elif side == "left" and _RIGHT.search(value):
+        side = "both" if _SET.search(value) else None
     placement = "outer" if _OUTER.search(value) else "inner" if _INNER.search(value) else None
     size = None
     if type_id in SIZED_TYPES and (match := _SIZE.search(without_numbers)):
@@ -588,7 +642,7 @@ def read_part_name(raw: str, model_text: str = "") -> PartName:
     specs = _spec_tokens(without_numbers, numbers) if type_id else []
     cleaned = " ".join(re.sub(r"[()]", " ", without_numbers).split())
     subtype = next(
-        (names for pattern, names in _COMPILED_SUBTYPES.get(type_id, ()) if pattern.search(value)),
+        (names for pattern, names in _COMPILED_SUBTYPES.get(type_id, ()) if pattern.search(typed)),
         None,
     )
     return PartName(

@@ -137,3 +137,70 @@ def test_the_bot_answers_strangers_and_old_links_politely(engine) -> None:
     assert "eskirgan" in bot.message(text="/start not-a-real-login")[1]
     russian = {**ALIYA, "language_code": "ru"}
     assert "устарела" in bot.message(sender=russian, text="/start not-a-real-login")[1]
+
+
+# ---------- One person, one account, for good ----------
+
+
+def login_with_telegram(engine, sender=ALIYA, phone="998901112233"):
+    """A whole Telegram login in a fresh browser (no cookie left from before). Returns the account."""
+    bot = Bot(engine)
+    with TestClient(app) as browser:
+        login = start(browser)
+        _, _, keyboard = bot.message(sender=sender, text=f"/start {login['token']}")
+        if keyboard and "keyboard" in keyboard:  # first time for this Telegram: share the phone
+            bot.message(sender=sender, contact={"phone_number": phone, "user_id": sender["id"]})
+        done = browser.post("/api/v1/account/telegram/verify", json={"token": login["token"], "code": bot.code()})
+        assert done.status_code == 200, done.text
+        return done.json()
+
+
+def customers(engine):
+    with Session(engine) as session:
+        return session.scalars(select(Customer).order_by(Customer.id)).all()
+
+
+def test_a_buyer_coming_back_a_month_later_gets_the_same_account(client, engine) -> None:
+    first = login_with_telegram(engine)
+    # A month on: the login cookie has run out, the @username has changed. Same account.
+    later = login_with_telegram(engine, sender={**ALIYA, "username": "aliya_new"})
+    assert later["created_at"] == first["created_at"]
+    assert later["telegram_username"] == "aliya_new"
+    # Username dropped in Telegram: the account stays, the old name is not kept.
+    again = login_with_telegram(engine, sender={key: value for key, value in ALIYA.items() if key != "username"})
+    assert (again["created_at"], again["telegram_username"]) == (first["created_at"], None)
+    assert len(customers(engine)) == 1
+
+
+def test_sharing_the_phone_again_keeps_the_one_account(client, engine) -> None:
+    first = login_with_telegram(engine)
+    bot = Bot(engine)
+    # The same number again, or a new Telegram number: no second account, no crash.
+    bot.message(contact={"phone_number": "998901112233", "user_id": ALIYA["id"]})
+    _, text, _ = bot.message(contact={"phone_number": "998905556677", "user_id": ALIYA["id"]})
+    assert "Tayyor" in text
+    (only,) = customers(engine)
+    assert (only.telegram_id, only.phone) == (ALIYA["id"], first["phone"])
+
+
+def test_a_new_telegram_account_with_the_same_phone_opens_the_old_account(client, engine) -> None:
+    first = login_with_telegram(engine)
+    new_telegram = {**ALIYA, "id": 7770001, "username": "aliya_k2"}
+    again = login_with_telegram(engine, sender=new_telegram)
+    assert again["created_at"] == first["created_at"]  # orders, garage and addresses are all still there
+    (only,) = customers(engine)
+    assert (only.telegram_id, only.telegram_username) == (7770001, "aliya_k2")
+    # The old Telegram account no longer opens it.
+    with Session(engine) as session:
+        assert session.scalar(select(Customer).where(Customer.telegram_id == ALIYA["id"])) is None
+
+
+def test_a_username_belongs_to_one_account_only(client, engine) -> None:
+    login_with_telegram(engine)
+    # Aliya gives up @aliya_k and Bobur takes it (Telegram allows that); he has not logged in
+    # since, so Aliya's account still shows it. When Bobur logs in, it moves to him.
+    bobur = {"id": 6662222, "first_name": "Bobur", "username": "Aliya_K", "language_code": "uz"}
+    login_with_telegram(engine, sender=bobur, phone="998907778899")
+    aliya, bob = customers(engine)
+    assert (aliya.telegram_username, bob.telegram_username) == (None, "Aliya_K")
+    assert len({customer.telegram_id for customer in (aliya, bob)}) == 2

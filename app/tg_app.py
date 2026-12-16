@@ -34,6 +34,7 @@ from app.accounts import (
     _refuse,
     _set_cookie,
     account_out,
+    link_telegram,
 )
 from app.config import get_settings
 from app.models import Customer, CustomerOrder, FulfillmentGroup, Supplier
@@ -246,7 +247,7 @@ def me(request: Request, response: Response, session: SessionDep, customer: Cust
     if customer is None:
         return out
     if user is not None:
-        customer.telegram_username = user.get("username") or customer.telegram_username
+        link_telegram(session, customer, user["id"], user.get("username"))
         if customer.language is None:
             customer.language = out.language
         session.commit()

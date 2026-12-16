@@ -189,6 +189,23 @@ def claim_browser(session: Session, customer: Customer, session_id: str | None) 
     return moved
 
 
+def link_telegram(session: Session, customer: Customer, telegram_id: int, username: str | None) -> None:
+    """Put a Telegram account on a buyer's account.
+
+    The Telegram id finds the account every time, whatever its @username is now. The
+    username is kept as Telegram shows it today (None once dropped), and taken off any other
+    account still showing it: Telegram gives a freed username to someone else.
+    """
+    username = (username or "").strip().lstrip("@")[:64] or None
+    if username is not None:
+        stale = update(Customer).where(func.lower(Customer.telegram_username) == username.lower())
+        if customer.id is not None:
+            stale = stale.where(Customer.id != customer.id)
+        session.execute(stale.values(telegram_username=None))
+    customer.telegram_id = telegram_id
+    customer.telegram_username = username
+
+
 def owns(customer: Customer | None, session_id: str | None, row) -> bool:
     """Whether a buyer (this browser, or their account) may see an order or reservation."""
     if customer is not None and row.customer_id == customer.id:

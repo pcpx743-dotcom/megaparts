@@ -43,6 +43,7 @@ from app.accounts import (
     _set_cookie,
     account_out,
     claim_browser,
+    link_telegram,
     normalize_phone,
 )
 from app.config import get_settings
@@ -63,7 +64,6 @@ TEXT = {
         "share": "MegaParts’ga kirish uchun telefon raqamingizni yuboring (pastdagi tugma). Telegram raqam sizniki ekanini tasdiqlaydi.",
         "share_button": "📱 Telefon raqamni yuborish",
         "own_only": "Faqat o‘zingizning raqamingizni pastdagi tugma bilan yuboring.",
-        "taken": "Bu raqam boshqa Telegram akkauntiga ulangan. MegaParts bilan bog‘laning.",
         "bad_phone": "Bu raqamni o‘qib bo‘lmadi. MegaParts bilan bog‘laning.",
         "start_on_site": "Kirish uchun saytda «Telegram orqali kirish» tugmasini bosing.",
         "code": "MegaParts’ga kirish kodi: {code}\n\nUni saytdagi oynaga yozing. Kod 10 daqiqa amal qiladi.\n⚠️ Kodni hech kimga bermang: MegaParts xodimlari uni so‘ramaydi.",
@@ -78,7 +78,6 @@ TEXT = {
         "share": "Чтобы войти в MegaParts, отправьте свой номер телефона (кнопка ниже). Telegram подтвердит, что номер ваш.",
         "share_button": "📱 Отправить номер телефона",
         "own_only": "Отправьте, пожалуйста, свой номер кнопкой ниже.",
-        "taken": "Этот номер привязан к другому аккаунту Telegram. Свяжитесь с MegaParts.",
         "bad_phone": "Не удалось прочитать номер. Свяжитесь с MegaParts.",
         "start_on_site": "Чтобы войти, нажмите на сайте «Войти через Telegram».",
         "code": "Код для входа в MegaParts: {code}\n\nВведите его на сайте. Код действует 10 минут.\n⚠️ Никому не сообщайте код: сотрудники MegaParts его не спрашивают.",
@@ -157,8 +156,8 @@ def handle_update(session: Session, update: dict, send: Send) -> None:
         login.telegram_id = telegram_id
         session.commit()
         customer = session.scalar(select(Customer).where(Customer.telegram_id == telegram_id))
-        if customer is not None:
-            customer.telegram_username = sender.get("username") or customer.telegram_username
+        if customer is not None:  # their account, every time: found by the Telegram id
+            link_telegram(session, customer, telegram_id, sender.get("username"))
             _send_code(session, login, customer, chat_id, language, send)
             return
         keyboard = {"keyboard": [[{"text": _text(language, "share_button"), "request_contact": True}]],
@@ -183,18 +182,20 @@ def handle_update(session: Session, update: dict, send: Send) -> None:
         if phone is None:
             send(chat_id, _text(language, "bad_phone"), {"remove_keyboard": True})
             return
-        customer = session.scalar(select(Customer).where(Customer.phone == phone))
-        if customer is not None and customer.telegram_id not in (None, telegram_id):
-            send(chat_id, _text(language, "taken"), {"remove_keyboard": True})
-            return
+        # One person, one account. This Telegram's account if it has one (whatever number it
+        # sends now); else the account with this number, which moves to this Telegram when the
+        # buyer has a new Telegram account: Telegram vouches the number is theirs today.
+        customer = session.scalar(select(Customer).where(Customer.telegram_id == telegram_id))
+        if customer is None:
+            customer = session.scalar(select(Customer).where(Customer.phone == phone))
         if customer is None:
             name = " ".join(filter(None, [sender.get("first_name"), sender.get("last_name")])).strip()
             customer = Customer(phone=phone, name=(name or phone)[:200], password_hash=None,
                                 session_version=1, garage=[], favourite_sellers=[], created_at=_now())
             session.add(customer)
-        customer.telegram_id = telegram_id
-        customer.telegram_username = sender.get("username")
-        customer.phone_verified = True  # Telegram vouches the number is theirs
+        link_telegram(session, customer, telegram_id, sender.get("username"))
+        if customer.phone == phone:
+            customer.phone_verified = True  # Telegram vouches the number is theirs
         session.flush()
         if login is not None:
             _send_code(session, login, customer, chat_id, language, send)

@@ -1428,6 +1428,12 @@ class Customer(Base):
     """A buyer's account: phone number and password, with what they keep on the site."""
 
     __tablename__ = "customers"
+    __table_args__ = (
+        # A Telegram @username belongs to one account at a time (aliya_k and Aliya_K are the same).
+        Index("uq_customers_telegram_username", func.lower(text("telegram_username")), unique=True,
+              postgresql_where=text("telegram_username IS NOT NULL"),
+              sqlite_where=text("telegram_username IS NOT NULL")),
+    )
 
     id: Mapped[int] = mapped_column(BIGINT_PK, primary_key=True, autoincrement=True)
     # +998901234567: the login.
@@ -1437,6 +1443,8 @@ class Customer(Base):
     password_hash: Mapped[str | None] = mapped_column(String(300))
     # Confirmed when Telegram shares the number (app/telegram_login.py), or later by SMS.
     phone_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    # The Telegram user id is the account's key in Telegram: it never changes. The @username
+    # can be changed or dropped, and then taken by someone else, so it is only shown.
     telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True)
     telegram_username: Mapped[str | None] = mapped_column(String(64))
     # Order news in the bot (app/tg_app.py), and the language the bot writes in (uz, ru, en).

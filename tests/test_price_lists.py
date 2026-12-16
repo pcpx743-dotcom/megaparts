@@ -439,3 +439,88 @@ def test_a_makers_article_in_the_brand_column_is_split_off(engine) -> None:
         sellers = {offer.supplier.name for offer in seals[0].supplier_offers}
         assert sellers == {"BOS-KOS", "KOREA"}
         assert "KOS-1303" not in set(session.scalars(select(Brand.name)))
+
+
+# A list like UHUD's: only a name and a price, the brand and the number written into the name.
+UHUD = workbook([
+    ["Наименование", "Цена"],
+    ["Бензин насос зборе Матиз 96298305-N/WSM", 25],
+    ["Бензин насос кришка ТАРА Матиз 96298305-1 -N/WSM", 2.69],
+    ["Абратни клапн Матиз 96298305S-N/WSM", 2.75],
+    ["Галофка пракладка Нексия 96181217 SEUL", 0.76],
+    ["Галофка пракладка Нексия 96181217 SEUL", 0.76],
+    ["Наконечник Нексия CEKD-1 R/L СТR", 4.7],
+    ["Амортизатор Нексия олди 96394572-L 96394573-R Таан", 30],
+    ["Амортизатор Нексия олди факат бир томон 96394572-L Таан", 9],
+    ["Рашширителни бачок Нексия 96428796 UZB", 3.48],
+    ["Рашширителни бачок Нексия 96428796 UZB", 3.9],
+    ["Ричаг Ласетти 96391856 R-N/WSM", 7],
+    ["Дворни шотка 16", 1.43],
+    ["Дворни шотка 18", 1.43],
+])
+
+
+def test_names_with_the_brand_and_number_inside_are_read_whole() -> None:
+    assert part_numbers("13579020LEVEL-WSM") == ["13579020"]
+    # The spellings sellers use for the words the rules know.
+    for name, type_id in (
+        ("Подшивник Дамас олди 28580042 GMB", "CAT-SUS-HUB"),
+        ("Галофка пракладка Матиз 94580082 SEUL", "CAT-ENG-HGSK"),
+        ("Главный тормиз Ласетти 96418831 AVTOJON", "CAT-BRK-MCYL"),
+        ("Рабочий тормиз Кобалт 21052352A-CAYMONT", "CAT-BRK-WCYL"),
+        ("Гидронасос Ласетти 96409001 CAYMONT", "CAT-STR-PUMP"),
+        ("Дворни бачок Матиз 96562981 УЗБ", "CAT-BODY-WMECH"),
+        ("Ойна клучател 4 тали Спарк 96942497 GM", "CAT-EL-SW"),
+        ("Бакавой ойна Ласетти 96546911-L AVTOJON", "CAT-BODY-MIRROR"),
+        ("Шестрна Дамас 4 скорс 94582220-WSM", "CAT-DRV-GBX"),
+        ("Сапун клапн Ласетти 1.6 5288 WSM", "CAT-ENG-OTHER"),
+    ):
+        assert read_part_name(name).type_id == type_id, name
+    cover = read_part_name("Кришка клапн Кобалт 25187419-N/WSM")
+    assert (cover.type_id, cover.subtype[2]) == ("CAT-ENG-OTHER", "Valve cover")
+    # A number per side is a pair; "R/L" or "LH/RH" alone is one part for either side.
+    assert read_part_name("Амортизатор олди 52085428-L  52085427-R Таан").side == "both"
+    assert read_part_name("Наконечник Дамас CEKD-6 R/L CTR").side is None
+    assert read_part_name("NAKANECHNIK LH/RH 96275018/5019").side is None
+
+
+def test_a_list_of_names_only_keeps_different_parts_apart(engine) -> None:
+    with Session(engine) as session:
+        uhud = supplier_by_name(session, "UHUD")
+        result = import_price_list(session, uhud, UHUD, "uhud.xlsx", RECEIVED)
+        session.commit()
+        offers = {
+            offer.source_reference.rsplit(":", 1)[1]: offer
+            for offer in session.scalars(select(SupplierOffer).where(SupplierOffer.supplier_id == uhud.id))
+        }
+        product = {row: offers[row].product for row in offers}
+        # The brand written at the end of the name, Cyrillic look-alikes included.
+        assert product["2"].brand.name == "NEW WEISMO"
+        assert product["5"].brand.name == "SEOUL GASKET"
+        assert product["7"].brand.name == "CTR"
+        assert product["8"].brand.name == "TAAN"
+        # The pump, its cap and the check valve share the bare number but are three parts;
+        # only the pump has the carmaker number, the others the seller's own codes.
+        assert len({product["2"].id, product["3"].id, product["4"].id}) == 3
+        numbers = {row: {ref.number: ref.type for ref in product[row].reference_numbers}
+                   for row in ("2", "3", "4")}
+        assert numbers == {"2": {"96298305": "OE"}, "3": {"96298305-1": "SUPPLIER_SKU"},
+                           "4": {"96298305S": "SUPPLIER_SKU"}}
+        # The same row twice is one offer; the same name at another price is another part.
+        assert "6" not in offers
+        assert product["10"].id != product["11"].id
+        reasons = [item.review_reason for item in session.scalars(select(CatalogReviewItem))]
+        assert any("boshqa narxda" in reason for reason in reasons)
+        # Without a part number, the same price is not enough: the seller wrote another size.
+        assert product["13"].id != product["14"].id
+        # A left-and-right pair is not the single left shock.
+        assert product["8"].id != product["9"].id
+        sides = {row: {a.attribute_code: a.value for a in product[row].attributes}.get("side")
+                 for row in ("8", "9", "12")}
+        assert sides == {"8": "BOTH", "9": "LEFT", "12": "RIGHT"}
+        assert product["8"].name.endswith("chap va o'ng")
+        assert result.products_created == 12
+
+        # The same list again finds the same parts and makes no new ones.
+        again = import_price_list(session, uhud, UHUD, "uhud-2.xlsx", RECEIVED)
+        assert (again.products_created, again.offers_created, again.offers_closed) == (0, 0, 0)

@@ -1850,9 +1850,10 @@ async function renderTrustBar() {
     parts ? ["parts", t("trustParts", parts), t("trustPartsText")] : null,
     ["telegram", t("trustTelegram"), t("trustTelegramText")],
   ].filter(Boolean);
+  // A plain strip of the shop's promises: a small icon beside each title, the detail under it.
   bar.replaceChildren(...items.map(([kind, title, text]) => el("div", { class: "trust-pill" }, [
-    el("span", { class: `trust-pill-icon is-${kind}`, html: TRUST_ICONS[kind] }),
-    el("span", { class: "trust-pill-text" }, [el("strong", { text: title }), el("span", { text: text })]),
+    el("strong", { class: "trust-pill-title" }, [el("span", { class: "trust-pill-icon", html: TRUST_ICONS[kind] }), title]),
+    el("span", { class: "trust-pill-text", text }),
   ])));
 }
 
@@ -4030,13 +4031,14 @@ function renderDetail() {
   const back = el("nav", { class: "breadcrumbs detail-crumbs", "aria-label": t("breadcrumbs") },
     crumbs.flatMap((crumb, index) => (index ? [el("span", { class: "crumb-separator", "aria-hidden": "true", text: "›" }), crumb] : [crumb])));
 
-  const facts = [[t("partType"), localName(item.category)], [t("position"), item.position && (t(item.position) || item.position)], [t("side"), item.side && (t(item.side) || item.side)], [t("origin"), CatalogText.originLabel(item.origin, lang)], [t("filterQuality"), item.quality && item.quality !== "OTHER" ? t(`quality${item.quality}`) : null],
+  const facts = [[t("position"), item.position && (t(item.position) || item.position)], [t("side"), item.side && (t(item.side) || item.side)], // Origin only when there is no quality line: "Analog" and "Analog (China)" say the same.
+    [t("origin"), item.quality && item.quality !== "OTHER" ? null : CatalogText.originLabel(item.origin, lang)], [t("filterQuality"), item.quality && item.quality !== "OTHER" ? t(`quality${item.quality}`) : null],
     // The part's attributes read from sellers' names (repair size, outer/inner, gearbox…).
     ...(item.attributes || [])
       .filter((attribute) => ["repair_size", "placement", "transmission", "engine_type", "spec_code"].includes(attribute.attribute_code))
       .map((attribute) => [t(`attr_${attribute.attribute_code}`), t(`val_${attribute.value}`) || attribute.value])]
     .filter(([, value]) => value)
-    .map(([label, value]) => el("div", { class: "fact" }, [el("span", { text: label }), el("strong", { text: value })]));
+    .map(([label, value]) => el("div", {}, [el("dt", { text: label }), el("dd", { text: value })]));
 
   // Each number says what it is: the carmaker's, the part maker's, or a seller's own code.
   const references = sortedNumbers(item).length
@@ -4128,10 +4130,12 @@ function renderDetail() {
             el("dd", { text: sellerNames(offerItems).join(", ") }),
           ]) : null,
           el("div", {}, [el("dt", { text: t("brand") }), el("dd", { text: brandLabel(item.brand) })]),
+          ...facts,
         ]),
+        // The OEM number and whether it fits the buyer's car sit beside the photo, not below it.
+        el("div", { class: "detail-top-facts" }, [oemBlock(item), verdictNode(fitVerdict(item))]),
       ]),
     ]),
-    el("div", { class: "detail-top-facts" }, [oemBlock(item), verdictNode(fitVerdict(item))]),
     el("nav", { class: "detail-nav", "aria-label": t("navLabel") }, sectionLinks.map(([id, label]) => el("a", {
       href: `#${id}`,
       class: "detail-nav-link",
@@ -4142,9 +4146,11 @@ function renderDetail() {
 
   const main = el("article", { class: "detail-main" }, [
     qualityChoices(item),
-    facts.length ? el("div", { class: "facts" }, facts) : null,
-    el("section", { class: "detail-section", id: "detail-numbers" }, [el("h3", { text: t("referenceNumbers") }), el("div", { class: "reference-list" }, references), analogList]),
-    el("section", { class: "detail-section", id: "detail-cars" }, [el("h3", { text: t("fitments") }), el("div", { class: "fitment-list" }, cars)]),
+    // Numbers and cars are short lists: side by side, not a half-empty row each.
+    el("div", { class: "detail-pair" }, [
+      el("section", { class: "detail-section", id: "detail-numbers" }, [el("h3", { text: t("referenceNumbers") }), el("div", { class: "reference-list" }, references), analogList]),
+      el("section", { class: "detail-section", id: "detail-cars" }, [el("h3", { text: t("fitments") }), el("div", { class: "fitment-list" }, cars)]),
+    ]),
     fitFeedback(item),
     askSellerBox(item, offerItems),
     alternatives,
