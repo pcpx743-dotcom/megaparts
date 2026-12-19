@@ -45,6 +45,19 @@ Every catalog model name (for example `nexia` → Daewoo Nexia) is also recogniz
 vehicle automatically; models shorter than four characters (`K5`, `X70`) are skipped as too
 ambiguous.
 
+### Shop pages
+
+The storefront (`index.html`) loads `shop-base.css` and then `shop.css`, its layout. Admin pages,
+the seller panel and the seller's page use `styles.css`, so neither side changes the other.
+
+- **Filters:** `/api/v1/search` takes `position` (`FRONT`, `REAR`), `seller` (id) and `in_stock`
+  besides `brand` and `quality`. The answer's counts (`position_counts`, `seller_facets`,
+  `in_stock_count`, …) follow the other filters, so each count is what choosing it would show.
+  "Show more" asks for the next page with `offset`; pilot analytics count only the first page.
+- **Photos:** the seller's own (`app/media.py`) come first, then the `Media` sheet of the
+  workbook (`product_media`; only `https://` addresses and `/static/` files), then the sample
+  picture of the part type in `app/static/cat/`, marked as a sample on the part page.
+
 ### Typo tolerance
 
 Customers find parts even when they misspell them. Before any correction, search already

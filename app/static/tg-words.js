@@ -373,3 +373,35 @@ window.TG_WORDS = {
     changeSaved: "Changed",
   },
 };
+
+// The shop's pages: filters, fit, part details.
+Object.assign(window.TG_WORDS.uz, {
+  addCarTitle: "Mashina qo‘shing", addCarSub: "Faqat mos detallarni ko‘rasiz", changeCar: "Mashinani o‘zgartirish",
+  filters: "Filtrlar", clear: "Tozalash", makers: "Ishlab chiqaruvchi", placeLabel: "O‘rnatish joyi", sellerLabel: "Sotuvchi", qualityLabel: "Sifat",
+  onlyInStock: "Faqat mavjud", sortLabel: "Saralash", sortRelevance: "Mosligi bo‘yicha", sortPrice: "Avval arzon", showFound: (n) => `${n} ta detalni ko‘rsatish`,
+  FRONT: "Oldi", REAR: "Orqa", LEFT: "Chap", RIGHT: "O‘ng",
+  fitYes: "Mashinangizga mos", fitNo: "Mashinangiz ro‘yxatda yo‘q", fitCheck: "Mosligini tekshiring", fitUnknownTitle: "Moslik tekshirilmagan", fitNoCar: "Mosligini bilish uchun mashina tanlang",
+  fitAsk: "OEM raqamini solishtiring yoki sotuvchidan so‘rang", about: "Detal haqida", more: "Batafsil ko‘rsatish", less: "Kamroq ko‘rsatish",
+  partType: "Detal turi", side: "Tomoni", weight: "Og‘irligi", lengthMm: "Uzunligi", widthMm: "Eni", heightMm: "Balandligi", kg: "kg", mm: "mm", years: "Yillar",
+  otherSellers: "Boshqa sotuvchilar", toBasket: "Savatga", openBasket: "Savatga o‘tish", outOfStock: "Tugagan", photos: "Rasmlar",
+});
+Object.assign(window.TG_WORDS.ru, {
+  addCarTitle: "Добавьте машину", addCarSub: "Увидите только подходящие детали", changeCar: "Изменить машину",
+  filters: "Фильтры", clear: "Сбросить", makers: "Производитель", placeLabel: "Место установки", sellerLabel: "Продавец", qualityLabel: "Качество",
+  onlyInStock: "Только в наличии", sortLabel: "Сортировка", sortRelevance: "По соответствию", sortPrice: "Сначала дешевле", showFound: (n) => `Показать детали: ${n}`,
+  FRONT: "Перед", REAR: "Зад", LEFT: "Левый", RIGHT: "Правый",
+  fitYes: "Подходит к вашей машине", fitNo: "Вашей машины нет в списке", fitCheck: "Проверьте совместимость", fitUnknownTitle: "Совместимость не проверена", fitNoCar: "Выберите машину, чтобы проверить совместимость",
+  fitAsk: "Сравните номер OEM или спросите продавца", about: "О детали", more: "Показать подробнее", less: "Свернуть",
+  partType: "Тип детали", side: "Сторона", weight: "Вес", lengthMm: "Длина", widthMm: "Ширина", heightMm: "Высота", kg: "кг", mm: "мм", years: "Годы",
+  otherSellers: "Другие продавцы", toBasket: "В корзину", openBasket: "Открыть корзину", outOfStock: "Нет в наличии", photos: "Фото",
+});
+Object.assign(window.TG_WORDS.en, {
+  addCarTitle: "Add your car", addCarSub: "See only the parts that fit", changeCar: "Change car",
+  filters: "Filters", clear: "Clear", makers: "Maker", placeLabel: "Fitting position", sellerLabel: "Seller", qualityLabel: "Quality",
+  onlyInStock: "In stock only", sortLabel: "Sort", sortRelevance: "Best match", sortPrice: "Cheapest first", showFound: (n) => `Show ${n} parts`,
+  FRONT: "Front", REAR: "Rear", LEFT: "Left", RIGHT: "Right",
+  fitYes: "Fits your car", fitNo: "Your car is not in the list", fitCheck: "Check the fit", fitUnknownTitle: "Fit not checked", fitNoCar: "Choose your car to check the fit",
+  fitAsk: "Compare the OEM number or ask the seller", about: "About the part", more: "Show details", less: "Show less",
+  partType: "Part type", side: "Side", weight: "Weight", lengthMm: "Length", widthMm: "Width", heightMm: "Height", kg: "kg", mm: "mm", years: "Years",
+  otherSellers: "Other sellers", toBasket: "Add to basket", openBasket: "Open basket", outOfStock: "Out of stock", photos: "Photos",
+});

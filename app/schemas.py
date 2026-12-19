@@ -25,6 +25,9 @@ class VehicleOut(BaseModel):
     generation: str | None
     year_from: int | None = None
     year_to: int | None = None
+    displacement_cc: int | None = None
+    power_kw: int | None = None
+    engine_code: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -146,6 +149,8 @@ class ProductSearchResult(BaseModel):
     match_path: list[str] = []
     # One seller's offer: search lists each seller's part as its own card.
     offer_id: int | None = None
+    # The part's main photo, when the catalog has one.
+    image: str | None = None
 
 
 class BrandFacetOut(BaseModel):
@@ -177,9 +182,13 @@ class SearchResponse(BaseModel):
     total: int
     # Matches per part type across every page, for "narrow down by part type".
     category_counts: dict[str, int] = Field(default_factory=dict)
-    # Matches per brand and per quality grade, before those two filters apply.
+    # Matches per brand and per quality grade: each follows the other filters, not itself.
     brand_facets: list[BrandFacetOut] = Field(default_factory=list)
     quality_counts: dict[str, int] = Field(default_factory=dict)
+    # The same for where the part goes (FRONT, REAR), the seller, and cards in stock.
+    position_counts: dict[str, int] = Field(default_factory=dict)
+    seller_facets: list[BrandFacetOut] = Field(default_factory=list)
+    in_stock_count: int = 0
     items: list[ProductSearchResult]
     # The typed code is a real part we do not have yet: what it is, so the buyer knows.
     catalogue_part: CataloguePartOut | None = None
@@ -193,6 +202,9 @@ class ProductAttributeOut(BaseModel):
     attribute_code: str
     value: str
     unit: str | None = None
+    # The attribute's own name in the part type's list; None when it has none.
+    name_uz: str | None = None
+    name_ru: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -267,6 +279,14 @@ class ProductDetail(BaseModel):
     country_of_origin: str | None = None
     # Category attributes such as repair_size, placement, transmission, engine_type.
     attributes: list[ProductAttributeOut] = Field(default_factory=list)
+    unit: str | None = None
+    weight_kg: Decimal | None = None
+    length_mm: Decimal | None = None
+    width_mm: Decimal | None = None
+    height_mm: Decimal | None = None
+    ean: str | None = None
+    # Photos, the main one first; empty until the catalog has them.
+    images: list[str] = Field(default_factory=list)
     reservation_count: int = 0
     alternatives: list[RelatedProductOut] = Field(default_factory=list)
     complete_the_job: list[RelatedProductOut] = Field(default_factory=list)

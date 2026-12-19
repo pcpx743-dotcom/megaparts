@@ -8,7 +8,16 @@ from sqlalchemy import and_, exists, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.crossref import Match, linked_matches
-from app.models import Brand, Category, Fitment, Product, SupplierOffer, Vehicle
+from app.models import (
+    Brand,
+    Category,
+    CategoryAttribute,
+    Fitment,
+    Product,
+    ProductMedia,
+    SupplierOffer,
+    Vehicle,
+)
 from app.normalization import normalize_code, normalize_text
 from app.oem_reference import known_part
 from app.offers import active_sorted_offers, offer_out, on_sale
@@ -24,6 +33,7 @@ from app.schemas import (
     BrandFacetOut,
     CataloguePartOut,
     CategoryOut,
+    ProductAttributeOut,
     ProductDetail,
     ProductSearchResult,
     SearchResponse,
@@ -443,6 +453,9 @@ def search_products(
     quality: str | None = None,
     sort: str = "relevance",
     per_seller: bool = False,
+    position: str | None = None,
+    seller_id: int | None = None,
+    in_stock: bool = False,
 ) -> SearchResponse:
     vocabulary = load_vocabulary(session)
     parsed, ranked, filter_applied = _rank(session, query, vocabulary, vehicle_ids, category_ids)
@@ -465,23 +478,46 @@ def search_products(
         if fallback:
             corrected_query, (parsed, ranked, filter_applied) = fallback
 
-    # Brand and quality narrow the list; their own counts are taken before, so the buyer
-    # can switch between them.
-    # With per_seller, every count is of cards: one per seller's offer.
-    counted = _per_seller(ranked) if per_seller else [(item, None) for item in ranked]
-    brand_counts = Counter(item.product.brand_id for item, _ in counted if item.product.brand)
-    brand_names = {item.product.brand_id: item.product.brand.name for item in ranked
-                   if item.product.brand}
-    quality_counts = Counter(quality_tier(item.product) for item, _ in counted)
-    if brand_id is not None:
-        ranked = [item for item in ranked if item.product.brand_id == brand_id]
-    if quality:
-        ranked = [item for item in ranked if quality_tier(item.product) == quality]
+    # With per_seller, every row and count is a card: one per seller's offer.
+    cards = _per_seller(ranked) if per_seller else [(item, None) for item in ranked]
+    filters = {
+        "brand": lambda row: brand_id is None or row[0].product.brand_id == brand_id,
+        "quality": lambda row: not quality or quality_tier(row[0].product) == quality,
+        "position": lambda row: not position or row[0].product.position == position,
+        "offer": lambda row: (seller_id is None and not in_stock)
+        or _offered(row, seller_id, in_stock),
+    }
+
+    def narrowed(*without: str) -> list[tuple[ScoredProduct, SupplierOffer | None]]:
+        tests = [test for name, test in filters.items() if name not in without]
+        return [row for row in cards if all(test(row) for test in tests)]
+
+    # Each filter's counts follow the other filters but not itself, so the buyer can switch
+    # between its choices and every count is what choosing it would show.
+    brand_rows = [item.product for item, _ in narrowed("brand") if item.product.brand]
+    brand_counts = Counter(product.brand_id for product in brand_rows)
+    brand_names = {product.brand_id: product.brand.name for product in brand_rows}
+    quality_counts = Counter(quality_tier(item.product) for item, _ in narrowed("quality"))
+    position_counts = Counter(
+        item.product.position for item, _ in narrowed("position") if item.product.position
+    )
+    seller_names: dict[int, str] = {}
+    seller_counts: Counter[int] = Counter()
+    in_stock_count = 0
+    for row in narrowed("offer"):
+        offers = [row[1]] if row[1] else [] if per_seller else active_sorted_offers(
+            row[0].product.supplier_offers
+        )
+        in_stock_count += _offered(row, seller_id, True)
+        sellers = {offer.supplier for offer in offers if not in_stock or _in_stock(offer)}
+        for seller in sellers:
+            seller_names[seller.id] = seller.name
+            seller_counts[seller.id] += 1
+
+    rows = narrowed()
     if sort == "price":
-        ranked = sorted(ranked, key=lambda item: _lowest_price(item.product))
-    rows = _per_seller(ranked) if per_seller else [(item, None) for item in ranked]
-    if per_seller and sort == "price":
-        rows.sort(key=lambda row: _offer_price(row[1]))
+        rows.sort(key=lambda row: _offer_price(row[1]) if per_seller
+                  else _lowest_price(row[0].product))
 
     page = rows[offset : offset + limit]
     group_distribution = {
@@ -489,7 +525,9 @@ def search_products(
         for group in ("EXACT", "COMPATIBLE", "RELATED")
     }
     popularity = reservation_counts(session, list({item.product.id for item, _ in page}))
-    items = [_product_search_out(item, popularity.get(item.product.id, 0), offer)
+    images = product_images(session, {item.product.id for item, _ in page})
+    items = [_product_search_out(item, popularity.get(item.product.id, 0), offer,
+                                 next(iter(images.get(item.product.id, [])), None))
              for item, offer in page]
     debug = None
     if include_debug:
@@ -555,12 +593,82 @@ def search_products(
             for brand, count in brand_counts.most_common(12)
         ],
         quality_counts=dict(quality_counts),
+        position_counts=dict(position_counts),
+        seller_facets=[
+            BrandFacetOut(id=seller, name=seller_names[seller], count=count)
+            for seller, count in seller_counts.most_common(12)
+        ],
+        in_stock_count=in_stock_count,
         items=items,
         catalogue_part=catalogue_part,
         search_debug=debug,
         parsed_query_internal=parsed.public_dict(),
         result_group_distribution_internal=group_distribution,
     )
+
+
+def _in_stock(offer: SupplierOffer) -> bool:
+    return offer.stock_qty is not None and offer.stock_qty > 0
+
+
+def _offered(
+    row: tuple[ScoredProduct, SupplierOffer | None], seller_id: int | None, in_stock: bool
+) -> bool:
+    """Whether the row's offer (or any offer, without one) is this seller's and in stock."""
+    item, offer = row
+    offers = [offer] if offer else active_sorted_offers(item.product.supplier_offers)
+    return any(
+        (seller_id is None or entry.supplier_id == seller_id)
+        and (not in_stock or _in_stock(entry))
+        for entry in offers
+    )
+
+
+def product_images(session: Session, product_ids: set[str]) -> dict[str, list[str]]:
+    """Photo addresses per part, the main one first. Only web addresses and the site's own
+    files: the catalog workbook can also hold paths on someone's computer."""
+    if not product_ids:
+        return {}
+    media = session.scalars(
+        select(ProductMedia)
+        .where(ProductMedia.product_id.in_(product_ids))
+        .order_by(ProductMedia.is_primary.desc(), ProductMedia.id)
+    )
+    images: dict[str, list[str]] = {}
+    for entry in media:
+        address = entry.url_or_path.strip()
+        own_file = address.startswith("/static/")
+        if "VIDEO" in entry.media_type.upper() or not (address.startswith("https://") or own_file):
+            continue
+        images.setdefault(entry.product_id, []).append(address)
+    return images
+
+
+def _attributes_out(session: Session, product: Product) -> list[ProductAttributeOut]:
+    """The part's attributes in its part type's order, with the names staff gave them."""
+    known = {
+        entry.attribute_code: entry
+        for entry in session.scalars(
+            select(CategoryAttribute).where(CategoryAttribute.category_id == product.category_id)
+        )
+    } if product.category_id else {}
+
+    def order(attribute) -> tuple:
+        entry = known.get(attribute.attribute_code)
+        rank = entry.sort_order if entry and entry.sort_order is not None else 999
+        return (rank, attribute.attribute_code)
+
+    result = []
+    for attribute in sorted(product.attributes, key=order):
+        entry = known.get(attribute.attribute_code)
+        result.append(ProductAttributeOut(
+            attribute_code=attribute.attribute_code,
+            value=attribute.value,
+            unit=attribute.unit or (entry.unit if entry else None),
+            name_uz=entry.name_uz if entry else None,
+            name_ru=entry.name_ru if entry else None,
+        ))
+    return result
 
 
 def _lowest_price(product: Product) -> tuple:
@@ -592,7 +700,14 @@ def get_product_detail(
         reservation_count=reservation_counts(session, [product.id]).get(product.id, 0),
         quality=quality_tier(product),
         country_of_origin=product.country_of_origin,
-        attributes=sorted(product.attributes, key=lambda attribute: attribute.attribute_code),
+        attributes=_attributes_out(session, product),
+        unit=product.unit,
+        weight_kg=product.weight_kg,
+        length_mm=product.length_mm,
+        width_mm=product.width_mm,
+        height_mm=product.height_mm,
+        ean=product.ean,
+        images=product_images(session, {product.id}).get(product.id, []),
         alternatives=alternatives(session, product, vehicle_ids),
         complete_the_job=complete_the_job(session, product, vehicle_ids),
         fit_reports=fit_report_summary(session, product.id),
@@ -614,7 +729,8 @@ def get_product_detail(
 
 
 def _product_search_out(
-    item: ScoredProduct, reservation_count: int = 0, offer: SupplierOffer | None = None
+    item: ScoredProduct, reservation_count: int = 0, offer: SupplierOffer | None = None,
+    image: str | None = None,
 ) -> ProductSearchResult:
     offers = ([offer_out(offer)] if offer is not None
               else [offer_out(entry) for entry in active_sorted_offers(item.product.supplier_offers)])
@@ -643,6 +759,7 @@ def _product_search_out(
         match=item.match.kind if item.match else None,
         match_path=item.match.path if item.match else [],
         offer_id=offer.id if offer is not None else None,
+        image=image,
     )
 
 
@@ -660,16 +777,18 @@ def _offer_price(offer: SupplierOffer | None) -> tuple:
 
 def product_search_out(product: Product) -> ProductSearchResult:
     """A part in the shape search results use, for lists that are not a search."""
-    return _product_search_out(
-        ScoredProduct(
-            product=product,
-            score=0,
-            scoring={},
-            result_group="EXACT",
-            matched_vehicle=None,
-            matched_product_terms=[],
-            matched_position=None,
-            matched_side=None,
-            fitment_match=None,
-        )
+    return _product_search_out(_plain(product))
+
+
+def _plain(product: Product) -> ScoredProduct:
+    return ScoredProduct(
+        product=product,
+        score=0,
+        scoring={},
+        result_group="EXACT",
+        matched_vehicle=None,
+        matched_product_terms=[],
+        matched_position=None,
+        matched_side=None,
+        fitment_match=None,
     )

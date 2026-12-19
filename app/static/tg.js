@@ -40,6 +40,8 @@ const ICON = {
   check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',
   copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="11.5" height="11.5" rx="2"/><path d="M15.5 8V5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5H8"/></svg>',
+  filter: '<svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
   part: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M6 18l2.1-2.1M15.9 8.1 18 6"/></svg>',
 };
 
@@ -237,10 +239,10 @@ const OPEN_RESERVATIONS = ["REQUESTED", "CONFIRMED", "READY"];
 let basket = readJson("megaparts_tg_basket", []).filter((entry) => entry && entry.offer_id && entry.product_id);
 const saveBasket = () => { storage.set("megaparts_tg_basket", JSON.stringify(basket)); updateTabCounts(); };
 const inBasket = (offerId) => basket.find((entry) => entry.offer_id === offerId);
-function addToBasket(offerId, productId) {
+function addToBasket(offerId, productId, quantity = 1) {
   const entry = inBasket(offerId);
-  if (entry) entry.quantity = Math.min(entry.quantity + 1, 99);
-  else basket.push({ offer_id: offerId, product_id: productId, quantity: 1 });
+  if (entry) entry.quantity = Math.min(entry.quantity + quantity, 99);
+  else basket.push({ offer_id: offerId, product_id: productId, quantity });
   saveBasket();
   haptic("success");
   toast(t("added"));
@@ -537,20 +539,63 @@ function searchForm(value = "") {
     if (!query) return;
     input.blur();
     const top = nav.stack[nav.stack.length - 1];
-    if (top && top.kind === "results" && !top.category) { top.q = query; top.data = undefined; top.offset = 0; renderCurrent(); }
+    if (top && top.kind === "results" && !top.category) { top.q = query; top.data = undefined; top.filters = null; renderCurrent(); }
     else openPage(resultsPage, { kind: "results", q: query });
   } }, [glyph("search"), input, el("button", { type: "submit", text: t("searchGo") })]);
 }
 
+// The chosen car, always over the catalog: the pages below lie on it like a sheet.
 function carBar() {
-  return el("button", { type: "button", class: `car-bar${car ? " is-set" : ""}`, onclick: () => openPage(carChooserPage) }, [
-    icon("car", car ? "icon-box is-red" : "icon-box"),
+  return el("button", { type: "button", class: `garage${car ? " is-set" : ""}`, "aria-label": car ? `${carLabel(car)}. ${t("changeCar")}` : t("addCarTitle"), onclick: () => openPage(carChooserPage) }, [
+    el("span", { class: "garage-icon", icon: car ? "car" : "plus", "aria-hidden": "true" }),
     el("span", { class: "row-main" }, [
-      el("span", { class: "row-sub", text: car ? t("carHint") : t("allCars") }),
-      el("span", { class: "row-title", text: car ? [carLabel(car), car.generation].filter(Boolean).join(" · ") : t("chooseCar") }),
+      el("span", { class: "garage-name", text: car ? carLabel(car) : t("addCarTitle") }),
+      el("span", { class: "garage-sub", text: car ? (car.generation || t("carHint")) : t("addCarSub") }),
     ]),
-    chevron(),
+    glyph("down"),
   ]);
+}
+
+// A seller's photo of the part; else the sample picture of its type or section (app/static/cat);
+// else the plain icon.
+const thumbUrl = (photo) => (photo.startsWith("/media/") ? `${photo}&size=thumb` : photo);
+const firstPhoto = (offers) => (offers || []).find((offer) => offer.photos && offer.photos.length)?.photos[0] || null;
+function picture(category, image = null, className = "picture") {
+  const node = el("span", { class: className, "aria-hidden": "true" });
+  const id = category ? category.id : null;
+  const section = id ? id.split("-").slice(0, 2).join("-") : null;
+  const sources = [image && (className === "photo" ? image : thumbUrl(image)), ...[...new Set([id, section])].filter(Boolean).map((name) => `/static/cat/${encodeURIComponent(name)}.webp?v=1`)].filter(Boolean);
+  const photo = el("img", { alt: "", loading: "lazy" });
+  const next = () => {
+    const source = sources.shift();
+    if (source) { photo.src = source; return; }
+    node.innerHTML = ICON.part;
+    node.classList.add("is-icon");
+  };
+  photo.addEventListener("error", next);
+  node.append(photo);
+  next();
+  return node;
+}
+
+// Does it fit the chosen car: "yes", "check" (with conditions or only some generations),
+// "unknown" (no cars listed at all) or "no".
+function fitOf(product) {
+  const fitments = product.vehicle_fitments || [];
+  if (product.universal) return { tone: "yes", title: t("universal") };
+  if (!car) return null;
+  if (!fitments.length) return { tone: "unknown", title: t("fitUnknownTitle"), sub: t("fitAsk") };
+  const sameModel = fitments.filter(({ vehicle }) => vehicle.make === car.make && (!car.model || vehicle.model === car.model));
+  const matched = car.vehicle_id ? sameModel.filter(({ vehicle }) => vehicle.id === car.vehicle_id) : sameModel;
+  if (!matched.length) return { tone: "no", title: t("fitNo"), sub: t("fitAsk") };
+  const notes = [...new Set(matched.map((fitment) => fitment.condition_note).filter(Boolean))];
+  if (notes.length) return { tone: "check", title: t("fitCheck"), sub: notes.join(". ") };
+  const known = (vehiclesCache || []).filter((vehicle) => vehicle.make === car.make && vehicle.model === car.model);
+  const listed = new Set(matched.map(({ vehicle }) => vehicle.id));
+  if (!car.vehicle_id && car.model && known.length > 1 && known.some((vehicle) => !listed.has(vehicle.id))) {
+    return { tone: "check", title: t("fitCheck"), sub: matched.map(({ vehicle }) => [vehicle.model, vehicle.generation].filter(Boolean).join(" ")).join(", ") };
+  }
+  return { tone: "yes", title: t("fitYes"), sub: [carLabel(car), car.generation].filter(Boolean).join(" · ") };
 }
 
 // ---------- Home ----------
@@ -644,16 +689,19 @@ async function partGroups() {
 
 function renderCatalog() {
   const draw = (groups) => screen([
-    searchForm(),
     carBar(),
+    searchForm(),
     el("section", { class: "section" }, [
       sectionHead(t("catalogTitle")),
-      el("ul", { class: "card rows" }, groups.filter((group) => group.part_count > 0).map((group) => el("li", {}, el("button", {
+      el("ul", { class: "card rows is-catalog" }, groups.filter((group) => group.part_count > 0).map((group) => el("li", {}, el("button", {
         type: "button", class: "row", onclick: () => { haptic("select"); openPage(groupPage, { group }); },
       }, [
-        icon("part"),
-        el("span", { class: "row-main" }, el("span", { class: "row-title", text: categoryName(group) })),
-        el("span", { class: "row-end num", text: t("count", group.part_count) }),
+        picture(group),
+        el("span", { class: "row-main" }, [
+          el("span", { class: "row-title strong", text: categoryName(group) }),
+          el("span", { class: "row-sub", text: group.types.filter((type) => type.part_count).slice(0, 3).map(categoryName).join(", ") }),
+        ]),
+        el("span", { class: "row-end num", text: group.part_count }),
         chevron(),
       ])))),
     ]),
@@ -675,9 +723,9 @@ function groupPage(page) {
   const fresh = (groupsCache.data || []).find((group) => group.id === page.group.id) || page.group;
   const types = fresh.types.filter((type) => type.part_count > 0);
   screen([
+    carBar(),
     backLink(),
     pageTitle(categoryName(fresh), [el("span", { text: t("found", fresh.part_count) })]),
-    carBar(),
     el("ul", { class: "card rows" }, [
       el("li", {}, el("button", { type: "button", class: "row", onclick: () => openPage(resultsPage, { kind: "results", category: fresh.id, title: categoryName(fresh) }) }, [
         el("span", { class: "row-main" }, el("span", { class: "row-title strong", text: t("allInGroup") })),
@@ -686,6 +734,7 @@ function groupPage(page) {
       ...types.map((type) => el("li", {}, el("button", {
         type: "button", class: "row", onclick: () => { haptic("select"); openPage(resultsPage, { kind: "results", category: type.id, title: categoryName(type) }); },
       }, [
+        picture(type),
         el("span", { class: "row-main" }, el("span", { class: "row-title", text: categoryName(type) })),
         el("span", { class: "row-end num", text: t("count", type.part_count) }), chevron(),
       ]))),
@@ -697,43 +746,137 @@ function groupPage(page) {
 
 const PAGE_SIZE = 20;
 
-async function loadResults(page, offset) {
-  const params = carParams(new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset), session_id: sessionId }));
+const NO_FILTERS = { brand: "", position: "", seller: "", quality: "", in_stock: false, sort: "" };
+const filterCount = (filters) => ["position", "seller", "quality", "in_stock"].filter((key) => filters[key]).length;
+
+async function loadResults(page, offset, limit = PAGE_SIZE) {
+  const params = carParams(new URLSearchParams({ limit: String(limit), offset: String(offset), session_id: sessionId }));
   if (page.q) params.set("q", page.q);
   if (page.category) params.set("category", page.category);
+  for (const [key, value] of Object.entries(page.filters || {})) if (value) params.set(key, String(value));
   return api(`/api/v1/search?${params}`);
+}
+
+function chipButton(label, count, pressed, onclick) {
+  return el("button", { type: "button", class: "pick", "aria-pressed": String(pressed), onclick: () => { haptic("select"); onclick(); } }, [
+    el("span", { text: label }), count === null ? null : el("span", { class: "pick-count num", text: count }),
+  ]);
+}
+
+// Filters on a page of their own; the button at the bottom says how many parts are left.
+function filterPage(page) {
+  const { source } = page;
+  page.filters = page.filters || { ...source.filters };
+  page.info = page.info || source.data;
+  const set = (key, value) => {
+    page.filters = { ...page.filters, [key]: page.filters[key] === value ? NO_FILTERS[key] : value };
+    update();
+  };
+  const update = () => {
+    renderCurrent({ scroll: window.scrollY });
+    const asked = page.filters;
+    loadResults({ ...source, filters: asked }, 0, 1).then((data) => {
+      if (!current(page) || asked !== page.filters) return;
+      page.info = data;
+      renderCurrent({ scroll: window.scrollY });
+    }).catch(() => toast(t("loadError")));
+  };
+  const { filters, info } = page;
+  const group = (title, choices) => (choices.length ? el("section", { class: "section" }, [sectionHead(title), el("div", { class: "picks" }, choices)]) : null);
+  const options = (key, list) => list.map(([value, label, count]) => chipButton(label, count, filters[key] === value, () => set(key, value)));
+  const changed = filterCount(filters) || filters.brand || filters.sort;
+  screen([
+    backLink(),
+    el("header", { class: "filter-head" }, [
+      el("h1", { text: t("filters") }),
+      changed ? el("button", { type: "button", class: "text-button", text: t("clear"), onclick: () => { page.filters = { ...NO_FILTERS }; update(); } }) : null,
+    ]),
+    el("div", { class: "card" }, el("button", { type: "button", class: "row", role: "switch", "aria-checked": String(filters.in_stock), onclick: () => set("in_stock", true) }, [
+      el("span", { class: "row-main" }, el("span", { class: "row-title", text: t("onlyInStock") })),
+      el("span", { class: "row-end num", text: info.in_stock_count }),
+      el("span", { class: "check-box", "aria-hidden": "true" }, filters.in_stock ? glyph("check") : null),
+    ])),
+    group(t("placeLabel"), options("position", ["FRONT", "REAR"].filter((place) => info.position_counts[place]).map((place) => [place, t(place), info.position_counts[place]]))),
+    group(t("makers"), options("brand", info.brand_facets.map((brand) => [brand.id, brand.name, brand.count]))),
+    group(t("qualityLabel"), options("quality", Object.entries(info.quality_counts).map(([grade, count]) => [grade, t("quality")[grade] || grade, count]))),
+    group(t("sellerLabel"), options("seller", info.seller_facets.map((seller) => [seller.id, seller.name, seller.count]))),
+    group(t("sortLabel"), [["", t("sortRelevance")], ["price", t("sortPrice")]].map(([value, label]) => chipButton(label, null, filters.sort === value, () => { page.filters = { ...filters, sort: value }; update(); }))),
+    el("div", { class: "sticky-bar" }, el("button", { type: "button", class: "button is-block", text: t("showFound", info.total), onclick: () => {
+      source.filters = page.filters;
+      source.data = undefined;
+      source.scroll = 0;
+      goBack();
+    } })),
+  ]);
 }
 
 function resultCard(item) {
   const offers = item.offers || item.supplier_offers || [];
   const offer = offers.find((entry) => entry.id === item.offer_id) || offers[0];
   const oem = (item.reference_numbers || [])[0];
-  return el("button", { type: "button", class: "result", onclick: () => { haptic("select"); openPage(productPage, { id: item.id, offerId: offer && offer.id }); } }, [
-    el("span", { class: "result-main" }, [
-      el("span", { class: "result-name", text: named(item) }),
-      el("span", { class: "row-sub", text: [item.brand && item.brand.name, item.quality && t("quality")[item.quality], oem && oem.number].filter(Boolean).join(" · ") }),
-      offer ? el("span", { class: "row-sub", text: offer.supplier_name }) : null,
+  const fit = fitOf(item);
+  const place = [item.position, item.side].map((value) => value && t(value)).filter(Boolean).join(", ");
+  return el("article", { class: "result" }, [
+    el("button", { type: "button", class: "result-open", onclick: () => { haptic("select"); openPage(productPage, { id: item.id, offerId: offer && offer.id }); } }, [
+      picture(item.category, firstPhoto(offers) || item.image),
+      el("span", { class: "row-main" }, [
+        el("span", { class: "result-name", text: named(item) }),
+        el("span", { class: "row-sub", text: [item.brand && item.brand.name, place].filter(Boolean).join(" · ") }),
+        oem ? el("span", { class: "oem-mark num", text: oem.number }) : null,
+        fit ? el("span", { class: `fit-line is-${fit.tone}`, text: fit.title }) : null,
+      ]),
     ]),
-    el("span", { class: "result-side" }, [
-      el("span", { class: "result-price", text: offer ? money(offer.price, offer.currency) : t("noOffers") }),
-      offer && inBasket(offer.id) ? el("span", { class: "tag", text: t("inBasket") }) : null,
+    el("div", { class: "result-foot" }, [
+      el("span", { class: "row-main" }, [
+        el("strong", { class: "result-price", text: offer ? money(offer.price, offer.currency) : t("noOffers") }),
+        offer ? el("span", { class: "row-sub" }, [stockLine(offer), ` ${offer.supplier_name}`]) : null,
+      ]),
+      offer ? basketButton(offer, item, true) : null,
     ]),
   ]);
 }
 
+// "In stock: 4", "out of stock", or the days it takes to bring it.
+function stockLine(offer) {
+  const [text, tone] = offer.stock_qty ? [t("stockQty", offer.stock_qty), "good"]
+    : offer.lead_time_days ? [t("leadDays", offer.lead_time_days), "warn"]
+      : offer.stock_qty === 0 ? [t("outOfStock"), "bad"] : offer.lead_time_days === 0 ? [t("inStock"), "good"] : [null, ""];
+  return text ? el("span", { class: `stock is-${tone}`, text: `${text} ·` }) : null;
+}
+
+function basketButton(offer, product, small = false, quantity = () => 1) {
+  const name = named(product);
+  if (inBasket(offer.id)) {
+    return el("button", { type: "button", class: `button is-added${small ? " is-square" : ""}`, "aria-label": t("openBasket"), onclick: () => showTab("basket") }, [glyph("check"), small ? null : t("openBasket")]);
+  }
+  return el("button", { type: "button", class: `button${small ? " is-square" : ""}`, "aria-label": `${name}: ${t("toBasket")}`, onclick: () => {
+    addToBasket(offer.id, product.id, quantity());
+    renderCurrent({ scroll: window.scrollY });
+  } }, [glyph("basket"), small ? null : t("toBasket")]);
+}
+
 function resultsPage(page) {
+  page.filters = page.filters || { ...NO_FILTERS };
+  const refine = (changes) => { page.filters = { ...page.filters, ...changes }; page.data = undefined; renderCurrent(); };
   const draw = () => {
     const data = page.data;
     const items = page.items;
+    const chosen = filterCount(page.filters);
     screen([
+      carBar(),
       backLink(),
       page.category ? pageTitle(page.title) : searchForm(page.q),
-      carBar(),
+      data.brand_facets.length > 1 || page.filters.brand ? el("div", { class: "picks is-row", role: "group", "aria-label": t("makers") }, data.brand_facets.map((brand) => (
+        chipButton(brand.name, brand.count, page.filters.brand === brand.id, () => refine({ brand: page.filters.brand === brand.id ? "" : brand.id }))
+      ))) : null,
       data.corrected_query ? el("p", { class: "notice", text: t("corrected", data.corrected_query) }) : null,
       items.length
         ? el("section", { class: "section" }, [
-          sectionHead(t("found", data.total)),
-          el("div", { class: "card results" }, items.map(resultCard)),
+          el("div", { class: "results-head" }, [
+            el("h2", { class: "section-title", text: t("found", data.total) }),
+            el("button", { type: "button", class: "button is-soft is-small", onclick: () => openPage(filterPage, { source: page }) }, [glyph("filter"), t("filters"), chosen ? el("span", { class: "filter-badge num", text: chosen }) : null]),
+          ]),
+          el("div", { class: "results" }, items.map(resultCard)),
           items.length < data.total ? el("button", { type: "button", class: "button is-soft is-block", text: t("showMore"), onclick: async (event) => {
             event.currentTarget.disabled = true;
             try {
@@ -744,7 +887,9 @@ function resultsPage(page) {
             } catch { toast(t("loadError")); }
           } }) : null,
         ])
-        : emptyCard(t("nothingFound"), t("nothingFoundSub"), car ? el("button", {
+        : emptyCard(t("nothingFound"), t("nothingFoundSub"), chosen || page.filters.brand ? el("button", {
+          type: "button", class: "button is-small", text: t("clear"), onclick: () => refine({ ...NO_FILTERS }),
+        }) : car ? el("button", {
           type: "button", class: "button is-small", text: t("searchAllCars"),
           onclick: () => { setCar(null); page.data = undefined; renderCurrent(); },
         }) : null),
@@ -761,14 +906,40 @@ function resultsPage(page) {
 
 // ---------- One part ----------
 
-function fitLine(product) {
-  if (product.universal) return el("p", { class: "fit is-good" }, [glyph("check"), t("universal")]);
-  if (!car) return null;
-  const fits = product.vehicle_fitments.some(({ vehicle }) => (car.vehicle_id ? vehicle.id === car.vehicle_id
-    : vehicle.make === car.make && (!car.model || vehicle.model === car.model)));
-  const label = carLabel(car);
-  return fits ? el("p", { class: "fit is-good" }, [glyph("check"), t("fitsYourCar", label)])
-    : el("p", { class: "fit is-warn", text: t("fitUnknown", label) });
+function fitBanner(product) {
+  const fit = fitOf(product);
+  const choose = () => openPage(carChooserPage);
+  if (!fit) {
+    return el("button", { type: "button", class: "fit-banner is-unknown", onclick: choose }, [glyph("car"), el("span", { class: "row-main" }, el("strong", { text: t("fitNoCar") })), chevron()]);
+  }
+  return el("button", { type: "button", class: `fit-banner is-${fit.tone}`, onclick: choose }, [
+    glyph(fit.tone === "yes" ? "check" : fit.tone === "no" ? "close" : "help"),
+    el("span", { class: "row-main" }, [el("strong", { text: fit.title }), fit.sub ? el("span", { class: "row-sub", text: fit.sub }) : null]),
+    chevron(),
+  ]);
+}
+
+const SPECS_SHOWN = 4;
+function specSection(product, page) {
+  const size = (value, unit) => (Number(value) > 0 ? `${Number(value)} ${t(unit)}` : null);
+  const rows = [
+    [t("partType"), product.category && categoryName(product.category)],
+    [t("makers"), product.brand && product.brand.name],
+    [t("placeLabel"), product.position && (t(product.position) || product.position)],
+    [t("side"), product.side && (t(product.side) || product.side)],
+    [t("qualityLabel"), product.quality && t("quality")[product.quality]],
+    ...(product.attributes || []).filter((entry) => entry.name_uz && !["position", "side"].includes(entry.attribute_code))
+      .map((entry) => [lang === "uz" ? entry.name_uz : entry.name_ru || entry.name_uz, [entry.value, entry.unit].filter(Boolean).join(" ")]),
+    [t("lengthMm"), size(product.length_mm, "mm")], [t("widthMm"), size(product.width_mm, "mm")],
+    [t("heightMm"), size(product.height_mm, "mm")], [t("weight"), size(product.weight_kg, "kg")], ["EAN", product.ean],
+  ].filter(([, value]) => value);
+  return el("section", { class: "section" }, [
+    sectionHead(t("about")),
+    el("div", { class: "card card-pad" }, [
+      el("dl", { class: "specs" }, (page.allSpecs ? rows : rows.slice(0, SPECS_SHOWN)).map(([label, value]) => el("div", {}, [el("dt", { text: label }), el("dd", { text: value })]))),
+      rows.length > SPECS_SHOWN ? el("button", { type: "button", class: "text-button", "aria-expanded": String(Boolean(page.allSpecs)), text: t(page.allSpecs ? "less" : "more"), onclick: () => { page.allSpecs = !page.allSpecs; renderCurrent({ scroll: window.scrollY }); } }) : null,
+    ]),
+  ]);
 }
 
 function offerRow(product, offer, highlighted) {
@@ -799,29 +970,37 @@ function offerRow(product, offer, highlighted) {
   ]);
 }
 
-function stepper(quantity, onChange) {
+function stepper(quantity, onChange, least = 0) {
   return el("div", { class: "stepper", role: "group", "aria-label": t("quantity") }, [
-    el("button", { type: "button", "aria-label": t("decrease"), onclick: () => onChange(quantity - 1) }, glyph(quantity > 1 ? "minus" : "close")),
+    el("button", { type: "button", "aria-label": t("decrease"), disabled: quantity <= least, onclick: () => onChange(quantity - 1) }, glyph(quantity > 1 || least ? "minus" : "close")),
     el("span", { class: "num", "aria-live": "polite", text: quantity }),
     el("button", { type: "button", "aria-label": t("increase"), disabled: quantity >= 99, onclick: () => onChange(quantity + 1) }, glyph("plus")),
   ]);
 }
 
-function fitsSection(product, expanded, expand) {
+// The cars it fits: a make opens into its models and years; the buyer's make is open.
+function fitsSection(product) {
   const byMake = new Map();
+  const seen = new Set();
   for (const { vehicle } of product.vehicle_fitments) {
+    if (seen.has(vehicle.id)) continue;
+    seen.add(vehicle.id);
     const make = vehicle.make || "—";
-    if (!byMake.has(make)) byMake.set(make, new Set());
-    byMake.get(make).add([vehicle.model, vehicle.generation && vehicle.generation.replace(/\s*[—·]\s*$/, "")].filter(Boolean).join(" "));
+    byMake.set(make, [...(byMake.get(make) || []), vehicle]);
   }
   if (!byMake.size) return null;
-  const makes = [...byMake.entries()];
-  const shown = expanded ? makes : makes.slice(0, 3);
+  const makes = [...byMake.entries()].sort(([a], [b]) => Number(car && b === car.make) - Number(car && a === car.make));
   return el("section", { class: "section" }, [
-    sectionHead(t("fits"), makes.length > 3 && !expanded ? { text: t("showAllFits"), onclick: expand } : null),
-    el("div", { class: "card card-pad fits" }, shown.map(([make, models]) => el("p", {}, [
-      el("strong", { text: `${make}: ` }),
-      [...models].slice(0, expanded ? 999 : 8).join(", ") + (!expanded && models.size > 8 ? "…" : ""),
+    sectionHead(t("fits")),
+    el("div", { class: "card faq" }, makes.map(([make, list], index) => el("details", { open: index === 0 }, [
+      el("summary", {}, [el("span", { text: make }), el("span", { class: "row-end num", text: list.length })]),
+      el("ul", { class: "fit-models" }, list.map((vehicle) => el("li", {}, [
+        el("span", { class: "row-main" }, [
+          el("span", { text: vehicle.model }),
+          vehicle.generation ? el("span", { class: "row-sub", text: vehicle.generation.replace(/^—\s*·\s*/, "") }) : null,
+        ]),
+        vehicle.year_from || vehicle.year_to ? el("span", { class: "row-end num", text: `${vehicle.year_from || "…"}–${vehicle.year_to || "…"}` }) : null,
+      ]))),
     ]))),
   ]);
 }
@@ -833,6 +1012,7 @@ function relatedList(title, items) {
     el("ul", { class: "card rows" }, items.slice(0, 6).map((item) => el("li", {}, el("button", {
       type: "button", class: "row", onclick: () => openPage(productPage, { id: item.id }),
     }, [
+      picture(item.category),
       el("span", { class: "row-main" }, [
         el("span", { class: "row-title", text: named(item) }),
         el("span", { class: "row-sub", text: [item.brand && item.brand.name, item.quality && t("quality")[item.quality], item.offer_count ? t("offersCount", item.offer_count) : null].filter(Boolean).join(" · ") }),
@@ -844,25 +1024,39 @@ function relatedList(title, items) {
 }
 
 const productPage = loadingPage(
-  (page) => api(`/api/v1/products/${encodeURIComponent(page.id)}?${carParams()}`),
+  async (page) => {
+    const [product] = await Promise.all([api(`/api/v1/products/${encodeURIComponent(page.id)}?${carParams()}`), car ? vehicles().catch(() => null) : null]);
+    return product;
+  },
   (page, product) => {
     const offers = product.offers || product.supplier_offers || [];
     const numbers = [...product.reference_numbers].sort((a, b) => Number(b.verified) - Number(a.verified));
+    const main = offers.find((offer) => offer.id === page.offerId) || offers[0];
+    const others = offers.filter((offer) => offer !== main);
+    const photos = main && main.photos && main.photos.length ? main.photos : product.images || [];
+    page.amount = page.amount || 1;
     screen([
       backLink(),
-      el("header", { class: "detail-head" }, [
-        el("h1", { class: "product-title", text: named(product) }),
-        el("div", { class: "detail-meta" }, [
-          product.brand ? el("span", { class: "strong", text: product.brand.name }) : null,
-          product.quality ? el("span", { text: t("quality")[product.quality] }) : null,
-          product.category ? el("span", { text: categoryName(product.category) }) : null,
+      el("section", { class: "card" }, [
+        photos.length > 1
+          ? el("div", { class: "photos", role: "group", tabindex: "0", "aria-label": t("photos") }, photos.map((photo) => picture(product.category, photo, "photo")))
+          : picture(product.category, photos[0] || firstPhoto(offers), "photo"),
+        el("div", { class: "card-pad product-head" }, [
+          el("h1", { class: "product-title", text: named(product) }),
+          el("p", { class: "row-sub", text: [product.brand && product.brand.name, numbers[0] && numbers[0].number].filter(Boolean).join(" · ") }),
+          main ? el("div", { class: "product-price" }, [
+            el("strong", { class: "num", text: money(main.price, main.currency) }),
+            main.discount_percent ? el("span", { class: "tag is-red", text: `−${main.discount_percent}%` }) : null,
+          ]) : null,
+          main ? el("p", { class: "row-sub" }, [stockLine(main), ` ${main.supplier_name}`]) : null,
         ]),
-        fitLine(product),
       ]),
+      fitBanner(product),
+      specSection(product, page),
       el("section", { class: "section" }, [
         sectionHead(t("offers")),
         offers.length
-          ? el("ul", { class: "card offers" }, offers.map((offer) => offerRow(product, offer, offer.id === page.offerId && offers.length > 1)))
+          ? el("ul", { class: "card offers" }, [main, ...others].map((offer) => offerRow(product, offer, offer === main && offers.length > 1)))
           : emptyCard(t("noOffers"), t("noOffersSub")),
       ]),
       numbers.length ? el("section", { class: "section" }, [
@@ -874,9 +1068,13 @@ const productPage = loadingPage(
           },
         }, [ref.brand ? `${ref.brand} ` : "", ref.number]))),
       ]) : null,
-      fitsSection(product, page.allFits, () => { page.allFits = true; renderCurrent({ scroll: window.scrollY }); }),
+      fitsSection(product),
       relatedList(t("alternatives"), product.alternatives),
       relatedList(t("completeJob"), product.complete_the_job),
+      main ? el("div", { class: "sticky-bar" }, [
+        inBasket(main.id) ? null : stepper(page.amount, (amount) => { page.amount = Math.max(1, amount); renderCurrent({ scroll: window.scrollY }); }, 1),
+        basketButton(main, product, false, () => page.amount),
+      ]) : null,
     ]);
   },
 );
@@ -1011,6 +1209,7 @@ function renderBasket() {
       ...[...bySeller.values()].map((seller) => el("section", { class: "section" }, [
         sectionHead(seller.name),
         el("ul", { class: "card rows" }, seller.lines.map(({ entry, info }) => el("li", {}, el("div", { class: "row basket-line" }, [
+          picture(info.category, firstPhoto([info.offer])),
           el("button", { type: "button", class: "row-main link-like", onclick: () => openPage(productPage, { id: info.product_id, offerId: entry.offer_id }) }, [
             el("span", { class: "row-title", text: named(info) }),
             el("span", { class: "row-sub", text: [info.brand && info.brand.name, info.reference_numbers[0]].filter(Boolean).join(" · ") }),
@@ -1109,7 +1308,7 @@ const checkoutPage = loadingPage(
         el("strong", { text: seller.supplier_name }),
         seller.locations.length > 1
           ? el("div", { class: "choice-list" }, seller.locations.map((location) => el("button", {
-            type: "button", class: "choice", "aria-pressed": String(chosen === location.id),
+            type: "button", class: "pick", "aria-pressed": String(chosen === location.id),
             onclick: () => { draft.places[seller.supplier_id] = location.id; haptic("select"); redraw(); },
           }, [el("span", { class: "row-title", text: location.name }), el("span", { class: "row-sub", text: [location.address, location.work_hours].filter(Boolean).join(" · ") })])))
           : seller.locations[0] ? el("span", { class: "row-sub", text: [seller.locations[0].address, seller.locations[0].city, seller.locations[0].work_hours].filter(Boolean).join(" · ") }) : null,
@@ -1120,10 +1319,10 @@ const checkoutPage = loadingPage(
       sectionHead(t("address")),
       saved.length ? el("div", { class: "choice-list" }, [
         ...saved.map((address) => el("button", {
-          type: "button", class: "choice", "aria-pressed": String(draft.addressId === address.id),
+          type: "button", class: "pick", "aria-pressed": String(draft.addressId === address.id),
           onclick: () => { draft.addressId = address.id; haptic("select"); redraw(); },
         }, addressText(address).map((line, index) => el("span", { class: index ? "row-sub" : "row-title", text: line })))),
-        el("button", { type: "button", class: "choice", "aria-pressed": String(draft.addressId === "new"), onclick: () => { draft.addressId = "new"; redraw(); } },
+        el("button", { type: "button", class: "pick", "aria-pressed": String(draft.addressId === "new"), onclick: () => { draft.addressId = "new"; redraw(); } },
           el("span", { class: "row-title", text: `+ ${t("newAddress")}` })),
       ]) : null,
       draft.addressId === "new" ? el("div", { class: "card card-pad" }, [

@@ -45,6 +45,8 @@ from app.fulfillment import cancelled_items
 from app.fulfillment import pages_router as fulfillment_pages_router
 from app.fulfillment import public_router as fulfillment_router
 from app.fulfillment import seller_router as fulfillment_seller_router
+from app.media import public_router as media_public_router
+from app.media import seller_router as media_seller_router
 from app.models import (
     Brand,
     Category,
@@ -79,7 +81,6 @@ from app.query_parser import parse_query
 from app.reservations import admin_reservation_out, my_reservation_out, recompute_reliability
 from app.schemas import (
     AdminFitReportOut,
-    ProductSearchResult,
     AdminLogin,
     AdminReservationOut,
     BasketCreate,
@@ -98,6 +99,7 @@ from app.schemas import (
     PilotFeedbackOut,
     PriceListImportOut,
     ProductDetail,
+    ProductSearchResult,
     ReservationCancel,
     ReservationCreate,
     ReservationOut,
@@ -124,12 +126,14 @@ from app.schemas import (
     SupplierUpdate,
     VehicleOptionOut,
 )
-from app.search import get_product_detail, product_search_out, search_products
+from app.search import (
+    get_product_detail,
+    product_search_out,
+    search_products,
+)
 from app.search_vocabulary import PRODUCT_SYNONYMS, VEHICLE_ALIASES
 from app.seller_auth import admin_router as seller_login_admin_router
 from app.seller_auth import pages_router as seller_pages_router
-from app.media import public_router as media_public_router
-from app.media import seller_router as media_seller_router
 from app.seller_auth import router as seller_login_router
 from app.seo import part_page, robots, sitemap
 from app.shop import basket_offers, create_basket, job_lists, sellers_directory
@@ -320,6 +324,9 @@ def search(
     brand: int | None = None,
     quality: Literal["ORIGINAL", "KOREA", "CHINA", "BUDGET", "OTHER"] | None = None,
     sort: Literal["relevance", "price"] = "relevance",
+    position: Annotated[str | None, Query(max_length=50)] = None,
+    seller: int | None = None,
+    in_stock: bool = False,
     spellcheck: bool = True,
     session_id: Annotated[str | None, Query(max_length=100)] = None,
     x_session_id: Annotated[str | None, Header(max_length=100)] = None,
@@ -349,9 +356,13 @@ def search(
         quality=quality,
         sort=sort,
         per_seller=True,
+        position=position,
+        seller_id=seller,
+        in_stock=in_stock,
     )
     elapsed_ms = (perf_counter() - started) * 1000
-    if settings.pilot_mode:
+    # "Show more" is the same search going on, not a new one.
+    if settings.pilot_mode and offset == 0:
         parsed = response.parsed_query_internal
         # Analytics keep what the customer typed, not the spelling correction.
         typed = normalize_text(sanitize_query(q))

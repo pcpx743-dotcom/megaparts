@@ -1334,15 +1334,11 @@ const STORE_STRINGS = {
     allMakes: "Barcha markalar",
     openCatalog: "Butun katalog",
     generation: "Avlod va dvigatel",
-    garageTitle: "Mening mashinam",
-    garageChange: "O‘zgartirish",
-    garageParts: (n) => `${formatNumber(n)} ta mos detal`,
     forCarTitle: (car) => `${car} uchun detallar`,
-    forCarEmpty: "Bu mashina uchun hozircha takliflar kam. So‘rov qoldiring — sotuvchilar topib berishadi.",
     promoTitle: "Yangi kelganlar va aksiyalar",
     brandsTitle: "Brendlar",
     sellersTitle: "Sotuvchilar",
-    sellersLead: (n) => `${n} ta sotuvchi bir joyda`,
+    sellersCount: (n) => `${n} ta sotuvchi bir joyda`,
     sellerOffers: (n) => `${formatNumber(n)} ta taklif`,
     trustNoPrepay: "Oldindan to‘lovsiz",
     trustNoPrepayText: "To‘lov sotuvchiga, detalni olganda",
@@ -1352,25 +1348,12 @@ const STORE_STRINGS = {
     trustPartsText: "Mashinangizga mosligi ko‘rsatiladi",
     trustTelegram: "Telegram orqali aloqa",
     trustTelegramText: "Sotuvchiga to‘g‘ridan-to‘g‘ri yozing",
-    slideCta: "Ko‘rish",
-    slideWinterTitle: "Qishga tayyorlaning",
-    slideWinterText: "Termostat, pechka radiatori, nasos va shlanglar — sovuqdan oldin tekshiring",
-    slideNexiaTitle: "Nexia uchun filtrlar",
-    slideNexiaText: "Havo, moy, salon va yoqilg‘i filtrlari bir necha sotuvchidan",
-    slideBrakesTitle: "Tormoz tizimi",
-    slideBrakesText: "Kolodka, disk va barabanlar — mashinangizga mosini tanlang",
-    sideSellTitle: "Ehtiyot qism sotasizmi?",
-    sideSellText: "Prays-listni yuklang — xaridorlar sizni topadi",
-    sideJobsText: "Moy almashtirish, tormoz, GRM: kerakli detallar bir ro‘yxatda",
     jobAvailable: (a, n) => `${n} tadan ${a} tasi bor`,
     jobsAll: (n) => `Barcha ro‘yxatlar (${n})`,
     jobsLess: "Kamroq",
     getPrice: "Narxni bilish",
     askPrice: "Narxni so‘rash",
     askPriceTelegram: "Telegram’da narxni so‘rash",
-    fitShort: "Mos keladi",
-    fitCheckShort: "Tekshiring",
-    fitNoShort: "Mos emas",
     sellerCode: "Sotuvchi kodi",
     forBuyers: "Xaridorlar uchun",
     contactsTitle: "Aloqa",
@@ -1391,15 +1374,11 @@ const STORE_STRINGS = {
     allMakes: "Все марки",
     openCatalog: "Весь каталог",
     generation: "Поколение и двигатель",
-    garageTitle: "Моя машина",
-    garageChange: "Изменить",
-    garageParts: (n) => `${formatNumber(n)} ${ruPlural(n, "подходящая деталь", "подходящие детали", "подходящих деталей")}`,
     forCarTitle: (car) => `Детали для ${car}`,
-    forCarEmpty: "Для этой машины пока мало предложений. Оставьте запрос — продавцы найдут.",
     promoTitle: "Новинки и акции",
     brandsTitle: "Бренды",
     sellersTitle: "Продавцы",
-    sellersLead: (n) => `${n} ${ruPlural(n, "продавец", "продавца", "продавцов")} в одном месте`,
+    sellersCount: (n) => `${n} ${ruPlural(n, "продавец", "продавца", "продавцов")} в одном месте`,
     sellerOffers: (n) => `${formatNumber(n)} ${ruPlural(n, "предложение", "предложения", "предложений")}`,
     trustNoPrepay: "Без предоплаты",
     trustNoPrepayText: "Оплата продавцу при получении",
@@ -1409,25 +1388,12 @@ const STORE_STRINGS = {
     trustPartsText: "С проверкой совместимости",
     trustTelegram: "Связь через Telegram",
     trustTelegramText: "Пишите продавцу напрямую",
-    slideCta: "Смотреть",
-    slideWinterTitle: "Готовьтесь к зиме",
-    slideWinterText: "Термостат, радиатор печки, помпа и патрубки — проверьте до холодов",
-    slideNexiaTitle: "Фильтры для Nexia",
-    slideNexiaText: "Воздушные, масляные, салонные и топливные — от нескольких продавцов",
-    slideBrakesTitle: "Тормозная система",
-    slideBrakesText: "Колодки, диски и барабаны — выберите подходящие для своей машины",
-    sideSellTitle: "Продаёте запчасти?",
-    sideSellText: "Загрузите прайс — покупатели найдут вас",
-    sideJobsText: "Замена масла, тормоза, ГРМ: нужные детали одним списком",
     jobAvailable: (a, n) => `Есть ${a} из ${n}`,
     jobsAll: (n) => `Все списки (${n})`,
     jobsLess: "Свернуть",
     getPrice: "Узнать цену",
     askPrice: "Запросить цену",
     askPriceTelegram: "Узнать цену в Telegram",
-    fitShort: "Подходит",
-    fitCheckShort: "Проверьте",
-    fitNoShort: "Не подходит",
     sellerCode: "Код продавца",
     forBuyers: "Покупателям",
     contactsTitle: "Контакты",
@@ -1448,15 +1414,11 @@ const STORE_STRINGS = {
     allMakes: "All makes",
     openCatalog: "Full catalog",
     generation: "Generation and engine",
-    garageTitle: "My car",
-    garageChange: "Change",
-    garageParts: (n) => `${formatNumber(n)} matching ${n === 1 ? "part" : "parts"}`,
     forCarTitle: (car) => `Parts for ${car}`,
-    forCarEmpty: "Few offers for this car yet. Leave a request and sellers will look for it.",
     promoTitle: "New arrivals and deals",
     brandsTitle: "Brands",
     sellersTitle: "Sellers",
-    sellersLead: (n) => `${n} sellers in one place`,
+    sellersCount: (n) => `${n} sellers in one place`,
     sellerOffers: (n) => `${formatNumber(n)} offers`,
     trustNoPrepay: "No prepayment",
     trustNoPrepayText: "Pay the seller when you collect the part",
@@ -1466,25 +1428,12 @@ const STORE_STRINGS = {
     trustPartsText: "Checked against your car",
     trustTelegram: "Contact via Telegram",
     trustTelegramText: "Write to the seller directly",
-    slideCta: "View",
-    slideWinterTitle: "Get ready for winter",
-    slideWinterText: "Thermostat, heater core, water pump and hoses — check them before the cold",
-    slideNexiaTitle: "Filters for Nexia",
-    slideNexiaText: "Air, oil, cabin and fuel filters from several sellers",
-    slideBrakesTitle: "Brakes",
-    slideBrakesText: "Pads, discs and drums — pick the ones that fit your car",
-    sideSellTitle: "Selling parts?",
-    sideSellText: "Upload your price list and buyers will find you",
-    sideJobsText: "Oil change, brakes, timing belt: the parts in one list",
     jobAvailable: (a, n) => `${a} of ${n} available`,
     jobsAll: (n) => `All lists (${n})`,
     jobsLess: "Less",
     getPrice: "Get price",
     askPrice: "Ask for price",
     askPriceTelegram: "Ask price on Telegram",
-    fitShort: "Fits",
-    fitCheckShort: "Check fit",
-    fitNoShort: "Doesn’t fit",
     sellerCode: "Seller code",
     forBuyers: "For buyers",
     contactsTitle: "Contacts",
@@ -1503,6 +1452,59 @@ const storage = {
   // Per-browser conveniences only; the page works without them.
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } },
 };
+
+// The shop's pages: car first, filters, part details, basket dialog.
+Object.assign(STRINGS.uz, {
+  findByCar: "Mashinani tanlab detal toping",
+  seenTitle: "Yaqinda ko‘rilganlar",
+  previous: "Oldingilari", next: "Keyingilari",
+  noCarTitle: "Mashina tanlanmagan", noCarText: "Mos kelmaydigan detal olmaslik uchun mashinangizni tanlang.",
+  carShort: "Mashinam", unit_PCS: "dona", unit_SET: "to‘plam", unit_PAIR: "juft",
+  chooseCar: "Mashina tanlash", changeCar: "O‘zgartirish",
+  makers: "Ishlab chiqaruvchi", filterPlace: "O‘rnatish joyi", filterSeller: "Sotuvchi", onlyInStock: "Faqat mavjud",
+  FRONT_REAR: "Old va orqa", placeFRONT: "Oldi", placeREAR: "Orqa",
+  loadMore: "Yana ko‘rsatish", shownOf: (shown, total) => `${total} tadan ${shown} tasi ko‘rsatildi`,
+  specTitle: "Detal haqida", moreSpecs: "Batafsil ko‘rsatish", lessSpecs: "Kamroq ko‘rsatish",
+  weight: "Og‘irligi", lengthMm: "Uzunligi", widthMm: "Eni", heightMm: "Balandligi", unitLabel: "O‘lchov birligi", kg: "kg", mm: "mm",
+  years: "Yillar", engineLabel: "Avlod va dvigatel", noteLabel: "Izoh", modelLabel: "Model",
+  quantity: "Soni", toBasket: "Savatga",
+  addedTitle: "Detal savatga qo‘shildi", continueShopping: "Xaridni davom ettirish", goToBasket: "Savatga o‘tish",
+  photoOf: (number, total) => `${number}-rasm, jami ${total}`, partLabel: "Detal", article: "Artikul",
+});
+Object.assign(STRINGS.ru, {
+  findByCar: "Подберите детали по машине",
+  seenTitle: "Вы недавно смотрели",
+  previous: "Предыдущие", next: "Следующие",
+  noCarTitle: "Машина не выбрана", noCarText: "Выберите машину, чтобы не купить неподходящую деталь.",
+  carShort: "Моя машина", unit_PCS: "шт.", unit_SET: "комплект", unit_PAIR: "пара",
+  chooseCar: "Выбрать машину", changeCar: "Изменить",
+  makers: "Производитель", filterPlace: "Место установки", filterSeller: "Продавец", onlyInStock: "Только в наличии",
+  FRONT_REAR: "Перед и зад", placeFRONT: "Перед", placeREAR: "Зад",
+  loadMore: "Показать ещё", shownOf: (shown, total) => `Показано ${shown} из ${total}`,
+  specTitle: "О детали", moreSpecs: "Показать подробнее", lessSpecs: "Свернуть",
+  weight: "Вес", lengthMm: "Длина", widthMm: "Ширина", heightMm: "Высота", unitLabel: "Единица", kg: "кг", mm: "мм",
+  years: "Годы", engineLabel: "Поколение и двигатель", noteLabel: "Примечание", modelLabel: "Модель",
+  quantity: "Количество", toBasket: "В корзину",
+  addedTitle: "Деталь добавлена в корзину", continueShopping: "Продолжить покупки", goToBasket: "Перейти в корзину",
+  photoOf: (number, total) => `Фото ${number} из ${total}`, partLabel: "Деталь", article: "Артикул",
+});
+Object.assign(STRINGS.en, {
+  findByCar: "Find parts by your car",
+  seenTitle: "Recently viewed",
+  previous: "Previous", next: "Next",
+  noCarTitle: "No car chosen", noCarText: "Choose your car so you do not buy a part that does not fit.",
+  carShort: "My car", unit_PCS: "piece", unit_SET: "set", unit_PAIR: "pair",
+  chooseCar: "Choose car", changeCar: "Change",
+  makers: "Maker", filterPlace: "Fitting position", filterSeller: "Seller", onlyInStock: "In stock only",
+  FRONT_REAR: "Front and rear", placeFRONT: "Front", placeREAR: "Rear",
+  loadMore: "Show more", shownOf: (shown, total) => `${shown} of ${total} shown`,
+  specTitle: "About the part", moreSpecs: "Show details", lessSpecs: "Show less",
+  weight: "Weight", lengthMm: "Length", widthMm: "Width", heightMm: "Height", unitLabel: "Unit", kg: "kg", mm: "mm",
+  years: "Years", engineLabel: "Generation and engine", noteLabel: "Note", modelLabel: "Model",
+  quantity: "Quantity", toBasket: "Add to basket",
+  addedTitle: "Added to your basket", continueShopping: "Continue shopping", goToBasket: "Go to basket",
+  photoOf: (number, total) => `Photo ${number} of ${total}`, partLabel: "Part", article: "Article",
+});
 
 const pickLanguage = () => {
   const saved = storage.get("megaparts_lang");
@@ -1576,11 +1578,12 @@ const sellView = $("#sell-view");
 const faqView = $("#faq-view");
 const shopFilters = $("#shop-filters");
 
-const PAGE_SIZE = 100;
+const PAGE_SIZE = 24;
 // Reservations in 90 days before a part is marked "often reserved".
 const POPULAR_AFTER = 3;
-// brand, quality and sort narrow a search or a section; they reset with a new search.
-const state = { query: "", category: "", all: false, spellcheck: true, brand: "", quality: "", sort: "" };
+// The filters narrow a search or a section; they reset with a new search.
+const NO_FILTERS = { brand: "", quality: "", position: "", seller: "", stock: false };
+const state = { query: "", category: "", all: false, spellcheck: true, sort: "", ...NO_FILTERS };
 let lastResponse = null;
 let lastResponseUrl = "";
 let lastDetail = null;
@@ -1655,11 +1658,15 @@ const postJson = (url, payload) => fetch(url, {
 });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// A link opens in place, unless the buyer asks for a new tab.
+const plainClick = (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return false;
+  event.preventDefault();
+  event.stopPropagation();
+  return true;
+};
 const scrollToContent = () => {
-  const top = content.getBoundingClientRect().top;
-  if (top < 0 || top > window.innerHeight * 0.5) {
-    content.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-  }
+  if (window.scrollY > 0) window.scrollTo({ top: 0 });
 };
 
 const formatNumber = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Number(value));
@@ -1776,14 +1783,38 @@ function renderGroups() {
     return tile;
   }));
   renderGroupsMore();
-  renderTypeChips();
   renderPopularCars();
   renderJobCards();
   renderCatalogMenu();
-  renderCategoryNav();
+  renderTypeChips();
   renderTrustBar();
-  renderVehicleBox();
   renderForCar();
+  renderSectionNav();
+}
+
+// The sections with the most parts, in a row under the search.
+function renderSectionNav() {
+  const counts = countsOf(groupsAll);
+  const current = categoryIndex.get(state.category)?.group.id;
+  const top = groupsAll.filter((group) => counts.get(group.id)).sort((a, b) => counts.get(b.id) - counts.get(a.id)).slice(0, 7);
+  $("#section-nav").replaceChildren(...top.map((group) => el("a", {
+    href: `/?cat=${encodeURIComponent(group.id)}`,
+    "aria-current": current === group.id && !resultsView.hidden ? "page" : null,
+    text: localName(group),
+    onclick: (event) => { if (plainClick(event)) navigate({ query: "", category: group.id }); },
+  })));
+}
+
+// The car picker lives in the header's car button; on the home page it is open beside the banner.
+const carPanel = $("#car-panel");
+function placeCarPanel(home) {
+  const holder = home ? $("#home-car") : $(".finder-car");
+  if (carPanel.parentElement === holder) return;
+  holder.append(carPanel);
+  carPanel.classList.toggle("is-home", home);
+  const title = $("#step-car-title");
+  title.dataset.i18n = home ? "findByCar" : "stepCar";
+  title.textContent = t(title.dataset.i18n);
 }
 
 // "Popular parts": the twelve part types with the most parts (for the chosen car when there is
@@ -1857,100 +1888,50 @@ async function renderTrustBar() {
   ])));
 }
 
-// The home vehicle box: once a car is chosen it turns into the buyer's "garage" card (picture,
-// the car with a tick, its part count, "Change"); "Change" brings the selects back.
-let vehicleEditing = false;
-function renderVehicleBox() {
-  const box = $(".vehicle-box");
-  const garageCard = $("#vehicle-garage");
-  if (!box || !garageCard) return;
-  const showGarage = hasCar() && !vehicleEditing;
-  box.classList.toggle("has-garage", showGarage);
-  garageCard.hidden = !showGarage;
-  if (!showGarage) return;
-  const picture = carPicture(car.make, car.model);
-  const total = groupsForCar ? groupsForCar.reduce((sum, group) => sum + group.part_count, 0) : 0;
-  garageCard.replaceChildren(...[
-    el("div", { class: "garage-picture", html: picture ? `<img src="${picture}" alt="" decoding="async">` : CAR_ICON }),
-    el("p", { class: "garage-name" }, [el("span", { class: "garage-check", "aria-hidden": "true", text: "✓" }), carLabel()]),
-    total ? el("p", { class: "garage-count", text: t("garageParts", total) }) : null,
-    el("div", { class: "garage-actions" }, [
-      total ? el("button", { type: "button", class: "primary-button", text: t("searchButton"), onclick: () => navigate({ query: "", category: "", all: true }) }) : null,
-      el("button", { type: "button", class: "link-button garage-change", text: t("garageChange"), onclick: () => { vehicleEditing = true; renderVehicleBox(); carMake.focus(); } }),
-    ]),
-  ].filter(Boolean));
-}
-
-// A product card for the home strips: picture, name, price (or "ask"), seller, stock, one action.
-function productTile(item) {
-  const offers = item.offers || item.supplier_offers || [];
+// Home rows: "Parts for <car>" with a car chosen; "New arrivals and deals" (sellers' promo labels).
+const offerCard = (item) => {
+  const offers = item.offers || [];
   const offer = offers.find((entry) => entry.id === item.offer_id) || offers[0] || null;
   const price = priceSummary(offer ? [offer] : []);
-  const stock = stockSummary(offer ? [offer] : []);
   const promo = offer ? promoLabel(offer) : null;
-  const open = () => { currentEventId = null; openProduct(item.id, true, offer?.id || null); };
-  const action = el("div", { class: "tile-action" });
-  const showAction = () => {
-    if (offer && price.known) {
-      action.replaceChildren(basketControl(offer.id, item.id, showAction));
-    } else {
-      action.replaceChildren(el("button", { type: "button", class: "secondary-button", text: t("getPrice"), onclick: open }));
-    }
-  };
-  showAction();
-  const tile = el("article", { class: "product-tile" }, [
-    el("button", { type: "button", class: "product-tile-open", onclick: open, "aria-label": productName(item) }, [
-      partThumb(item.category, false, firstPhoto(offers)),
-      promo ? el("span", { class: `tile-promo is-${offer.promo.toLowerCase()}`, text: promo }) : null,
-    ]),
-    el("div", { class: "product-tile-body" }, [
-      el("p", { class: "tile-type", text: localName(item.category) }),
-      el("h3", { class: "tile-name" }, [el("a", { href: `/part/${encodeURIComponent(item.id)}`, text: productName(item), onclick: (event) => { if (event.ctrlKey || event.metaKey) return; event.preventDefault(); open(); } })]),
-      el("p", { class: `tile-price${price.known ? "" : " is-unknown"}`, text: price.text }),
-      priceDateNote(offer ? [offer] : []),
-      el("p", { class: "tile-meta" }, [
-        offer ? el("span", { class: "tile-seller", text: supplierLabel(offer.supplier) }) : null,
-        el("span", { class: `stock stock-${stock.tone}`, text: stock.text }),
-      ]),
-      action,
-    ]),
-  ]);
-  return tile;
-}
-
-// "Parts for <car>" with a car chosen; "New arrivals and deals" (sellers' promo labels) always.
+  return smallCard(item, {
+    offerId: offer?.id,
+    image: firstPhoto(offers) || item.image,
+    label: promo ? el("span", { class: `offer-promo is-${offer.promo.toLowerCase()}`, text: promo }) : null,
+    lines: [brandLabel(item.brand), offer ? supplierLabel(offer.supplier) : null],
+    price: price.text,
+    slot: offer && price.known ? basketSlot(offer, item, { dialog: true }) : el("button", { type: "button", class: "secondary-button", text: t("getPrice"), onclick: () => openProduct(item.id, true, offer?.id || null) }),
+  });
+};
 let forCarSeq = 0;
 async function renderForCar() {
   const section = $("#for-car-section");
   const promoSection = $("#promo-section");
-  if (!section || !promoSection) return;
   const seq = ++forCarSeq;
   const fetchJson = async (url) => {
     try { const response = await fetch(url); return response.ok ? await response.json() : null; } catch { return null; }
   };
   const [forCar, promo] = await Promise.all([
-    hasCar() ? fetchJson(`/api/v1/search?${carParams(new URLSearchParams({ q: "", limit: "60" }))}`) : null,
-    fetchJson(`/api/v1/featured?${carParams(new URLSearchParams({ limit: "8" }))}`),
+    hasCar() ? fetchJson(`/api/v1/search?${carParams(new URLSearchParams({ q: "", limit: "60", offset: "0" }))}`) : null,
+    fetchJson(`/api/v1/featured?${carParams(new URLSearchParams({ limit: "12" }))}`),
   ]);
   if (seq !== forCarSeq) return;
-  section.hidden = !hasCar();
-  if (hasCar()) {
+  // Priced parts first, one per kind of part, so the row is not eight of the cheapest seals.
+  const found = forCar?.items || [];
+  const isPriced = (item) => (item.offers || []).some((offer) => offer.price != null);
+  const kinds = new Set();
+  const items = [...found.filter(isPriced), ...found.filter((item) => !isPriced(item))]
+    .filter((item) => { const kind = item.category?.id; if (kinds.has(kind)) return false; kinds.add(kind); return true; })
+    .slice(0, 12);
+  section.hidden = !items.length;
+  if (items.length) {
     $("#for-car-title").textContent = t("forCarTitle", carLabel());
-    // Priced parts first, one per kind of part, so the strip is not eight of the cheapest seals.
-    const found = forCar?.items || [];
-    const isPriced = (item) => (item.offers || []).some((offer) => offer.price != null);
-    const kinds = new Set();
-    const items = [...found.filter(isPriced), ...found.filter((item) => !isPriced(item))]
-      .filter((item) => { const kind = item.category?.id || item.category; if (kinds.has(kind)) return false; kinds.add(kind); return true; })
-      .slice(0, 8);
-    $("#for-car-grid").replaceChildren(...(items.length ? items.map(productTile) : [el("p", { class: "muted strip-empty", text: t("forCarEmpty") })]));
-    $("#for-car-all").hidden = !items.length;
+    $("#for-car-grid").replaceChildren(partRow(items.map(offerCard)));
   }
-  const promoItems = promo || [];
-  promoSection.hidden = !promoItems.length;
-  $("#promo-grid").replaceChildren(...promoItems.map(productTile));
+  promoSection.hidden = !promo?.length;
+  if (promo?.length) $("#promo-grid").replaceChildren(partRow(promo.map(offerCard)));
 }
-$("#for-car-all")?.addEventListener("click", () => navigate({ query: "", category: "", all: true }));
+$("#for-car-all").addEventListener("click", () => navigate({ query: "", category: "", all: true }));
 
 // "BOS-KOS" → BK, "IRIZON (distribyutor)" → IR: the name's own words, not the note in brackets.
 const sellerInitials = (name) => {
@@ -1962,7 +1943,7 @@ async function renderBrandsAndSellers() {
   const sellerHolder = $("#seller-strip");
   if (sellerHolder) {
     sellerHolder.closest(".home-section").hidden = !sellers.length;
-    $("#sellers-lead").textContent = t("sellersLead", sellers.length);
+    $("#sellers-lead").textContent = t("sellersCount", sellers.length);
     sellerHolder.replaceChildren(...sellers.map((card) => el("a", { class: "seller-tile", href: `/suppliers/${card.supplier.id}` }, [
       card.supplier.logo_url
         ? el("span", { class: "seller-tile-logo" }, [el("img", { src: `${card.supplier.logo_url}&size=thumb`, alt: "", loading: "lazy" })])
@@ -1992,109 +1973,6 @@ async function renderBrandsAndSellers() {
     })));
   }
 }
-
-// Promo carousel: three seasonal slides that open real sections or searches, and two side banners.
-const PROMO_SLIDES = [
-  { key: "Winter", image: "CAT-COOL", tone: "is-blue", go: () => navigate({ query: "", category: "CAT-COOL" }) },
-  { key: "Nexia", image: "CAT-FLT", tone: "is-red", go: () => navigate({ query: "Nexia filtr", category: "" }) },
-  { key: "Brakes", image: "CAT-BRK", tone: "is-dark", go: () => navigate({ query: "", category: "CAT-BRK" }) },
-];
-let promoIndex = 0;
-let promoTimer = null;
-function renderPromo() {
-  const track = $("#promo-track");
-  const dots = $("#promo-dots");
-  if (!track || !dots) return;
-  track.replaceChildren(...PROMO_SLIDES.map((slide, index) => el("div", {
-    class: `promo-slide ${slide.tone}${index === promoIndex ? " is-current" : ""}`,
-    role: "group",
-    "aria-roledescription": "slide",
-    "aria-label": `${index + 1} / ${PROMO_SLIDES.length}`,
-    "aria-hidden": String(index !== promoIndex),
-  }, [
-    el("div", { class: "promo-copy" }, [
-      el("h2", { class: "promo-title", text: t(`slide${slide.key}Title`) }),
-      el("p", { class: "promo-text", text: t(`slide${slide.key}Text`) }),
-      el("button", { type: "button", class: "promo-cta", tabindex: index === promoIndex ? null : "-1", onclick: slide.go }, [`${t("slideCta")} `, el("span", { "aria-hidden": "true", text: "→" })]),
-    ]),
-    el("img", { class: "promo-image", src: catImage(slide.image), alt: "", decoding: "async" }),
-  ])));
-  dots.replaceChildren(...PROMO_SLIDES.map((slide, index) => el("button", {
-    type: "button",
-    class: `promo-dot${index === promoIndex ? " is-current" : ""}`,
-    "aria-label": t(`slide${slide.key}Title`),
-    "aria-pressed": String(index === promoIndex),
-    onclick: () => { showPromo(index); restartPromo(); },
-  })));
-  const side = $("#promo-side");
-  if (side) {
-    side.replaceChildren(
-      el("a", { class: "side-banner is-sell", href: "/?view=sell", "data-view-link": "sell" }, [
-        el("strong", { text: t("sideSellTitle") }),
-        el("span", { text: t("sideSellText") }),
-        el("span", { class: "side-cta", text: `${t("footerSell")} →` }),
-      ]),
-      el("a", { class: "side-banner is-jobs", href: "/#jobs-title" }, [
-        el("strong", { text: t("jobsTitle") }),
-        el("span", { text: t("sideJobsText") }),
-        el("span", { class: "side-cta", text: `${t("slideCta")} →` }),
-      ]),
-    );
-    side.querySelector(".is-jobs").addEventListener("click", (event) => {
-      event.preventDefault();
-      $("#jobs-title")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-    });
-  }
-}
-function showPromo(index) {
-  promoIndex = (index + PROMO_SLIDES.length) % PROMO_SLIDES.length;
-  document.querySelectorAll(".promo-slide").forEach((slide, n) => {
-    slide.classList.toggle("is-current", n === promoIndex);
-    slide.setAttribute("aria-hidden", String(n !== promoIndex));
-    const cta = slide.querySelector(".promo-cta");
-    if (n === promoIndex) cta?.removeAttribute("tabindex");
-    else cta?.setAttribute("tabindex", "-1");
-  });
-  document.querySelectorAll(".promo-dot").forEach((dot, n) => {
-    dot.classList.toggle("is-current", n === promoIndex);
-    dot.setAttribute("aria-pressed", String(n === promoIndex));
-  });
-}
-function restartPromo() {
-  clearInterval(promoTimer);
-  if (reducedMotion) return;
-  promoTimer = setInterval(() => { if (!document.hidden && !browseView.hidden) showPromo(promoIndex + 1); }, 6000);
-}
-$("#promo-prev")?.addEventListener("click", () => { showPromo(promoIndex - 1); restartPromo(); });
-$("#promo-next")?.addEventListener("click", () => { showPromo(promoIndex + 1); restartPromo(); });
-$(".promo")?.addEventListener("mouseenter", () => clearInterval(promoTimer));
-$(".promo")?.addEventListener("mouseleave", restartPromo);
-
-// The sub-navigation under the header: the sections with the most parts, one click each.
-const CATEGORY_NAV_SIZE = 7;
-function renderCategoryNav() {
-  const holder = $("#category-nav");
-  if (!holder) return;
-  const totals = countsOf(groupsAll);
-  const top = [...groupsAll].filter((group) => totals.get(group.id))
-    .sort((a, b) => (totals.get(b.id) || 0) - (totals.get(a.id) || 0)).slice(0, CATEGORY_NAV_SIZE);
-  holder.replaceChildren(...top.map((group) => el("a", {
-    class: `category-nav-link${state.category === group.id ? " is-current" : ""}`,
-    href: `/?cat=${encodeURIComponent(group.id)}`,
-    text: localName(group),
-    onclick: (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      navigate({ query: "", category: group.id });
-    },
-  })));
-}
-
-// The vehicle box on the home page: with a car chosen, its parts; without one, the make list.
-$("#vehicle-search")?.addEventListener("click", () => {
-  if (hasCar()) navigate({ query: "", category: "", all: true });
-  else carMake.focus();
-});
 
 // Side-view photos of the catalogue's models (supplied with the AUTODOC vehicle list): app/static/cars/<make-model>.jpg.
 // A model without one keeps the line icon.
@@ -2141,11 +2019,13 @@ function renderPopularCars() {
   }));
 }
 
+// Sellers' photos (app/media.py) have a small copy; the workbook's photos are plain addresses.
+const thumbUrl = (photo) => (photo.startsWith("/media/") ? `${photo}&size=thumb` : photo);
 // A seller's own photo of the part when there is one; the part type's icon otherwise.
 function partThumb(category, large = false, photo = null) {
   if (photo) {
     return el("div", { class: `part-thumb has-photo${large ? " is-large" : ""}`, "aria-hidden": "true" }, [
-      el("img", { src: `${photo}&size=thumb`, alt: "", loading: "lazy", decoding: "async" }),
+      el("img", { src: thumbUrl(photo), alt: "", loading: "lazy", decoding: "async" }),
     ]);
   }
   const groupId = categoryIndex.get(category?.id)?.group.id || category?.id;
@@ -2184,7 +2064,7 @@ function openLightbox(src, alt) {
 }
 
 function detailGallery(item, offer) {
-  const photos = offer?.photos?.length ? offer.photos : [];
+  const photos = offer?.photos?.length ? offer.photos : item.images || [];
   if (!photos.length) {
     const fallback = firstPhoto(item.offers || item.supplier_offers);
     const thumb = partThumb(item.category, true, fallback);
@@ -2210,7 +2090,7 @@ function detailGallery(item, offer) {
     "aria-label": `${t("photoLabel")} ${index + 1}`,
     "aria-pressed": String(index === 0),
     onclick: () => show(index),
-  }, [el("img", { src: `${url}&size=thumb`, alt: "", loading: "lazy" })]))) : null;
+  }, [el("img", { src: thumbUrl(url), alt: "", loading: "lazy" })]))) : null;
   function show(index) {
     current = (index + photos.length) % photos.length;
     main.src = photos[current];
@@ -2222,7 +2102,7 @@ function detailGallery(item, offer) {
     el("button", { type: "button", class: "gallery-arrow is-next", "aria-label": t("photoNext"), text: "›", onclick: () => show(current + 1) }),
   ] : [];
   return el("div", { class: "detail-gallery" }, [
-    el("div", { class: "gallery-stage" }, [link, ...arrows, el("span", { class: "gallery-credit", text: t("photoBy", supplierLabel(offer.supplier)) })]),
+    el("div", { class: "gallery-stage" }, [link, ...arrows, offer?.photos?.length ? el("span", { class: "gallery-credit", text: t("photoBy", supplierLabel(offer.supplier)) }) : null]),
     strip,
   ]);
 }
@@ -2592,7 +2472,9 @@ function renderGarage() {
   fillSelect(carGeneration, t("allGenerations"), generations.map((vehicle) => [vehicle.id, vehicleLabel(vehicle.generation) || "—"]), car.vehicle_id);
   carClear.hidden = !hasCar();
   refreshPickers();
-  $("#car-toggle-label").textContent = hasCar() ? carLabel() : t("footerChooseCar");
+  // The button has room for the model; its full name is in the label and in the panel.
+  $("#car-toggle-label").textContent = hasCar() ? vehicleLabel(car.model || car.make) : t("carShort");
+  $("#car-toggle").setAttribute("aria-label", hasCar() ? `${t("stepCar")}: ${carLabel()}. ${t("changeCar")}` : t("chooseCar"));
   $("#car-toggle").classList.toggle("has-car", hasCar());
   renderCarHint();
   renderGarageChips();
@@ -3001,7 +2883,6 @@ function renderCarHint() {
 
 async function setCar(next, { refining = false } = {}) {
   const previous = car;
-  vehicleEditing = false;
   // A car chosen again brings back the VIN saved with it.
   const saved = next.make ? garage.find((entry) => sameCar(entry, next)) : null;
   car = saved ? { ...saved, ...(next.vin ? { vin: next.vin } : {}) } : { ...next };
@@ -3032,6 +2913,12 @@ carClear.addEventListener("click", () => setCar({}));
 
 // The car picker folds into a button under the search; it opens as a panel.
 function setCarPanel(open) {
+  // At home the picker is already open on the page.
+  if (open && document.body.classList.contains("view-home")) {
+    carPanel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    carPanel.querySelector(".car-fields .picker-button")?.focus({ preventScroll: true });
+    return;
+  }
   if (open && !$("#finder").classList.contains("is-car-open")) {
     carStep = null;
     renderCarSteps();
@@ -3055,6 +2942,7 @@ function openCarPicker(event) {
   event?.stopPropagation();
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   setCarPanel(true);
+  if (document.body.classList.contains("view-home")) return;
   (carSteps.querySelector(".choice-tile.is-active") || carSteps.querySelector(".choice-tile"))?.focus({ preventScroll: true });
 }
 document.querySelectorAll('a[href="#step-car-title"]').forEach((link) => link.addEventListener("click", (event) => {
@@ -3171,6 +3059,7 @@ const showOnly = (element) => {
   if (element !== detailView) document.title = t("pageTitle");
   // The full welcome area is for the home page; other views get a compact top.
   document.body.classList.toggle("view-home", element === browseView);
+  placeCarPanel(element === browseView);
   if (element !== loading) {
     document.querySelectorAll(".tab").forEach((tab) => {
       if (tab.dataset.tab === TAB_OF[element.id]) tab.setAttribute("aria-current", "page");
@@ -3190,6 +3079,9 @@ const urlFor = (product, offer = null) => {
   if (state.all && !state.query && !state.category) params.set("all", "1");
   if (state.brand) params.set("brand", state.brand);
   if (state.quality) params.set("quality", state.quality);
+  if (state.position) params.set("place", state.position);
+  if (state.seller) params.set("seller", state.seller);
+  if (state.stock) params.set("stock", "1");
   if (state.sort) params.set("sort", state.sort);
   const search = params.toString();
   const path = product ? `/part/${encodeURIComponent(product)}` : "/";
@@ -3197,23 +3089,40 @@ const urlFor = (product, offer = null) => {
 };
 
 function showHome(push = true) {
-  Object.assign(state, { query: "", category: "", all: false, spellcheck: true, brand: "", quality: "", sort: "" });
+  Object.assign(state, { query: "", category: "", all: false, spellcheck: true, sort: "", ...NO_FILTERS });
   input.value = "";
   if (push) history.pushState(null, "", "/");
   renderGroups();
   renderJobCards();
+  renderSeen();
   showOnly(browseView);
 }
 
-function navigate({ query = state.query, category = state.category, all = false, spellcheck = true, push = true, brand = "", quality = "", sort = state.sort } = {}) {
-  Object.assign(state, { query: query.trim(), category, all, spellcheck, brand: String(brand || ""), quality, sort });
-  renderCategoryNav();
+function navigate({ query = state.query, category = state.category, all = false, spellcheck = true, push = true, brand = "", quality = "", position = "", seller = "", stock = false, sort = state.sort } = {}) {
+  Object.assign(state, { query: query.trim(), category, all, spellcheck, brand: String(brand || ""), quality, position, seller: String(seller || ""), stock: Boolean(stock), sort });
   if (!state.query && !state.category && !(state.all && hasCar())) {
     showHome(push);
     return;
   }
   runSearch({ push });
 }
+// One filter changes, the rest of the search stays as it is.
+const refine = (changes) => navigate({ ...state, ...changes });
+
+const searchUrl = (offset = 0) => {
+  const params = new URLSearchParams({ q: state.query, limit: String(PAGE_SIZE), session_id: pilotSessionId });
+  carParams(params);
+  if (offset) params.set("offset", String(offset));
+  if (state.category) params.set("category", state.category);
+  if (state.brand) params.set("brand", state.brand);
+  if (state.quality) params.set("quality", state.quality);
+  if (state.position) params.set("position", state.position);
+  if (state.seller) params.set("seller", state.seller);
+  if (state.stock) params.set("in_stock", "true");
+  if (state.sort) params.set("sort", state.sort);
+  if (!state.spellcheck) params.set("spellcheck", "false");
+  return `/api/v1/search?${params}`;
+};
 
 async function runSearch({ push = true } = {}) {
   const requestId = ++searchSeq;
@@ -3222,15 +3131,8 @@ async function runSearch({ push = true } = {}) {
   if (push) history.pushState(null, "", urlFor());
   showOnly(loading);
   scrollToContent();
-  const params = new URLSearchParams({ q: state.query, limit: String(PAGE_SIZE), session_id: pilotSessionId });
-  carParams(params);
-  if (state.category) params.set("category", state.category);
-  if (state.brand) params.set("brand", state.brand);
-  if (state.quality) params.set("quality", state.quality);
-  if (state.sort) params.set("sort", state.sort);
-  if (!state.spellcheck) params.set("spellcheck", "false");
   try {
-    const response = await fetch(`/api/v1/search?${params}`);
+    const response = await fetch(searchUrl());
     if (requestId !== searchSeq) return;
     if (!response.ok) throw new Error(t("searchUnavailable"));
     lastResponse = await response.json();
@@ -3241,6 +3143,25 @@ async function runSearch({ push = true } = {}) {
     if (requestId !== searchSeq) return;
     errorBox.textContent = error.message;
     showOnly(errorBox);
+  }
+}
+
+// The next page goes under the cards already shown.
+async function loadMore(button) {
+  const data = lastResponse;
+  button.disabled = true;
+  try {
+    const response = await fetch(searchUrl(data.items.length));
+    if (!response.ok) throw new Error();
+    const page = await response.json();
+    if (data !== lastResponse) return;
+    const first = data.items.length;
+    data.items.push(...page.items);
+    renderResults();
+    results.querySelectorAll(".result-card, .result-row")[first]?.querySelector("a, button")?.focus({ preventScroll: true });
+  } catch {
+    button.disabled = false;
+    button.textContent = t("searchUnavailable");
   }
 }
 
@@ -3267,17 +3188,26 @@ function renderActiveFilters() {
   ]);
   if (hasCar() && lastResponse?.vehicle_filter) chips.push(chip(t("filterCar"), carLabel(), () => setCar({})));
   if (state.category) chips.push(chip(t("filterSection"), localName(lookupCategory(state.category)) || state.category, () => navigate({ category: "" })));
+  const named = (list, id) => (list || []).find((entry) => String(entry.id) === id);
+  if (state.brand) chips.push(chip(t("makers"), CatalogText.brandName(named(lastResponse.brand_facets, state.brand)) || state.brand, () => refine({ brand: "" })));
+  if (state.position) chips.push(chip(t("filterPlace"), t(`place${state.position}`) || state.position, () => refine({ position: "" })));
+  if (state.quality) chips.push(chip(t("filterQuality"), t(`quality${state.quality}`), () => refine({ quality: "" })));
+  if (state.seller) chips.push(chip(t("filterSeller"), CatalogText.supplierName(named(lastResponse.seller_facets, state.seller) || { name: state.seller }, lang), () => refine({ seller: "" })));
+  if (state.stock) chips.push(chip(t("colStock"), t("onlyInStock"), () => refine({ stock: false })));
   if (chips.length > 1) chips.push(el("button", { type: "button", class: "link-button", text: t("startOver"), onclick: () => showHome() }));
   activeFilters.replaceChildren(...chips);
   activeFilters.hidden = !chips.length;
 }
 
-function typePill(label, count, active, onClick) {
+function typePill(label, count, active, onClick, art = null) {
   return el("button", { type: "button", class: `type-pill${active ? " is-active" : ""}`, "aria-pressed": String(active), onclick: onClick }, [
+    art ? el("span", { class: "type-art", html: art }) : null,
     el("span", { text: hyphenate(label) }),
     count === null ? null : el("span", { class: "pill-count", text: String(count) }),
   ]);
 }
+const ALL_ART = '<svg class="all-art" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>';
+const typeArt = (id) => catVisual(id, categoryIndex.get(id)?.group.id || id);
 
 function renderTypeFilter() {
   typeFilter.replaceChildren();
@@ -3292,8 +3222,8 @@ function renderTypeFilter() {
       typeFilter.append(
         el("h3", { class: "filter-title", text: t("chooseType") }),
         el("div", { class: "pill-row" }, [
-          typePill(t("all"), counts.get(group.id) || 0, state.category === group.id, () => navigate({ category: group.id })),
-          ...available.map((type) => typePill(localName(type), counts.get(type.id), state.category === type.id, () => navigate({ category: type.id }))),
+          typePill(t("all"), counts.get(group.id) || 0, state.category === group.id, () => navigate({ category: group.id }), ALL_ART),
+          ...available.map((type) => typePill(localName(type), counts.get(type.id), state.category === type.id, () => navigate({ category: type.id }), typeArt(type.id))),
         ]),
       );
     }
@@ -3310,8 +3240,8 @@ function renderTypeFilter() {
     typeFilter.append(
       el("h3", { class: "filter-title", text: t("narrowByType") }),
       el("div", { class: "pill-row" }, [
-        typePill(t("all"), state.category ? null : lastResponse.total, !state.category, () => navigate({ category: "" })),
-        ...facets.map(([id, count]) => typePill(localName(lookupCategory(id)) || id, count, state.category === id, () => navigate({ category: id }))),
+        typePill(t("all"), state.category ? null : lastResponse.total, !state.category, () => navigate({ category: "" }), ALL_ART),
+        ...facets.map(([id, count]) => typePill(localName(lookupCategory(id)) || id, count, state.category === id, () => navigate({ category: id }), typeArt(id))),
       ]),
     );
   }
@@ -3370,6 +3300,23 @@ function renderRequestPrompt(data) {
   slot.append(open);
 }
 
+// The buyer's car beside the results, or the invitation to choose one.
+function renderSideCar() {
+  fill($("#side-car"), ...(hasCar() ? [
+    el("span", { class: "side-car-icon", html: carPicture(car.make, car.model) ? `<img src="${carPicture(car.make, car.model)}" alt="">` : CAR_ICON }),
+    el("div", {}, [
+      el("strong", { text: carLabel() }),
+      el("button", { type: "button", class: "car-button", text: t("changeCar"), onclick: openCarPicker }),
+    ]),
+  ] : [
+    el("div", {}, [
+      el("strong", { text: t("noCarTitle") }),
+      el("p", { text: t("noCarText") }),
+      el("button", { type: "button", class: "car-button", text: t("chooseCar"), onclick: openCarPicker }),
+    ]),
+  ]));
+}
+
 function renderResults() {
   const data = lastResponse;
   const title = $("#results-title");
@@ -3382,7 +3329,8 @@ function renderResults() {
   renderTypeFilter();
   renderShopFilters();
   renderFiltersButton();
-  $("#results-layout").classList.toggle("no-side", !typeFilter.childElementCount && shopFilters.hidden);
+  renderSideCar();
+  renderSectionNav();
   renderSpelling();
   const knownSlot = $("#catalogue-part");
   knownSlot.hidden = !data.catalogue_part;
@@ -3411,7 +3359,9 @@ function renderResults() {
   noResults.hidden = data.total > 0;
   if (!data.total) renderNoResults();
   resultsMore.hidden = data.total <= data.items.length;
-  resultsMore.textContent = resultsMore.hidden ? "" : t("moreThanShown", data.items.length, data.total);
+  const more = el("button", { type: "button", class: "secondary-button", text: t("loadMore") });
+  more.addEventListener("click", () => loadMore(more));
+  fill(resultsMore, el("span", { text: t("shownOf", data.items.length, data.total) }), more);
   renderRequestPrompt(data);
   showOnly(resultsView);
 }
@@ -3475,15 +3425,6 @@ function fitVerdict(item) {
 }
 
 const VERDICT_ICON = { yes: "✓", check: "!", no: "✕", neutral: "i" };
-// The fit as a small badge beside a part's name in lists; the part page keeps the full verdict.
-const FIT_SHORT = { yes: "fitShort", check: "fitCheckShort", no: "fitNoShort" };
-function fitBadge(verdict) {
-  if (!FIT_SHORT[verdict.tone]) return null;
-  return el("span", { class: `fit-badge is-${verdict.tone}`, title: verdict.title }, [
-    el("span", { "aria-hidden": "true", text: `${VERDICT_ICON[verdict.tone]} ` }),
-    t(FIT_SHORT[verdict.tone]),
-  ]);
-}
 function verdictNode(verdict, compact = false) {
   return el("div", { class: `fit-verdict is-${verdict.tone}${compact ? " is-compact" : ""}` }, [
     el("span", { class: "fit-icon", "aria-hidden": "true", text: VERDICT_ICON[verdict.tone] }),
@@ -3626,62 +3567,166 @@ function resultsTable(items) {
   ]));
 }
 
+// One part in the list: picture, what it is, its facts, then the price and the basket.
 function resultCard(item) {
   const offers = item.offers || item.supplier_offers || [];
+  const offer = offers[0] || null;
   const price = priceSummary(offers);
   const stock = stockSummary(offers);
-  const place = placeLabel(item);
   const oem = oemNumbers(item);
   const other = oem.length ? null : otherNumber(item);
-  const chip = (label, value, extra = "") => el("span", { class: `meta-chip${extra}` }, [el("span", { class: "meta-label", text: label }), value]);
-  const verdict = fitVerdict(item);
-  // A seller's card: "Add to basket" when it has a price; otherwise "Get price" opens the part.
-  const cardOffer = offers.find((offer) => offer.id === item.offer_id) || (offers.length === 1 ? offers[0] : null);
-  const action = el("div", { class: "result-action" });
-  const showAction = () => {
-    if (cardOffer && price.known) action.replaceChildren(basketControl(cardOffer.id, item.id, showAction));
-    else action.replaceChildren(el("span", { class: "result-cta", text: t("getPrice") }));
-  };
-  showAction();
-  action.addEventListener("click", (event) => { if (event.target.closest("button")) event.stopPropagation(); });
-  const card = el("article", { class: "result-card", tabindex: "0", role: "link", onclick: () => openFromResults(item) }, [
-    el("div", { class: "result-head" }, [
-      partThumb(item.category, false, firstPhoto(offers)),
-      el("div", { class: "result-head-text" }, [
-        el("div", { class: "result-topline" }, [
-          el("p", { class: "result-type", text: localName(item.category) }),
-          fitBadge(verdict),
-          item.reservation_count >= POPULAR_AFTER ? el("span", { class: "popular-badge", text: t("oftenReserved") }) : null,
-        ]),
-        el("h3", { class: "result-name", text: productName(item) }),
-        secondaryNameNode(item),
+  const promo = offer ? promoLabel(offer) : null;
+  const cars = item.universal ? t("fitsAll") : shortList(modelNames(item.vehicle_fitments || []));
+  const open = (event) => { if (plainClick(event)) openFromResults(item); };
+  const href = `/part/${encodeURIComponent(item.id)}${item.offer_id ? `?offer=${item.offer_id}` : ""}`;
+  const quantity = quantityField();
+  const specs = [
+    ["OEM", oem.length ? el("span", { class: "mono", text: oem.slice(0, 2).join(", ") }) : el("span", { class: "muted", text: t("oemUnknown") })],
+    other ? [t(`refType${other.type}`), el("span", { class: "mono", text: other.number })] : null,
+    // Found through another number (layer 5): say how, so the buyer sees why it is here.
+    item.match ? [matchLabel(item.match, item.brand), el("span", { class: "mono", text: matchPath(item.match_path) })] : null,
+    placeLabel(item) ? [t("filterPlace"), placeLabel(item)] : null,
+    [t("makers"), el("span", {}, [brandLabel(item.brand), " ", qualityBadge(item.quality)])],
+    cars ? [t("fitments"), cars] : null,
+  ];
+  return el("article", { class: "result-card" }, [
+    el("a", { class: "result-picture", href, tabindex: "-1", "aria-hidden": "true", onclick: open }, [partThumb(item.category, false, firstPhoto(offers) || item.image)]),
+    el("div", { class: "result-about" }, [
+      el("div", { class: "result-topline" }, [
+        el("h2", { class: "result-name" }, [el("a", { href, text: productName(item), onclick: open })]),
+        item.reservation_count >= POPULAR_AFTER ? el("span", { class: "popular-badge", text: t("oftenReserved") }) : null,
       ]),
+      secondaryNameNode(item),
+      verdictNode(fitVerdict(item), true),
+      specList(specs),
     ]),
-    el("div", { class: "result-meta" }, [
-      offers.length ? chip(t("sellerLabel", sellerNames(offers).length), el("strong", { text: sellerText(offers) }), " is-seller") : null,
-      chip(t("brand"), el("strong", {}, [brandLabel(item.brand), " ", qualityBadge(item.quality)])),
-      oem.length
-        ? chip("OEM", el("strong", { class: "mono", text: oem.length > 1 ? `${oem[0]} +${oem.length - 1}` : oem[0] }), " is-oem")
-        : null,
-      other ? chip(t(`refType${other.type}`), el("strong", { class: "mono", text: other.number })) : null,
-      // Found through another number (layer 5): say how, so the buyer sees why it is here.
-      item.match ? chip(matchLabel(item.match, item.brand), el("strong", { class: "mono", text: matchPath(item.match_path) }), " is-match") : null,
-      place ? el("span", { class: "meta-chip is-place", text: place }) : null,
-    ]),
-    // Without the buyer's car the list says which cars it is for, in one quiet line.
-    verdict.tone === "neutral" ? el("p", { class: "result-fits", text: verdict.title }) : null,
-    el("div", { class: "result-bottom" }, [
-      el("div", { class: "result-price-block" }, [
-        el("div", { class: `result-price${price.known ? "" : " is-unknown"}`, text: price.text }),
-        priceDateNote(offers),
-        el("div", { class: `stock stock-${stock.tone}`, text: stock.text }),
-      ]),
-      offers.length > 1 ? el("span", { class: "result-offers", text: t("offerCount", offers.length) }) : null,
-      action,
+    el("div", { class: "result-buy" }, [
+      promo ? el("span", { class: `offer-promo is-${offer.promo.toLowerCase()}`, text: promo }) : null,
+      el("div", { class: `result-price${price.known ? "" : " is-unknown"}`, text: price.text }),
+      priceDateNote(offers),
+      el("div", { class: `stock stock-${stock.tone}`, text: stock.text }),
+      offers.length ? el("div", { class: "result-seller" }, [`${t("filterSeller")}: `, el("strong", { text: sellerText(offers) })]) : null,
+      // Without a price the seller has to name it first: that is asked on the part's page.
+      offer && price.known ? el("div", { class: "buy-row" }, [quantity.node, basketSlot(offer, item, { quantity, dialog: true })])
+        : el("a", { class: "secondary-button ask-price", href, text: t("getPrice"), onclick: open }),
     ]),
   ]);
-  card.addEventListener("keydown", (event) => { if (event.key === "Enter") openFromResults(item); });
-  return card;
+}
+
+// "Name: value" lines, the same on the list and the part page.
+const specList = (rows, extra = "") => el("dl", { class: `spec-list${extra}` }, rows.filter((row) => row && row[1]).map(([label, value]) => (
+  el("div", {}, [el("dt", { text: label }), el("dd", {}, [value])])
+)));
+
+// How many to put in the basket: a number between two buttons.
+function quantityField() {
+  let value = 1;
+  const output = el("output", { text: "1" });
+  const less = el("button", { type: "button", class: "qty-button", "aria-label": t("qtyLess"), text: "−", disabled: true });
+  const more = el("button", { type: "button", class: "qty-button", "aria-label": t("qtyMore"), text: "+" });
+  const set = (next) => {
+    value = Math.max(1, Math.min(1000, next));
+    output.textContent = String(value);
+    less.disabled = value <= 1;
+  };
+  less.addEventListener("click", () => set(value - 1));
+  more.addEventListener("click", () => set(value + 1));
+  return { node: el("div", { class: "qty-stepper", role: "group", "aria-label": t("quantity") }, [less, output, more]), value: () => value };
+}
+
+// The basket button of one offer. The same offer can be on the page twice (the price box and
+// the bar over it), so every button of the offer follows a change.
+function basketSlot(offer, item, { quantity = null, dialog = false } = {}) {
+  const node = el("div", { class: "basket-slot", "data-offer": String(offer.id) });
+  node.redraw = () => {
+    const added = inBasket(offer.id);
+    node.replaceChildren(basketControl(
+      offer.id,
+      item.id,
+      () => document.querySelectorAll(`.basket-slot[data-offer="${offer.id}"]`).forEach((slot) => slot.redraw?.()),
+      () => { currentProductId = item.id; recordAction("basket_add", offer); if (dialog) showAdded(item, offer); },
+      quantity,
+    ));
+    node.closest(".buy-row")?.classList.toggle("is-added", added);
+  };
+  node.redraw();
+  queueMicrotask(() => node.closest(".buy-row")?.classList.toggle("is-added", inBasket(offer.id)));
+  return node;
+}
+
+// After adding: go on shopping or to the basket, with the parts usually changed together.
+const addedDialog = $("#added-dialog");
+async function showAdded(item, offer) {
+  const extra = el("div", {});
+  fill(
+    addedDialog,
+    el("div", { class: "added-head" }, [
+      el("h2", { id: "added-title" }, [el("span", { class: "check", "aria-hidden": "true", text: "✓" }), t("addedTitle")]),
+      el("button", { type: "button", class: "secondary-button", text: t("continueShopping"), onclick: () => addedDialog.close() }),
+      el("button", { type: "button", class: "primary-button", text: t("goToBasket"), onclick: () => { addedDialog.close(); showBasket(); } }),
+    ]),
+    el("div", { class: "added-part" }, [
+      partThumb(item.category, false, offer.photos?.[0] || item.image || item.images?.[0]),
+      el("span", { text: productName(item) }),
+      el("strong", { text: offer.price != null ? formatPrice(offer.price, offer.currency) : t("priceOnRequest") }),
+    ]),
+    extra,
+  );
+  if (!addedDialog.open) addedDialog.showModal();
+  let parts = item.complete_the_job;
+  if (!parts) {
+    try {
+      const response = await fetch(`/api/v1/products/${encodeURIComponent(item.id)}?${carParams(new URLSearchParams())}`);
+      if (response.ok) parts = (await response.json()).complete_the_job;
+    } catch { /* the dialog is complete without them */ }
+  }
+  if (parts?.length) extra.append(el("h3", { text: t("completeJobTitle") }), partRow(parts.map(relatedCard)));
+}
+addedDialog.addEventListener("click", (event) => { if (event.target === addedDialog) addedDialog.close(); });
+window.addEventListener("popstate", () => addedDialog.close());
+
+// Cards in one row that scrolls sideways, with buttons for a mouse.
+function partRow(cards) {
+  const track = el("div", { class: "row-track" }, cards);
+  const move = (direction) => track.scrollBy({ left: direction * track.clientWidth * 0.85, behavior: reducedMotion ? "auto" : "smooth" });
+  // Arrows only when there is more than fits.
+  new ResizeObserver(() => track.parentElement?.classList.toggle("is-still", track.scrollWidth <= track.clientWidth + 1)).observe(track);
+  return el("div", { class: "part-row" }, [
+    el("button", { type: "button", class: "row-arrow", "aria-label": t("previous"), html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>', onclick: () => move(-1) }),
+    track,
+    el("button", { type: "button", class: "row-arrow", "aria-label": t("next"), html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>', onclick: () => move(1) }),
+  ]);
+}
+const smallCard = (item, { offerId = null, label = null, lines = [], price = null, slot = null, image = null }) => el("article", { class: "small-card" }, [
+  label,
+  partThumb(item.category, false, image),
+  el("a", {
+    href: `/part/${encodeURIComponent(item.id)}${offerId ? `?offer=${offerId}` : ""}`,
+    text: productName(item),
+    onclick: (event) => { if (plainClick(event)) { addedDialog.close(); openProduct(item.id, true, offerId); } },
+  }),
+  ...lines.filter(Boolean).map((line) => el("span", { class: "small-line", text: line })),
+  price ? el("strong", { class: "small-price", text: price }) : null,
+  slot,
+]);
+const relatedCard = (related) => smallCard(related, {
+  label: related.match ? el("span", { class: `related-match is-${related.match.toLowerCase()}`, text: matchLabel(related.match, related.brand) }) : null,
+  lines: [related.brand ? brandLabel(related.brand) : null, relationText(related)],
+  price: related.lowest_price != null ? formatPrice(related.lowest_price, related.currency) : related.offer_count ? t("offerCount", related.offer_count) : null,
+});
+
+// ---------- Home: recently viewed ----------
+
+const MAX_SEEN = 10;
+let seen = readStored("megaparts_seen", []);
+function rememberSeen(item) {
+  const { id, name, name_ru, name_en, category, brand } = item;
+  seen = [{ id, name, name_ru, name_en, category, brand, image: firstPhoto(item.offers) || item.images?.[0] || null }, ...seen.filter((entry) => entry.id !== id)].slice(0, MAX_SEEN);
+  storage.set("megaparts_seen", JSON.stringify(seen));
+}
+function renderSeen() {
+  $("#seen-section").hidden = !seen.length;
+  if (seen.length) $("#seen-row").replaceChildren(partRow(seen.map((item) => smallCard(item, { image: item.image, lines: [brandLabel(item.brand)] }))));
 }
 
 // ---------- Product detail ----------
@@ -3693,11 +3738,13 @@ async function openProduct(id, push = true, offerId = null) {
   showOnly(loading);
   scrollToContent();
   if (push) history.pushState(null, "", urlFor(id, detailOfferId));
+  detailAll = false;
   try {
     // With the car, alternatives and job parts are the ones that fit it.
     const response = await fetch(`/api/v1/products/${encodeURIComponent(id)}?${carParams(new URLSearchParams())}`);
     if (!response.ok) throw new Error(response.status === 404 ? t("productNotFound") : t("detailError"));
     lastDetail = await response.json();
+    rememberSeen(lastDetail);
     renderDetail();
   } catch (error) {
     errorBox.textContent = error.message;
@@ -3757,31 +3804,17 @@ function askSellerBox(item, offerItems) {
 const matchLabel = (kind, brand) => (kind ? t(`match${kind}`, brand ? CatalogText.brandName(brand) : null) : null);
 const matchPath = (path) => (path || []).join(" → ");
 
+function relationText(related) {
+  if (related.relation === "SAME_NUMBER") {
+    if (related.match_links) return t("linkedNumber", matchPath(related.match_path));
+    return t(related.same_variant === false ? "sameNumberVariant" : "sameNumber", related.shared_number);
+  }
+  if (related.relation === "SAME_TYPE") return t("sameType");
+  return localName(related.category);
+}
 function relatedSection(title, items) {
   if (!items?.length) return null;
-  const relationLabel = (related) => {
-    if (related.relation === "SAME_NUMBER") {
-      if (related.match_links) return t("linkedNumber", matchPath(related.match_path));
-      return t(related.same_variant === false ? "sameNumberVariant" : "sameNumber", related.shared_number);
-    }
-    if (related.relation === "SAME_TYPE") return t("sameType");
-    return localName(related.category);
-  };
-  return el("section", { class: "detail-section" }, [
-    el("h3", { text: title }),
-    el("div", { class: "related-list" }, items.map((related) => el("button", { type: "button", class: "related-item", onclick: () => openProduct(related.id) }, [
-      related.match ? el("span", { class: `related-match is-${related.match.toLowerCase()}`, text: matchLabel(related.match, related.brand) }) : null,
-      el("span", { class: "related-type", text: relationLabel(related) }),
-      el("strong", { class: "related-name", text: productName(related) }),
-      el("span", {
-        class: "related-meta",
-        text: [
-          related.brand ? brandLabel(related.brand) : null,
-          related.lowest_price != null ? formatPrice(related.lowest_price, related.currency) : related.offer_count ? t("offerCount", related.offer_count) : null,
-        ].filter(Boolean).join(" · "),
-      }),
-    ]))),
-  ]);
+  return el("section", { class: "detail-section" }, [el("h2", { text: title }), partRow(items.map(relatedCard))]);
 }
 
 // "Did it fit?" from buyers catches wrong fitment data, the main cause of wrong parts.
@@ -3963,9 +3996,7 @@ function offerNode(offer, item) {
   const reserveButton = el("button", { type: "button", class: priced ? "secondary-button" : "primary-button", text: priced ? t("reserve") : t("askPrice") });
   const formNode = reserveForm(offer, reserveButton, item);
   reserveButton.addEventListener("click", () => { reserveButton.hidden = true; formNode.hidden = false; formNode.querySelector("input").focus(); });
-  const basketSlot = el("div", { class: "basket-slot" });
-  const showBasketState = () => basketSlot.replaceChildren(basketControl(offer.id, item.id, showBasketState, () => recordAction("basket_add", offer)));
-  if (priced) showBasketState();
+  const quantity = quantityField();
   const askTelegram = !priced && offer.supplier.telegram
     ? el("a", { class: "primary-button ask-price", href: telegramLink(offer.supplier.telegram, sellerMessage(item)), target: "_blank", rel: "noopener", text: t("askPriceTelegram"), onclick: () => recordAction("telegram_click", offer) })
     : null;
@@ -4010,35 +4041,97 @@ function offerNode(offer, item) {
       el("span", { class: `stock stock-${stock.tone}`, text: leadTime && stock.tone !== "in" ? leadTime : stock.text }),
     ]),
     freshness ? el("div", { class: "offer-freshness", text: freshness }) : null,
-    priced ? basketSlot : el("div", { class: "ask-actions" }, [askTelegram, priced ? null : reserveButton, callSeller]),
+    priced ? el("div", { class: "buy-row" }, [quantity.node, basketSlot(offer, item, { quantity, dialog: true })])
+      : el("div", { class: "ask-actions buy-row" }, [askTelegram, reserveButton, callSeller]),
     el("div", { class: "offer-actions" }, actions),
     formNode,
   ]);
 }
 
+let detailAll = false;
+
+// The part's facts: what it is and where it goes first, then sizes and codes.
+function partSpecs(item) {
+  const size = (value, unit) => (value != null && Number(value) > 0 ? `${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 }).format(Number(value))} ${t(unit)}` : null);
+  const attributes = (item.attributes || [])
+    .filter((attribute) => !["position", "side"].includes(attribute.attribute_code) && meaningful(attribute.value))
+    .map((attribute) => {
+      const name = t(`attr_${attribute.attribute_code}`) || (lang === "uz" ? attribute.name_uz : attribute.name_ru || attribute.name_uz);
+      const value = t(`val_${attribute.value}`) || attribute.value;
+      return name ? [name, [value, attribute.unit].filter(Boolean).join(" ")] : null;
+    });
+  return [
+    [t("partType"), localName(item.category)],
+    [t("makers"), el("span", {}, [brandLabel(item.brand), " ", qualityBadge(item.quality)])],
+    [t("position"), item.position && (t(item.position) || item.position)],
+    [t("side"), item.side && (t(item.side) || item.side)],
+    ...attributes,
+    [t("lengthMm"), size(item.length_mm, "mm")],
+    [t("widthMm"), size(item.width_mm, "mm")],
+    [t("heightMm"), size(item.height_mm, "mm")],
+    [t("weight"), size(item.weight_kg, "kg")],
+    [t("origin"), CatalogText.originLabel(item.origin, lang)],
+    [t("unitLabel"), item.unit && (t(`unit_${item.unit}`) || item.unit)],
+    ["EAN", item.ean],
+  ].filter((row) => row && row[1]);
+}
+
+const SPECS_SHOWN = 6;
+function specSection(item) {
+  const rows = partSpecs(item);
+  const box = el("section", { class: "detail-specs" });
+  const draw = () => {
+    const toggle = rows.length > SPECS_SHOWN ? el("button", {
+      type: "button", class: "link-button", "aria-expanded": String(detailAll), text: t(detailAll ? "lessSpecs" : "moreSpecs"),
+      onclick: () => { detailAll = !detailAll; draw(); box.querySelector("button").focus(); },
+    }) : null;
+    fill(box, el("h2", { text: t("specTitle") }), specList(detailAll ? rows : rows.slice(0, SPECS_SHOWN), " is-wide"), toggle);
+  };
+  draw();
+  return box;
+}
+
+// Which cars it fits: a make opens into its models, with years and the seller's notes.
+function carsSection(item) {
+  const isMine = (vehicle) => hasCar() && car.make === vehicle.make && (!car.model || car.model === vehicle.model)
+    && (!car.vehicle_id || car.vehicle_id === vehicle.id);
+  // Several sellers can list the same car; it is shown once.
+  const fitments = [...new Map(item.vehicle_fitments
+    .filter((fitment) => fitment.vehicle.model && !/model aniqlanmagan/i.test(fitment.vehicle.model))
+    .map((fitment) => [fitment.vehicle.id, fitment])).values()];
+  if (item.universal) return el("div", { class: "fitment-all", text: t("fitsAll") });
+  if (!fitments.length) return el("p", { class: "muted", text: t("fitsUnknown") });
+  const byMake = new Map();
+  fitments.forEach((fitment) => {
+    const make = fitment.vehicle.make || "—";
+    byMake.set(make, [...(byMake.get(make) || []), fitment]);
+  });
+  const years = ({ year_from: from, year_to: to }) => (from || to ? `${from || "…"} – ${to || "…"}` : "—");
+  const mineFirst = [...byMake.entries()].sort(([a], [b]) => Number(b === car.make) - Number(a === car.make));
+  return el("div", { class: "make-list" }, mineFirst.map(([make, list], index) => el("details", { class: "make-group", open: index === 0 }, [
+    el("summary", {}, [el("strong", { text: make }), el("span", { class: "muted", text: String(list.length) })]),
+    el("div", { class: "table-scroll" }, el("table", { class: "fit-table" }, [
+      el("thead", {}, el("tr", {}, [t("modelLabel"), t("engineLabel"), t("years"), t("noteLabel")].map((label) => el("th", { scope: "col", text: label })))),
+      el("tbody", {}, list.map((fitment) => {
+        const { vehicle } = fitment;
+        const notes = [
+          ...[fitment.position, fitment.side].filter(meaningful).map((value) => t(value) || value),
+          fitment.condition_note ? `${t("fitCondition")}: ${noteLabel(fitment.condition_note)}` : null,
+        ].filter(Boolean);
+        return el("tr", { class: isMine(vehicle) ? "is-mine" : null }, [
+          el("td", {}, [el("strong", { text: vehicleLabel(vehicle.model || "") }), isMine(vehicle) ? el("span", { class: "fitment-yours", text: t("stepCar") }) : null]),
+          el("td", { text: cleanGeneration(vehicle.generation) || "—" }),
+          el("td", { text: years(vehicle) }),
+          el("td", { text: notes.join(" · ") || "—" }),
+        ]);
+      })),
+    ])),
+  ])));
+}
+
 function renderDetail() {
   const item = lastDetail;
   currentProductId = item.id;
-  // Where the part sits in the catalog: Home › section › type › the part.
-  const entry = categoryIndex.get(item.category?.id);
-  const crumbLink = (text, onclick) => el("button", { type: "button", class: "crumb", text, onclick });
-  const crumbs = [crumbLink(t("home"), () => showHome())];
-  if (entry) {
-    crumbs.push(crumbLink(localName(entry.group), () => navigate({ query: "", category: entry.group.id })));
-    if (entry.node !== entry.group) crumbs.push(crumbLink(localName(entry.node), () => navigate({ query: "", category: entry.node.id })));
-  }
-  crumbs.push(el("span", { class: "crumb is-current", "aria-current": "page", text: productName(item) }));
-  const back = el("nav", { class: "breadcrumbs detail-crumbs", "aria-label": t("breadcrumbs") },
-    crumbs.flatMap((crumb, index) => (index ? [el("span", { class: "crumb-separator", "aria-hidden": "true", text: "›" }), crumb] : [crumb])));
-
-  const facts = [[t("position"), item.position && (t(item.position) || item.position)], [t("side"), item.side && (t(item.side) || item.side)], // Origin only when there is no quality line: "Analog" and "Analog (China)" say the same.
-    [t("origin"), item.quality && item.quality !== "OTHER" ? null : CatalogText.originLabel(item.origin, lang)], [t("filterQuality"), item.quality && item.quality !== "OTHER" ? t(`quality${item.quality}`) : null],
-    // The part's attributes read from sellers' names (repair size, outer/inner, gearbox…).
-    ...(item.attributes || [])
-      .filter((attribute) => ["repair_size", "placement", "transmission", "engine_type", "spec_code"].includes(attribute.attribute_code))
-      .map((attribute) => [t(`attr_${attribute.attribute_code}`), t(`val_${attribute.value}`) || attribute.value])]
-    .filter(([, value]) => value)
-    .map(([label, value]) => el("div", {}, [el("dt", { text: label }), el("dd", { text: value })]));
 
   // Each number says what it is: the carmaker's, the part maker's, or a seller's own code.
   const references = sortedNumbers(item).length
@@ -4060,41 +4153,6 @@ function renderDetail() {
     ])
     : null;
 
-  // One column per make, a line per model, as in a parts catalogue; the buyer's car is marked.
-  const isMine = (vehicle) => hasCar() && car.make === vehicle.make && (!car.model || car.model === vehicle.model)
-    && (!car.vehicle_id || car.vehicle_id === vehicle.id);
-  const fitmentLine = (fitment) => {
-    const place = [fitment.position, fitment.side].filter(meaningful).map((value) => t(value) || value).join(" · ");
-    const generation = cleanGeneration(fitment.vehicle.generation);
-    const mine = isMine(fitment.vehicle);
-    return el("li", { class: `fitment${mine ? " is-mine" : ""}` }, [
-      el("span", { class: "fitment-model" }, [
-        vehicleLabel(fitment.vehicle.model || ""),
-        mine ? el("span", { class: "fitment-yours", text: t("stepCar") }) : null,
-      ]),
-      generation ? el("span", { class: "fitment-note", text: generation }) : null,
-      place ? el("span", { class: "fitment-note", text: place }) : null,
-      fitment.condition_note ? el("span", { class: "fitment-note", text: `${t("fitCondition")}: ${noteLabel(fitment.condition_note)}` }) : null,
-    ]);
-  };
-  // Several sellers can list the same car; it is shown once.
-  const fitments = [...new Map(item.vehicle_fitments
-    .filter((fitment) => fitment.vehicle.model && !/model aniqlanmagan/i.test(fitment.vehicle.model))
-    .map((fitment) => [fitment.vehicle.id, fitment])).values()];
-  const byMake = new Map();
-  fitments.forEach((fitment) => {
-    const make = fitment.vehicle.make || "—";
-    byMake.set(make, [...(byMake.get(make) || []), fitment]);
-  });
-  const cars = item.universal
-    ? [el("div", { class: "fitment-all", text: t("fitsAll") })]
-    : fitments.length
-      ? [...byMake.entries()].map(([make, list]) => el("div", { class: "fit-make" }, [
-        el("h4", { class: "fit-make-name", text: make }),
-        el("ul", { class: "fit-models" }, list.map(fitmentLine)),
-      ]))
-      : [el("p", { class: "muted", text: t("fitsUnknown") })];
-
   // The buyer's favourite sellers first; otherwise the server's order (in stock, reliable).
   const allOffers = [...(item.offers || item.supplier_offers)]
     .sort((a, b) => Number(favSellers.has(b.supplier.id)) - Number(favSellers.has(a.supplier.id)));
@@ -4107,63 +4165,32 @@ function renderDetail() {
   if (together) together.id = "detail-together";
   const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   const sectionLinks = [
-    ["detail-numbers", t("navNumbers")],
     ["detail-cars", t("navCars")],
+    ["detail-numbers", t("navNumbers")],
     alternatives ? ["detail-alternatives", t("navAlternatives")] : null,
     together ? ["detail-together", t("navTogether")] : null,
-    ["detail-offers", t("sellers", offerItems.length)],
+  ].filter(Boolean);
+  const tabs = () => el("nav", { class: "detail-tabs", "aria-label": t("navLabel") }, sectionLinks.map(([id, label]) => el("a", {
+    href: `#${id}`, "data-section": id, text: label, onclick: (event) => { if (plainClick(event)) goTo(id); },
+  })));
+
+  // Where the part is in the catalog, and the way back to it.
+  const entry = categoryIndex.get(item.category?.id);
+  const crumb = (label, open) => el("button", { type: "button", class: "crumb", text: label, onclick: open });
+  const crumbs = [
+    lastResponse ? crumb(`← ${t("back").replace(/^←\s*/, "")}`, () => history.back()) : null,
+    crumb(t("home"), () => showHome()),
+    entry ? crumb(localName(entry.group), () => navigate({ query: "", category: entry.group.id })) : null,
+    entry && entry.node !== entry.group ? crumb(localName(entry.node), () => navigate({ query: "", category: entry.node.id })) : null,
   ].filter(Boolean);
 
-  const top = el("header", { class: "detail-top" }, [
-    el("div", { class: `detail-head${chosen?.photos?.length ? " has-gallery" : ""}` }, [
-      detailGallery(item, chosen),
-      el("div", { class: "detail-head-text" }, [
-        el("div", { class: "detail-topline" }, [
-          el("p", { class: "detail-type", text: localName(item.category) }),
-          item.reservation_count >= POPULAR_AFTER ? el("span", { class: "popular-badge", text: t("oftenReserved") }) : null,
-        ]),
-        el("h2", { text: productName(item) }),
-        secondaryNameNode(item),
-        el("dl", { class: "detail-origin" }, [
-          offerItems.length ? el("div", {}, [
-            el("dt", { text: t("sellerLabel", sellerNames(offerItems).length) }),
-            el("dd", { text: sellerNames(offerItems).join(", ") }),
-          ]) : null,
-          el("div", {}, [el("dt", { text: t("brand") }), el("dd", { text: brandLabel(item.brand) })]),
-          ...facts,
-        ]),
-        // The OEM number and whether it fits the buyer's car sit beside the photo, not below it.
-        el("div", { class: "detail-top-facts" }, [oemBlock(item), verdictNode(fitVerdict(item))]),
-      ]),
-    ]),
-    el("nav", { class: "detail-nav", "aria-label": t("navLabel") }, sectionLinks.map(([id, label]) => el("a", {
-      href: `#${id}`,
-      class: "detail-nav-link",
-      text: label,
-      onclick: (event) => { event.preventDefault(); goTo(id); },
-    }))),
-  ]);
-
-  const main = el("article", { class: "detail-main" }, [
-    qualityChoices(item),
-    // Numbers and cars are short lists: side by side, not a half-empty row each.
-    el("div", { class: "detail-pair" }, [
-      el("section", { class: "detail-section", id: "detail-numbers" }, [el("h3", { text: t("referenceNumbers") }), el("div", { class: "reference-list" }, references), analogList]),
-      el("section", { class: "detail-section", id: "detail-cars" }, [el("h3", { text: t("fitments") }), el("div", { class: "fitment-list" }, cars)]),
-    ]),
-    fitFeedback(item),
-    askSellerBox(item, offerItems),
-    alternatives,
-    together,
-    currentEventId && pilotMode ? feedbackPanel() : null,
-  ]);
-
+  const numbers = oemNumbers(item);
+  const article = sortedNumbers(item).find((ref) => ref.type === "AFTERMARKET");
   const offers = el("aside", { class: "offers-panel", id: "detail-offers" }, [
-    el("h3", { text: t("sellers", offerItems.length) }),
     ...offerItems.map((offer) => offerNode(offer, item)),
     offerItems.length ? null : el("p", { class: "muted", text: t("noOffers") }),
     otherOffers.length ? el("section", { class: "other-sellers" }, [
-      el("h4", { text: t("otherSellersTitle", otherOffers.length) }),
+      el("h2", { text: t("otherSellersTitle", otherOffers.length) }),
       ...otherOffers.map((offer) => el("button", {
         type: "button",
         class: "other-seller",
@@ -4175,12 +4202,69 @@ function renderDetail() {
         el("span", { class: "other-seller-go", "aria-hidden": "true", text: "→" }),
       ])),
     ]) : null,
+    askSellerBox(item, offerItems),
   ]);
 
-  fill(detailView, back, top, el("div", { class: "detail-shell" }, [main, offers]));
+  // The price and the sections stay at the top once the price box has scrolled away.
+  const bar = chosen ? el("div", { class: "buy-bar" }, [
+    el("div", { class: "buy-bar-inner" }, [
+      partThumb(item.category, false, chosen.photos?.[0] || item.images?.[0]),
+      el("div", { class: "buy-bar-name" }, [el("strong", { text: productName(item) }), el("span", { class: "muted", text: supplierLabel(chosen.supplier) })]),
+      el("strong", { class: "buy-bar-price", text: chosen.price != null ? formatPrice(chosen.price, chosen.currency) : t("priceOnRequest") }),
+      chosen.price != null ? basketSlot(chosen, item) : null,
+    ]),
+    tabs(),
+  ]) : null;
+
+  fill(
+    detailView,
+    el("nav", { class: "breadcrumbs", "aria-label": t("breadcrumbs") }, crumbs.flatMap((node, index) => (
+      index ? [el("span", { class: "crumb-separator", "aria-hidden": "true", text: "›" }), node] : [node]
+    ))),
+    el("header", { class: "detail-title" }, [
+      el("div", { class: "detail-topline" }, [
+        el("h1", { text: productName(item) }),
+        item.reservation_count >= POPULAR_AFTER ? el("span", { class: "popular-badge", text: t("oftenReserved") }) : null,
+      ]),
+      secondaryNameNode(item),
+      el("p", { class: "detail-codes" }, [
+        [placeLabel(item), brandLabel(item.brand), article ? `${t("article")}: ${article.number}` : null, numbers.length ? `OEM: ${numbers[0]}` : null].filter(Boolean).join(" · "),
+      ]),
+    ]),
+    el("div", { class: "fit-bar" }, [
+      verdictNode(fitVerdict(item)),
+      el("button", { type: "button", class: "link-button", text: t(hasCar() ? "changeCar" : "chooseCar"), onclick: openCarPicker }),
+    ]),
+    el("div", { class: "detail-shell" }, [detailGallery(item, chosen), offers]),
+    specSection(item),
+    qualityChoices(item),
+    tabs(),
+    el("section", { class: "detail-section", id: "detail-cars" }, [el("h2", { text: t("fitments") }), carsSection(item), fitFeedback(item)]),
+    el("section", { class: "detail-section", id: "detail-numbers" }, [el("h2", { text: t("referenceNumbers") }), oemBlock(item), el("div", { class: "reference-list" }, references), analogList]),
+    alternatives,
+    together,
+    currentEventId && pilotMode ? feedbackPanel() : null,
+    bar,
+  );
   document.title = `${productName(item)} — MegaParts`;
   showOnly(detailView);
+  followDetail();
 }
+
+// Shows the bar once the basket button of the price box is above the screen, and marks the
+// section being read.
+function followDetail() {
+  const bar = detailView.querySelector(".buy-bar");
+  if (!bar || detailView.hidden) return;
+  const buy = detailView.querySelector(".offers-panel .buy-row");
+  bar.classList.toggle("is-on", Boolean(buy) && buy.getBoundingClientRect().bottom < 0);
+  let current = null;
+  bar.querySelectorAll("[data-section]").forEach((link) => {
+    if (document.getElementById(link.dataset.section)?.getBoundingClientRect().top < 190) current = link;
+  });
+  bar.querySelectorAll("[data-section]").forEach((link) => link.classList.toggle("is-current", link === current));
+}
+window.addEventListener("scroll", followDetail, { passive: true });
 
 // An empty page says what is missing and offers the next step.
 const EMPTY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>';
@@ -4406,40 +4490,75 @@ function renderShopFilters() {
   shopFilters.replaceChildren();
   sortHolder.replaceChildren();
   const data = lastResponse;
-  const rows = [];
-  const grades = QUALITY_ORDER.filter((grade) => data.quality_counts?.[grade]);
-  if (grades.length > 1 || state.quality) {
-    rows.push(el("div", { class: "filter-group" }, [
-      el("span", { class: "filter-group-label", text: t("filterQuality") }),
-      el("div", { class: "pill-row" }, [
-        typePill(t("all"), null, !state.quality, () => navigate({ brand: state.brand, quality: "" })),
-        ...grades.map((grade) => typePill(t(`quality${grade}`), data.quality_counts[grade], state.quality === grade, () => navigate({ brand: state.brand, quality: grade }))),
-      ]),
-    ]));
-  }
-  const brands = data.brand_facets || [];
-  if (brands.length > 1 || state.brand) {
-    rows.push(el("div", { class: "filter-group" }, [
-      el("span", { class: "filter-group-label", text: t("filterBrand") }),
-      el("div", { class: "pill-row" }, [
-        typePill(t("all"), null, !state.brand, () => navigate({ quality: state.quality, brand: "" })),
-        ...brands.slice(0, 10).map((brand) => typePill(CatalogText.brandName(brand) || t("noBrand"), brand.count, state.brand === String(brand.id), () => navigate({ quality: state.quality, brand: brand.id }))),
-      ]),
-    ]));
-  }
+  // A list of choices, one at a time; the chosen one is offered even when nothing is left in it.
+  const group = (title, key, options) => {
+    if (options.length < 2 && !state[key]) return null;
+    return el("details", { class: "filter-group", open: true }, [
+      el("summary", { text: title }),
+      ...options.map(([value, label, count]) => checkRow(label, count, state[key] === String(value), (on) => refine({ [key]: on ? value : "" }))),
+    ]);
+  };
+  const grades = QUALITY_ORDER.filter((grade) => data.quality_counts?.[grade]).map((grade) => [grade, t(`quality${grade}`), data.quality_counts[grade]]);
+  const sellers = (data.seller_facets || []).map((seller) => [seller.id, CatalogText.supplierName(seller, lang), seller.count]);
+  const rows = [
+    data.in_stock_count || state.stock ? el("div", { class: "filter-group" }, [checkRow(t("onlyInStock"), data.in_stock_count, state.stock, (on) => refine({ stock: on }))]) : null,
+    group(t("filterQuality"), "quality", grades),
+    group(t("filterSeller"), "seller", sellers),
+  ].filter(Boolean);
   if (data.total > 1) {
     const select = el("select", { "aria-label": t("sortLabel") }, [
       el("option", { value: "", text: t("sortRelevance") }),
       el("option", { value: "price", text: t("sortPrice") }),
     ]);
     select.value = state.sort;
-    select.addEventListener("change", () => navigate({ brand: state.brand, quality: state.quality, sort: select.value }));
+    select.addEventListener("change", () => refine({ sort: select.value }));
     sortHolder.replaceChildren(el("span", { class: "sort-label", text: t("sortLabel") }), select);
     enhanceSelect(select);
   }
   sortHolder.hidden = data.total <= 1;
   shopFilters.append(...rows);
   shopFilters.hidden = !rows.length;
+  renderMakerFilter(data);
+  renderPlaceFilter(data);
+}
+
+function checkRow(label, count, checked, onChange) {
+  const box = el("input", { type: "checkbox" });
+  box.checked = checked;
+  box.addEventListener("change", () => onChange(box.checked));
+  return el("label", { class: "check-row" }, [box, el("span", { text: label }), count == null ? null : el("span", { class: "check-count", text: `(${count})` })]);
+}
+
+// Makers and the place on the car are what buyers choose by first: tiles over the list.
+function renderMakerFilter(data) {
+  const holder = $("#maker-filter");
+  const makers = data.brand_facets || [];
+  holder.hidden = makers.length < 2 && !state.brand;
+  fill(holder, el("p", { class: "filter-title", text: t("makers") }), el("div", { class: "tile-row" }, makers.map((brand) => {
+    const on = state.brand === String(brand.id);
+    return el("button", { type: "button", class: "maker-tile", "aria-pressed": String(on), onclick: () => refine({ brand: on ? "" : brand.id }) }, [
+      el("strong", { text: CatalogText.brandName(brand) || t("noBrand") }),
+      el("span", { text: String(brand.count) }),
+    ]);
+  })));
+}
+const PLACES = ["FRONT", "REAR"];
+const axleIcon = (place) => {
+  const x = place === "FRONT" ? 60 : 19;
+  return `<svg viewBox="0 0 80 40" aria-hidden="true"><rect x="6" y="8" width="68" height="24" rx="10"/><path d="M24 11c-3 6-3 12 0 18M54 11c4 6 4 12 0 18M28 11h22M28 29h22"/><circle cx="${x}" cy="8" r="4"/><circle cx="${x}" cy="32" r="4"/></svg>`;
+};
+function renderPlaceFilter(data) {
+  const holder = $("#place-filter");
+  const places = PLACES.filter((place) => data.position_counts?.[place]);
+  holder.hidden = places.length < 2 && !state.position;
+  fill(holder, el("p", { class: "filter-title", text: t("filterPlace") }), el("div", { class: "tile-row" }, places.map((place) => {
+    const on = state.position === place;
+    return el("button", { type: "button", class: "place-tile", "aria-pressed": String(on), onclick: () => refine({ position: on ? "" : place }) }, [
+      el("span", { class: "place-icon", html: axleIcon(place) }),
+      el("strong", { text: t(`place${place}`) }),
+      el("span", { text: String(data.position_counts[place]) }),
+    ]);
+  })));
 }
 
 // On a phone the quality, brand and sort filters wait behind one button and open as a sheet
@@ -4449,12 +4568,12 @@ const filtersToggle = $("#filters-toggle");
 function setFiltersOpen(open) {
   document.body.classList.toggle("filters-open", open);
   filtersToggle.setAttribute("aria-expanded", String(open));
-  if (open) shopFilters.querySelector("button, select")?.focus({ preventScroll: true });
+  if (open) shopFilters.querySelector("button, input")?.focus({ preventScroll: true });
 }
 function renderFiltersButton() {
   setFiltersOpen(false);
   filtersToggle.hidden = shopFilters.hidden;
-  const active = [state.quality, state.brand].filter(Boolean).length;
+  const active = [state.quality, state.seller, state.stock].filter(Boolean).length;
   fill(filtersToggle, el("span", { class: "filters-icon", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' }), t("filtersButton"),
     active ? el("span", { class: "filters-count", text: String(active) }) : null);
   shopFilters.prepend(el("div", { class: "sheet-head" }, [
@@ -4531,14 +4650,13 @@ function undoRemoval() {
 }
 
 // "Add to basket"; once added: open the basket, or take the part out again.
-function basketControl(offerId, productId, onChange, onAdd = () => {}) {
+function basketControl(offerId, productId, onChange, onAdd = () => {}, quantity = null) {
   if (!inBasket(offerId)) {
     return el("button", {
       type: "button",
       class: "primary-button basket-add",
-      text: t("addToBasket"),
-      onclick: () => { addToBasket(offerId, productId); onAdd(); onChange(); },
-    });
+      onclick: () => { addToBasket(offerId, productId, quantity ? quantity.value() : 1); onChange(); onAdd(); },
+    }, [el("span", { class: "basket-icon", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>' }), t("toBasket")]);
   }
   return el("div", { class: "basket-added" }, [
     el("span", { class: "basket-added-label", text: t("basketInLabel") }),
@@ -5132,10 +5250,10 @@ function renderSuggestions(data) {
     groups.push([t("suggestFix"), [{ kind: "fix", label: data.corrected_query, run: () => navigate({ query: data.corrected_query, category: "" }) }]]);
   }
   if (data.part_types?.length) {
-    groups.push([t("suggestTypes"), data.part_types.map((type) => ({ kind: "type", label: localName(type), meta: t("parts", type.part_count), run: () => navigate({ query: "", category: type.id }) }))]);
+    groups.push([t("suggestTypes"), data.part_types.map((type) => ({ kind: "type", category: type, label: localName(type), meta: t("parts", type.part_count), run: () => navigate({ query: "", category: type.id }) }))]);
   }
   if (data.products?.length) {
-    groups.push([t("suggestParts"), data.products.map((item) => ({ kind: "product", label: productName(item), meta: item.brand ? brandLabel(item.brand) : null, run: () => openProduct(item.id) }))]);
+    groups.push([t("suggestParts"), data.products.map((item) => ({ kind: "product", category: item.category, label: productName(item), meta: item.brand ? brandLabel(item.brand) : null, run: () => openProduct(item.id) }))]);
   }
   if (!groups.length) {
     closeSuggestions();
@@ -5149,6 +5267,7 @@ function renderSuggestions(data) {
     ...entries.map((entry) => {
       const index = position++;
       return el("div", { id: `suggestion-${index}`, role: "option", "aria-selected": "false", class: `suggestion suggestion-${entry.kind}`, onclick: () => chooseSuggestion(index) }, [
+        entry.category ? partThumb(entry.category) : null,
         el("span", { class: "suggestion-label", text: entry.label }),
         entry.meta ? el("span", { class: "suggestion-meta", text: entry.meta }) : null,
       ]);
@@ -5253,13 +5372,13 @@ function applyLanguage() {
   typeExamples();
   renderGarage();
   renderGroups();
-  renderPromo();
   renderBrandsAndSellers();
   if (!resultsView.hidden && lastResponse) renderResults();
   if (!detailView.hidden && lastDetail) renderDetail();
   if (!reservationsView.hidden) renderReservations();
   renderBasketButton();
   if (!faqView.hidden) { renderFaq(); document.title = `${t("faqTitle")} · MegaParts`; }
+  renderSeen();
   if (!basketView.hidden && basketView.querySelector(".basket-summary, .basket-lead")) renderBasket();
   if (!jobView.hidden && currentJobId) showJob(currentJobId, false);
   if (!sellersView.hidden) renderSellers();
@@ -5285,11 +5404,13 @@ function applyUrl() {
   const params = new URLSearchParams(location.search);
   state.query = params.get("q") || "";
   state.category = params.get("cat") || "";
-  renderCategoryNav();
   state.all = params.has("all");
   state.spellcheck = true;
   state.brand = params.get("brand") || "";
   state.quality = params.get("quality") || "";
+  state.position = params.get("place") || "";
+  state.seller = params.get("seller") || "";
+  state.stock = params.has("stock");
   state.sort = params.get("sort") || "";
   input.value = state.query;
   // /part/{id}; ?product= links from before part pages had their own address still work.
@@ -5320,6 +5441,8 @@ $('.tab[data-tab="home"]').addEventListener("click", (event) => {
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
 });
 
+placeCarPanel(document.body.classList.contains("view-home"));
+$("#banner-art").innerHTML = catVisual("CAT-BRK");
 applyLanguage();
 Promise.all([
   fetch("/api/v1/vehicles").then((response) => response.json()).then((data) => { vehicles = data; }).catch(() => {}),
@@ -5338,6 +5461,8 @@ Promise.all([
   }
   renderGarage();
   renderGroups();
+  // What the buyer typed while the page was loading stays in the box.
+  const typed = input.value;
   applyUrl();
-  restartPromo();
+  if (typed && !state.query) input.value = typed;
 });
